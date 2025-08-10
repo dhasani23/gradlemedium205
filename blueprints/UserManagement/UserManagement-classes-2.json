@@ -1,0 +1,723 @@
+[
+    {
+        "name": "AuthenticationResponse",
+        "package": "com.gradlemedium205.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for authentication responses containing tokens and user information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "accessToken",
+                "type": "String",
+                "description": "JWT access token for authenticated requests"
+            },
+            {
+                "name": "refreshToken",
+                "type": "String",
+                "description": "Refresh token for obtaining new access tokens"
+            },
+            {
+                "name": "tokenType",
+                "type": "String",
+                "description": "Type of token (usually Bearer)"
+            },
+            {
+                "name": "expiresIn",
+                "type": "long",
+                "description": "Token expiration time in seconds"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "ID of the authenticated user"
+            },
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Username of the authenticated user"
+            },
+            {
+                "name": "roles",
+                "type": "Set<String>",
+                "description": "Set of roles assigned to the user"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the token has expired"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileResponse",
+        "package": "com.gradlemedium205.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user profile responses containing user and profile information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "User's unique identifier"
+            },
+            {
+                "name": "username",
+                "type": "String",
+                "description": "User's username"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "User's email address"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "User's first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "User's last name"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "User's phone number"
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "LocalDate",
+                "description": "User's date of birth"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "User's address"
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "description": "User's city"
+            },
+            {
+                "name": "enabled",
+                "type": "boolean",
+                "description": "Whether the user account is enabled"
+            },
+            {
+                "name": "roles",
+                "type": "Set<String>",
+                "description": "Set of roles assigned to the user"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getFullName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the user's full name"
+            }
+        ]
+    },
+    {
+        "name": "UserUpdateRequest",
+        "package": "com.gradlemedium205.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user profile update requests",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "Updated first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "Updated last name"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "Updated phone number"
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "LocalDate",
+                "description": "Updated date of birth"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "Updated address"
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "description": "Updated city"
+            },
+            {
+                "name": "state",
+                "type": "String",
+                "description": "Updated state"
+            },
+            {
+                "name": "zipCode",
+                "type": "String",
+                "description": "Updated zip code"
+            },
+            {
+                "name": "country",
+                "type": "String",
+                "description": "Updated country"
+            }
+        ],
+        "methods": [
+            {
+                "name": "hasChanges",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if any fields have been updated"
+            }
+        ]
+    },
+    {
+        "name": "SecurityConfig",
+        "package": "com.gradlemedium205.usermanagement.config",
+        "type": "config",
+        "description": "Spring Security configuration class for authentication and authorization setup",
+        "dependencies": ["com.gradlemedium205.usermanagement.service.UserDetailsServiceImpl"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userDetailsService",
+                "type": "UserDetailsServiceImpl",
+                "description": "Custom user details service implementation"
+            },
+            {
+                "name": "jwtAuthenticationFilter",
+                "type": "JwtAuthenticationFilter",
+                "description": "JWT authentication filter"
+            },
+            {
+                "name": "passwordEncoder",
+                "type": "PasswordEncoder",
+                "description": "Password encoder bean"
+            }
+        ],
+        "methods": [
+            {
+                "name": "passwordEncoder",
+                "returnType": "PasswordEncoder",
+                "parameters": [],
+                "description": "Creates and configures password encoder bean"
+            },
+            {
+                "name": "authenticationManager",
+                "returnType": "AuthenticationManager",
+                "parameters": [
+                    {
+                        "name": "config",
+                        "type": "AuthenticationConfiguration"
+                    }
+                ],
+                "description": "Creates authentication manager bean"
+            },
+            {
+                "name": "filterChain",
+                "returnType": "SecurityFilterChain",
+                "parameters": [
+                    {
+                        "name": "http",
+                        "type": "HttpSecurity"
+                    }
+                ],
+                "description": "Configures the security filter chain"
+            },
+            {
+                "name": "corsConfigurationSource",
+                "returnType": "CorsConfigurationSource",
+                "parameters": [],
+                "description": "Configures CORS settings"
+            }
+        ]
+    },
+    {
+        "name": "UserDetailsServiceImpl",
+        "package": "com.gradlemedium205.usermanagement.service",
+        "type": "service",
+        "description": "Spring Security UserDetailsService implementation for user authentication",
+        "dependencies": ["com.gradlemedium205.usermanagement.repository.UserRepository"],
+        "implements": ["org.springframework.security.core.userdetails.UserDetailsService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "Repository for user data access"
+            },
+            {
+                "name": "roleService",
+                "type": "RoleService",
+                "description": "Service for retrieving user roles"
+            }
+        ],
+        "methods": [
+            {
+                "name": "loadUserByUsername",
+                "returnType": "UserDetails",
+                "parameters": [
+                    {
+                        "name": "usernameOrEmail",
+                        "type": "String"
+                    }
+                ],
+                "description": "Loads user details for Spring Security authentication"
+            },
+            {
+                "name": "createUserPrincipal",
+                "returnType": "UserPrincipal",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Creates UserPrincipal from User entity"
+            }
+        ]
+    },
+    {
+        "name": "JwtAuthenticationFilter",
+        "package": "com.gradlemedium205.usermanagement.security",
+        "type": "security",
+        "description": "JWT authentication filter for processing JWT tokens in requests",
+        "dependencies": ["com.gradlemedium205.usermanagement.service.JwtService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "jwtService",
+                "type": "JwtService",
+                "description": "Service for JWT token operations"
+            },
+            {
+                "name": "userDetailsService",
+                "type": "UserDetailsService",
+                "description": "User details service for loading user information"
+            }
+        ],
+        "methods": [
+            {
+                "name": "doFilterInternal",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "filterChain",
+                        "type": "FilterChain"
+                    }
+                ],
+                "description": "Processes HTTP requests for JWT authentication"
+            },
+            {
+                "name": "extractTokenFromRequest",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Extracts JWT token from HTTP request header"
+            },
+            {
+                "name": "setAuthenticationContext",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    },
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Sets authentication context for the current request"
+            }
+        ]
+    },
+    {
+        "name": "JwtService",
+        "package": "com.gradlemedium205.usermanagement.service",
+        "type": "service",
+        "description": "JWT token service for generating, validating, and managing JWT tokens",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "Secret key for JWT signing"
+            },
+            {
+                "name": "jwtExpiration",
+                "type": "int",
+                "description": "JWT token expiration time in milliseconds"
+            },
+            {
+                "name": "refreshExpiration",
+                "type": "int",
+                "description": "Refresh token expiration time in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "generateToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "userDetails",
+                        "type": "UserDetails"
+                    }
+                ],
+                "description": "Generates a JWT access token for the user"
+            },
+            {
+                "name": "generateRefreshToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "userDetails",
+                        "type": "UserDetails"
+                    }
+                ],
+                "description": "Generates a JWT refresh token for the user"
+            },
+            {
+                "name": "extractUsername",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Extracts username from JWT token"
+            },
+            {
+                "name": "isTokenValid",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    },
+                    {
+                        "name": "userDetails",
+                        "type": "UserDetails"
+                    }
+                ],
+                "description": "Validates JWT token against user details"
+            },
+            {
+                "name": "isTokenExpired",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if JWT token has expired"
+            },
+            {
+                "name": "extractExpiration",
+                "returnType": "Date",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Extracts expiration date from JWT token"
+            }
+        ]
+    },
+    {
+        "name": "UserValidationService",
+        "package": "com.gradlemedium205.usermanagement.service",
+        "type": "service",
+        "description": "Service for user data validation and business rule enforcement",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "emailPattern",
+                "type": "Pattern",
+                "description": "Regex pattern for email validation"
+            },
+            {
+                "name": "phonePattern",
+                "type": "Pattern",
+                "description": "Regex pattern for phone number validation"
+            },
+            {
+                "name": "usernamePattern",
+                "type": "Pattern",
+                "description": "Regex pattern for username validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateRegistrationRequest",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "UserRegistrationRequest"
+                    }
+                ],
+                "description": "Validates user registration request and returns error messages"
+            },
+            {
+                "name": "validateUpdateRequest",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "UserUpdateRequest"
+                    }
+                ],
+                "description": "Validates user update request and returns error messages"
+            },
+            {
+                "name": "isValidEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates email format"
+            },
+            {
+                "name": "isValidUsername",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates username format and length"
+            },
+            {
+                "name": "isValidPhoneNumber",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates phone number format"
+            },
+            {
+                "name": "isValidAge",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "dateOfBirth",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Validates if user meets minimum age requirements"
+            }
+        ]
+    },
+    {
+        "name": "UserMapper",
+        "package": "com.gradlemedium205.usermanagement.util",
+        "type": "util",
+        "description": "Utility class for mapping between user entities and DTOs",
+        "dependencies": ["com.gradlemedium205.usermanagement.model.User", "com.gradlemedium205.usermanagement.dto.UserProfileResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toUserProfileResponse",
+                "returnType": "UserProfileResponse",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    },
+                    {
+                        "name": "profile",
+                        "type": "UserProfile"
+                    }
+                ],
+                "description": "Converts User and UserProfile entities to UserProfileResponse DTO"
+            },
+            {
+                "name": "toUser",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "UserRegistrationRequest"
+                    }
+                ],
+                "description": "Converts UserRegistrationRequest DTO to User entity"
+            },
+            {
+                "name": "toUserProfile",
+                "returnType": "UserProfile",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "UserRegistrationRequest"
+                    },
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Converts UserRegistrationRequest DTO to UserProfile entity"
+            },
+            {
+                "name": "updateUserFromRequest",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    },
+                    {
+                        "name": "request",
+                        "type": "UserUpdateRequest"
+                    }
+                ],
+                "description": "Updates User entity fields from UserUpdateRequest DTO"
+            },
+            {
+                "name": "updateProfileFromRequest",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "profile",
+                        "type": "UserProfile"
+                    },
+                    {
+                        "name": "request",
+                        "type": "UserUpdateRequest"
+                    }
+                ],
+                "description": "Updates UserProfile entity fields from UserUpdateRequest DTO"
+            }
+        ]
+    },
+    {
+        "name": "UserManagementException",
+        "package": "com.gradlemedium205.usermanagement.exception",
+        "type": "exception",
+        "description": "Custom exception class for user management specific errors",
+        "dependencies": ["com.gradlemedium205.common.exception.BaseException"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Specific error code for the user management error"
+            },
+            {
+                "name": "details",
+                "type": "Map<String, Object>",
+                "description": "Additional error details"
+            }
+        ],
+        "methods": [
+            {
+                "name": "UserManagementException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message"
+            },
+            {
+                "name": "UserManagementException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with error message and cause"
+            },
+            {
+                "name": "UserManagementException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error code and message"
+            },
+            {
+                "name": "addDetail",
+                "returnType": "UserManagementException",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Adds additional error detail"
+            }
+        ]
+    }
+]

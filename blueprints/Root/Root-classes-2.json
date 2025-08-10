@@ -1,0 +1,506 @@
+[
+    {
+        "name": "ConfigurationValidator",
+        "package": "com.ecommerce.startup.service",
+        "type": "service",
+        "description": "Service that validates application configuration and dependencies during startup",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "requiredProperties",
+                "type": "List<String>",
+                "description": "List of required configuration properties"
+            },
+            {
+                "name": "environment",
+                "type": "Environment",
+                "description": "Spring environment for accessing configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateConfiguration",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates all required configuration properties are present"
+            },
+            {
+                "name": "validateDependencies",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates external dependencies are accessible"
+            },
+            {
+                "name": "generateConfigurationReport",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates a report of configuration validation results"
+            }
+        ]
+    },
+    {
+        "name": "IntegrationTestController",
+        "package": "com.ecommerce.testing",
+        "type": "controller",
+        "description": "Controller providing endpoints for integration testing and system validation",
+        "dependencies": ["com.ecommerce.testing.service.IntegrationTestService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "integrationTestService",
+                "type": "IntegrationTestService",
+                "description": "Service for orchestrating integration tests"
+            }
+        ],
+        "methods": [
+            {
+                "name": "runAllIntegrationTests",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Runs all integration tests and returns results"
+            },
+            {
+                "name": "runModuleTests",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Runs integration tests for a specific module"
+            },
+            {
+                "name": "getTestResults",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "testId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Retrieves results for a specific test execution"
+            }
+        ]
+    },
+    {
+        "name": "IntegrationTestService",
+        "package": "com.ecommerce.testing.service",
+        "type": "service",
+        "description": "Service that orchestrates comprehensive integration tests across all modules",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleTestRunners",
+                "type": "List<ModuleTestRunner>",
+                "description": "List of test runners for each module"
+            },
+            {
+                "name": "testDataManager",
+                "type": "TestDataManager",
+                "description": "Manager for test data setup and cleanup"
+            },
+            {
+                "name": "testResults",
+                "type": "Map<String, Object>",
+                "description": "Storage for test execution results"
+            }
+        ],
+        "methods": [
+            {
+                "name": "executeAllTests",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Executes all integration tests across modules"
+            },
+            {
+                "name": "executeModuleTests",
+                "returnType": "Map<String, Object>",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Executes integration tests for a specific module"
+            },
+            {
+                "name": "generateTestReport",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates comprehensive test execution report"
+            }
+        ]
+    },
+    {
+        "name": "ModuleTestRunner",
+        "package": "com.ecommerce.testing.runner",
+        "type": "service",
+        "description": "Test runner that executes module-specific integration tests and reports results",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleName",
+                "type": "String",
+                "description": "Name of the module being tested"
+            },
+            {
+                "name": "testScenarios",
+                "type": "List<TestScenario>",
+                "description": "List of test scenarios for the module"
+            },
+            {
+                "name": "executionResults",
+                "type": "List<TestResult>",
+                "description": "Results of test executions"
+            }
+        ],
+        "methods": [
+            {
+                "name": "runTests",
+                "returnType": "List<TestResult>",
+                "parameters": [],
+                "description": "Runs all test scenarios for the module"
+            },
+            {
+                "name": "runSpecificTest",
+                "returnType": "TestResult",
+                "parameters": [
+                    {
+                        "name": "testName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Runs a specific test scenario"
+            },
+            {
+                "name": "setupTestEnvironment",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Sets up test environment for module testing"
+            },
+            {
+                "name": "cleanupTestEnvironment",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Cleans up test environment after testing"
+            }
+        ]
+    },
+    {
+        "name": "TestDataManager",
+        "package": "com.ecommerce.testing.data",
+        "type": "service",
+        "description": "Manager for creating and cleaning up test data for integration testing",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "testDataSets",
+                "type": "Map<String, Object>",
+                "description": "Map of test data sets for different scenarios"
+            },
+            {
+                "name": "createdTestData",
+                "type": "List<String>",
+                "description": "List of created test data identifiers for cleanup"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createTestData",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dataSetName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates test data for a specific scenario"
+            },
+            {
+                "name": "cleanupTestData",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Cleans up all created test data"
+            },
+            {
+                "name": "resetDatabase",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Resets database to clean state for testing"
+            }
+        ]
+    },
+    {
+        "name": "DeploymentController",
+        "package": "com.ecommerce.deployment",
+        "type": "controller",
+        "description": "Controller for managing deployment operations and configuration updates",
+        "dependencies": ["com.ecommerce.deployment.service.DeploymentService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "deploymentService",
+                "type": "DeploymentService",
+                "description": "Service for managing deployment operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "deployApplication",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "deploymentConfig",
+                        "type": "DeploymentConfig"
+                    }
+                ],
+                "description": "Initiates application deployment with provided configuration"
+            },
+            {
+                "name": "rollbackDeployment",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "version",
+                        "type": "String"
+                    }
+                ],
+                "description": "Rolls back deployment to specified version"
+            },
+            {
+                "name": "getDeploymentStatus",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns current deployment status and information"
+            }
+        ]
+    },
+    {
+        "name": "DeploymentService",
+        "package": "com.ecommerce.deployment.service",
+        "type": "service",
+        "description": "Service responsible for managing application deployment lifecycle and configuration updates",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "environmentManager",
+                "type": "EnvironmentManager",
+                "description": "Manager for environment-specific configurations"
+            },
+            {
+                "name": "configReloadService",
+                "type": "ConfigurationReloadService",
+                "description": "Service for reloading configurations without restart"
+            },
+            {
+                "name": "deploymentHistory",
+                "type": "List<DeploymentRecord>",
+                "description": "History of deployment operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "executeDeployment",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "config",
+                        "type": "DeploymentConfig"
+                    }
+                ],
+                "description": "Executes deployment process with given configuration"
+            },
+            {
+                "name": "rollback",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "targetVersion",
+                        "type": "String"
+                    }
+                ],
+                "description": "Rolls back to specified version"
+            },
+            {
+                "name": "validateDeployment",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates successful deployment"
+            }
+        ]
+    },
+    {
+        "name": "ConfigurationReloadService",
+        "package": "com.ecommerce.deployment.service",
+        "type": "service",
+        "description": "Service for dynamically reloading configuration without application restart",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "configurationSources",
+                "type": "List<ConfigurationSource>",
+                "description": "List of configuration sources to monitor"
+            },
+            {
+                "name": "reloadListeners",
+                "type": "List<ConfigurationReloadListener>",
+                "description": "Listeners notified when configuration is reloaded"
+            }
+        ],
+        "methods": [
+            {
+                "name": "reloadConfiguration",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Reloads all configuration sources"
+            },
+            {
+                "name": "reloadSpecificConfiguration",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "configName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Reloads specific configuration by name"
+            },
+            {
+                "name": "addReloadListener",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "listener",
+                        "type": "ConfigurationReloadListener"
+                    }
+                ],
+                "description": "Adds a listener for configuration reload events"
+            }
+        ]
+    },
+    {
+        "name": "EnvironmentManager",
+        "package": "com.ecommerce.deployment.manager",
+        "type": "service",
+        "description": "Manager for handling environment-specific configurations and deployments",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "currentEnvironment",
+                "type": "String",
+                "description": "Currently active environment (dev, staging, prod)"
+            },
+            {
+                "name": "environmentConfigs",
+                "type": "Map<String, EnvironmentConfig>",
+                "description": "Configuration for each environment"
+            }
+        ],
+        "methods": [
+            {
+                "name": "switchEnvironment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "targetEnvironment",
+                        "type": "String"
+                    }
+                ],
+                "description": "Switches to specified environment configuration"
+            },
+            {
+                "name": "getEnvironmentConfig",
+                "returnType": "EnvironmentConfig",
+                "parameters": [
+                    {
+                        "name": "environment",
+                        "type": "String"
+                    }
+                ],
+                "description": "Retrieves configuration for specified environment"
+            },
+            {
+                "name": "validateEnvironment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "environment",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates environment configuration and resources"
+            }
+        ]
+    },
+    {
+        "name": "AuditingConfig",
+        "package": "com.ecommerce.config",
+        "type": "configuration",
+        "description": "Configuration for enabling JPA auditing capabilities across all entities",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "auditorProvider",
+                "returnType": "AuditorAware<String>",
+                "parameters": [],
+                "description": "Provides current auditor for JPA auditing"
+            },
+            {
+                "name": "dateTimeProvider",
+                "returnType": "DateTimeProvider",
+                "parameters": [],
+                "description": "Provides current date time for auditing"
+            }
+        ]
+    },
+    {
+        "name": "CachingConfig",
+        "package": "com.ecommerce.config",
+        "type": "configuration",
+        "description": "Configuration for application-wide caching strategies and cache management",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "cacheManager",
+                "returnType": "CacheManager",
+                "parameters": [],
+                "description": "Configures cache manager for the application"
+            },
+            {
+                "name": "cacheResolver",
+                "returnType": "CacheResolver",
+                "parameters": [],
+                "description": "Configures cache resolver for dynamic cache selection"
+            },
+            {
+                "name": "cacheErrorHandler",
+                "returnType": "CacheErrorHandler",
+                "parameters": [],
+                "description": "Configures error handler for cache operations"
+            }
+        ]
+    }
+]

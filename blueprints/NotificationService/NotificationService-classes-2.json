@@ -1,0 +1,303 @@
+[
+    {
+        "name": "NotificationChannelService",
+        "package": "com.gradlemedium205.notification.service",
+        "type": "service",
+        "description": "Service interface for managing notification channels and delivery mechanisms",
+        "dependencies": ["com.gradlemedium205.notification.dto.NotificationRequest", "com.gradlemedium205.notification.enums.NotificationChannel"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "NotificationRequest"
+                    }
+                ],
+                "description": "Send notification through specific channel"
+            },
+            {
+                "name": "validateRecipient",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "recipientAddress",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate recipient address for the channel"
+            },
+            {
+                "name": "getSupportedChannel",
+                "returnType": "NotificationChannel",
+                "parameters": [],
+                "description": "Get the channel this service supports"
+            },
+            {
+                "name": "isChannelAvailable",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the channel is currently available"
+            }
+        ]
+    },
+    {
+        "name": "EmailNotificationService",
+        "package": "com.gradlemedium205.notification.service.impl",
+        "type": "service",
+        "description": "Service implementation for email notification delivery",
+        "dependencies": ["com.gradlemedium205.notification.service.NotificationChannelService", "com.gradlemedium205.aws.service.SnsService"],
+        "implements": ["com.gradlemedium205.notification.service.NotificationChannelService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "AWS SNS service for email delivery"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "NotificationRequest"
+                    }
+                ],
+                "description": "Send email notification"
+            },
+            {
+                "name": "validateRecipient",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "recipientAddress",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate email address format"
+            },
+            {
+                "name": "getSupportedChannel",
+                "returnType": "NotificationChannel",
+                "parameters": [],
+                "description": "Returns EMAIL channel"
+            },
+            {
+                "name": "isChannelAvailable",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if email service is available"
+            }
+        ]
+    },
+    {
+        "name": "SmsNotificationService",
+        "package": "com.gradlemedium205.notification.service.impl",
+        "type": "service",
+        "description": "Service implementation for SMS notification delivery",
+        "dependencies": ["com.gradlemedium205.notification.service.NotificationChannelService", "com.gradlemedium205.aws.service.SnsService"],
+        "implements": ["com.gradlemedium205.notification.service.NotificationChannelService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "AWS SNS service for SMS delivery"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "NotificationRequest"
+                    }
+                ],
+                "description": "Send SMS notification"
+            },
+            {
+                "name": "validateRecipient",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "recipientAddress",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate phone number format"
+            },
+            {
+                "name": "getSupportedChannel",
+                "returnType": "NotificationChannel",
+                "parameters": [],
+                "description": "Returns SMS channel"
+            },
+            {
+                "name": "isChannelAvailable",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if SMS service is available"
+            }
+        ]
+    },
+    {
+        "name": "PushNotificationService",
+        "package": "com.gradlemedium205.notification.service.impl",
+        "type": "service",
+        "description": "Service implementation for push notification delivery",
+        "dependencies": ["com.gradlemedium205.notification.service.NotificationChannelService", "com.gradlemedium205.aws.service.SnsService"],
+        "implements": ["com.gradlemedium205.notification.service.NotificationChannelService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "AWS SNS service for push notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "NotificationRequest"
+                    }
+                ],
+                "description": "Send push notification"
+            },
+            {
+                "name": "validateRecipient",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "recipientAddress",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate device token format"
+            },
+            {
+                "name": "getSupportedChannel",
+                "returnType": "NotificationChannel",
+                "parameters": [],
+                "description": "Returns PUSH channel"
+            },
+            {
+                "name": "isChannelAvailable",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if push service is available"
+            }
+        ]
+    },
+    {
+        "name": "NotificationServiceImpl",
+        "package": "com.gradlemedium205.notification.service.impl",
+        "type": "service",
+        "description": "Implementation of notification service with business logic for sending notifications",
+        "dependencies": ["com.gradlemedium205.notification.service.NotificationService", "com.gradlemedium205.notification.repository.NotificationRepository", "com.gradlemedium205.notification.service.NotificationChannelService"],
+        "implements": ["com.gradlemedium205.notification.service.NotificationService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "notificationRepository",
+                "type": "NotificationRepository",
+                "description": "Repository for notification data access"
+            },
+            {
+                "name": "emailNotificationService",
+                "type": "EmailNotificationService",
+                "description": "Email notification channel service"
+            },
+            {
+                "name": "smsNotificationService",
+                "type": "SmsNotificationService",
+                "description": "SMS notification channel service"
+            },
+            {
+                "name": "pushNotificationService",
+                "type": "PushNotificationService",
+                "description": "Push notification channel service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "NotificationResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "NotificationRequest"
+                    }
+                ],
+                "description": "Send notification immediately"
+            },
+            {
+                "name": "scheduleNotification",
+                "returnType": "NotificationResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "NotificationRequest"
+                    }
+                ],
+                "description": "Schedule notification for future delivery"
+            },
+            {
+                "name": "getNotificationStatus",
+                "returnType": "NotificationResponse",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get status of a notification"
+            },
+            {
+                "name": "cancelNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Cancel a scheduled notification"
+            },
+            {
+                "name": "processNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "NotificationEntity"
+                    }
+                ],
+                "description": "Process notification through appropriate channel"
+            },
+            {
+                "name": "getChannelService",
+                "returnType": "NotificationChannelService",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    }
+                ],
+                "description": "Get appropriate channel service"
+            }
+        ]
+    }
+]

@@ -1,0 +1,806 @@
+[
+    {
+        "name": "ErrorCodes",
+        "package": "com.gradlemedium205.common.constants",
+        "type": "constants",
+        "description": "Enumeration defining standardized error codes used throughout the application for consistent error handling",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "VALIDATION_ERROR",
+                "type": "ErrorCodes",
+                "description": "Error code for validation failures"
+            },
+            {
+                "name": "BUSINESS_RULE_VIOLATION",
+                "type": "ErrorCodes",
+                "description": "Error code for business rule violations"
+            },
+            {
+                "name": "RESOURCE_NOT_FOUND",
+                "type": "ErrorCodes",
+                "description": "Error code for resource not found scenarios"
+            },
+            {
+                "name": "UNAUTHORIZED_ACCESS",
+                "type": "ErrorCodes",
+                "description": "Error code for unauthorized access attempts"
+            },
+            {
+                "name": "SYSTEM_ERROR",
+                "type": "ErrorCodes",
+                "description": "Error code for system-level errors"
+            },
+            {
+                "name": "code",
+                "type": "String",
+                "description": "The error code string representation"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "The default error message"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ErrorCodes",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor for ErrorCodes enum"
+            },
+            {
+                "name": "getCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the error code string"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the default error message"
+            }
+        ]
+    },
+    {
+        "name": "CommonConstants",
+        "package": "com.gradlemedium205.common.constants",
+        "type": "constants",
+        "description": "Class containing application-wide constants including status codes, error messages, and configuration keys",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "DEFAULT_PAGE_SIZE",
+                "type": "int",
+                "description": "Default page size for paginated responses"
+            },
+            {
+                "name": "MAX_PAGE_SIZE",
+                "type": "int",
+                "description": "Maximum allowed page size for paginated responses"
+            },
+            {
+                "name": "DATE_FORMAT",
+                "type": "String",
+                "description": "Standard date format pattern used across the application"
+            },
+            {
+                "name": "DATETIME_FORMAT",
+                "type": "String",
+                "description": "Standard datetime format pattern used across the application"
+            },
+            {
+                "name": "DEFAULT_TIMEZONE",
+                "type": "String",
+                "description": "Default timezone for the application"
+            },
+            {
+                "name": "SUCCESS_STATUS",
+                "type": "String",
+                "description": "Success status constant"
+            },
+            {
+                "name": "ERROR_STATUS",
+                "type": "String",
+                "description": "Error status constant"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "BaseEntity",
+        "package": "com.gradlemedium205.common.entity",
+        "type": "model",
+        "description": "Abstract base entity class providing common fields and functionality for all entities including ID, creation timestamp, and update timestamp",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the entity was created"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the entity was last updated"
+            },
+            {
+                "name": "version",
+                "type": "Long",
+                "description": "Version field for optimistic locking"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the entity ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the entity ID"
+            },
+            {
+                "name": "getCreatedAt",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Gets the creation timestamp"
+            },
+            {
+                "name": "setCreatedAt",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "createdAt",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Sets the creation timestamp"
+            },
+            {
+                "name": "getUpdatedAt",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Gets the update timestamp"
+            },
+            {
+                "name": "setUpdatedAt",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "updatedAt",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Sets the update timestamp"
+            },
+            {
+                "name": "getVersion",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the version for optimistic locking"
+            },
+            {
+                "name": "setVersion",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "version",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the version for optimistic locking"
+            },
+            {
+                "name": "prePersist",
+                "returnType": "void",
+                "parameters": [],
+                "description": "JPA callback method executed before entity persistence"
+            },
+            {
+                "name": "preUpdate",
+                "returnType": "void",
+                "parameters": [],
+                "description": "JPA callback method executed before entity update"
+            }
+        ]
+    },
+    {
+        "name": "ValidationUtils",
+        "package": "com.gradlemedium205.common.util",
+        "type": "utility",
+        "description": "Utility class containing static methods for common validation operations including email validation, phone number validation, and data format validation",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "EMAIL_PATTERN",
+                "type": "Pattern",
+                "description": "Compiled regex pattern for email validation"
+            },
+            {
+                "name": "PHONE_PATTERN",
+                "type": "Pattern",
+                "description": "Compiled regex pattern for phone number validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isValidEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates if the provided email address format is correct"
+            },
+            {
+                "name": "isValidPhoneNumber",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates if the provided phone number format is correct"
+            },
+            {
+                "name": "isNotEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if the provided string is not null and not empty"
+            },
+            {
+                "name": "isValidLength",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "minLength",
+                        "type": "int"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    }
+                ],
+                "description": "Validates if the string length is within specified bounds"
+            },
+            {
+                "name": "isNumeric",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if the string contains only numeric characters"
+            }
+        ]
+    },
+    {
+        "name": "DateUtils",
+        "package": "com.gradlemedium205.common.util",
+        "type": "utility",
+        "description": "Utility class for date and time operations including formatting, parsing, and timezone conversions",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "DEFAULT_DATE_FORMATTER",
+                "type": "DateTimeFormatter",
+                "description": "Default date formatter instance"
+            },
+            {
+                "name": "DEFAULT_DATETIME_FORMATTER",
+                "type": "DateTimeFormatter",
+                "description": "Default datetime formatter instance"
+            }
+        ],
+        "methods": [
+            {
+                "name": "formatDate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Formats LocalDate to string using default format"
+            },
+            {
+                "name": "formatDateTime",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Formats LocalDateTime to string using default format"
+            },
+            {
+                "name": "parseDate",
+                "returnType": "LocalDate",
+                "parameters": [
+                    {
+                        "name": "dateString",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parses string to LocalDate using default format"
+            },
+            {
+                "name": "parseDateTime",
+                "returnType": "LocalDateTime",
+                "parameters": [
+                    {
+                        "name": "dateTimeString",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parses string to LocalDateTime using default format"
+            },
+            {
+                "name": "getCurrentTimestamp",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Gets current timestamp in system timezone"
+            },
+            {
+                "name": "addDays",
+                "returnType": "LocalDate",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "days",
+                        "type": "long"
+                    }
+                ],
+                "description": "Adds specified number of days to the given date"
+            }
+        ]
+    },
+    {
+        "name": "StringUtils",
+        "package": "com.gradlemedium205.common.util",
+        "type": "utility",
+        "description": "Utility class for string manipulation operations including sanitization, formatting, and transformation",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "isEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string is null or empty"
+            },
+            {
+                "name": "isNotEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string is not null and not empty"
+            },
+            {
+                "name": "capitalize",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Capitalizes the first character of the string"
+            },
+            {
+                "name": "truncate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    }
+                ],
+                "description": "Truncates string to specified maximum length"
+            },
+            {
+                "name": "sanitize",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sanitizes string by removing special characters and trimming whitespace"
+            },
+            {
+                "name": "generateRandomString",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "length",
+                        "type": "int"
+                    }
+                ],
+                "description": "Generates a random alphanumeric string of specified length"
+            }
+        ]
+    },
+    {
+        "name": "JsonUtils",
+        "package": "com.gradlemedium205.common.util",
+        "type": "utility",
+        "description": "Utility class for JSON serialization and deserialization operations using Jackson library",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "OBJECT_MAPPER",
+                "type": "ObjectMapper",
+                "description": "Jackson ObjectMapper instance for JSON operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "toJson",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "object",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Converts object to JSON string"
+            },
+            {
+                "name": "fromJson",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    },
+                    {
+                        "name": "clazz",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Converts JSON string to object of specified type"
+            },
+            {
+                "name": "fromJson",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    },
+                    {
+                        "name": "typeReference",
+                        "type": "TypeReference<T>"
+                    }
+                ],
+                "description": "Converts JSON string to object using TypeReference for complex types"
+            },
+            {
+                "name": "isValidJson",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates if the provided string is valid JSON"
+            }
+        ]
+    },
+    {
+        "name": "BaseException",
+        "package": "com.gradlemedium205.common.exception",
+        "type": "exception",
+        "description": "Abstract base exception class providing common exception handling functionality and standardized error information",
+        "dependencies": ["com.gradlemedium205.common.constants.ErrorCodes"],
+        "implements": [],
+        "extends": "java.lang.RuntimeException",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "ErrorCodes",
+                "description": "The error code associated with this exception"
+            },
+            {
+                "name": "userMessage",
+                "type": "String",
+                "description": "User-friendly error message"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the exception occurred"
+            }
+        ],
+        "methods": [
+            {
+                "name": "BaseException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "ErrorCodes"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error code and message"
+            },
+            {
+                "name": "BaseException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "ErrorCodes"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with error code, message, and cause"
+            },
+            {
+                "name": "getErrorCode",
+                "returnType": "ErrorCodes",
+                "parameters": [],
+                "description": "Gets the error code"
+            },
+            {
+                "name": "getUserMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the user-friendly error message"
+            },
+            {
+                "name": "setUserMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userMessage",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the user-friendly error message"
+            },
+            {
+                "name": "getTimestamp",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Gets the timestamp when exception occurred"
+            }
+        ]
+    },
+    {
+        "name": "ValidationException",
+        "package": "com.gradlemedium205.common.exception",
+        "type": "exception",
+        "description": "Exception thrown when data validation fails, extending BaseException with validation-specific error information",
+        "dependencies": ["com.gradlemedium205.common.exception.BaseException", "com.gradlemedium205.common.constants.ErrorCodes"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "fieldName",
+                "type": "String",
+                "description": "Name of the field that failed validation"
+            },
+            {
+                "name": "rejectedValue",
+                "type": "Object",
+                "description": "The value that was rejected during validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ValidationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with validation error message"
+            },
+            {
+                "name": "ValidationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "rejectedValue",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with field name, rejected value, and message"
+            },
+            {
+                "name": "getFieldName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the name of the field that failed validation"
+            },
+            {
+                "name": "getRejectedValue",
+                "returnType": "Object",
+                "parameters": [],
+                "description": "Gets the value that was rejected during validation"
+            }
+        ]
+    },
+    {
+        "name": "BusinessException",
+        "package": "com.gradlemedium205.common.exception",
+        "type": "exception",
+        "description": "Exception thrown when business rule violations occur, extending BaseException with business logic error information",
+        "dependencies": ["com.gradlemedium205.common.exception.BaseException", "com.gradlemedium205.common.constants.ErrorCodes"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "businessRule",
+                "type": "String",
+                "description": "Description of the business rule that was violated"
+            },
+            {
+                "name": "contextData",
+                "type": "Map<String, Object>",
+                "description": "Additional context data related to the business rule violation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "BusinessException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with business error message"
+            },
+            {
+                "name": "BusinessException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "businessRule",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with business rule description and message"
+            },
+            {
+                "name": "getBusinessRule",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the description of the violated business rule"
+            },
+            {
+                "name": "setBusinessRule",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "businessRule",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the description of the violated business rule"
+            },
+            {
+                "name": "getContextData",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Gets the context data related to the business rule violation"
+            },
+            {
+                "name": "addContextData",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Adds context data to the exception"
+            }
+        ]
+    }
+]

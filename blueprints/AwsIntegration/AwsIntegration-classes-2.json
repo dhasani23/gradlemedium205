@@ -1,0 +1,617 @@
+[
+    {
+        "name": "SnsPublisher",
+        "package": "com.gradlemedium205.awsintegration.service",
+        "type": "service",
+        "description": "SNS message publisher service interface defining methods for publishing notifications to SNS topics",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "publishMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publish a simple message to SNS topic"
+            },
+            {
+                "name": "publishNotification",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "NotificationDto"
+                    }
+                ],
+                "description": "Publish a notification using NotificationDto"
+            },
+            {
+                "name": "publishMessageWithAttributes",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageAttributes",
+                        "type": "Map<String, MessageAttributeValue>"
+                    }
+                ],
+                "description": "Publish message with custom attributes to SNS topic"
+            },
+            {
+                "name": "publishToEndpoint",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "endpointArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publish message to a specific SNS endpoint"
+            },
+            {
+                "name": "createTopic",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create an SNS topic and return its ARN"
+            },
+            {
+                "name": "deleteTopic",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete an SNS topic"
+            }
+        ]
+    },
+    {
+        "name": "SqsProducer",
+        "package": "com.gradlemedium205.awsintegration.service",
+        "type": "service",
+        "description": "SQS message producer service interface defining methods for sending messages to SQS queues",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "sendMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageBody",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send a simple message to SQS queue"
+            },
+            {
+                "name": "sendMessageDto",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageDto",
+                        "type": "MessageDto"
+                    }
+                ],
+                "description": "Send a message using MessageDto"
+            },
+            {
+                "name": "sendMessageWithAttributes",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageBody",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageAttributes",
+                        "type": "Map<String, MessageAttributeValue>"
+                    }
+                ],
+                "description": "Send message with custom attributes to SQS queue"
+            },
+            {
+                "name": "sendDelayedMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageBody",
+                        "type": "String"
+                    },
+                    {
+                        "name": "delaySeconds",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Send a delayed message to SQS queue"
+            },
+            {
+                "name": "createQueue",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create an SQS queue and return its URL"
+            },
+            {
+                "name": "deleteQueue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete an SQS queue"
+            }
+        ]
+    },
+    {
+        "name": "SqsConsumer",
+        "package": "com.gradlemedium205.awsintegration.service",
+        "type": "service",
+        "description": "SQS message consumer service interface defining methods for receiving and processing messages from SQS queues",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "receiveMessages",
+                "returnType": "List<Message>",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Receive messages from SQS queue"
+            },
+            {
+                "name": "receiveMessages",
+                "returnType": "List<Message>",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "maxMessages",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Receive specified number of messages from SQS queue"
+            },
+            {
+                "name": "deleteMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "receiptHandle",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete a message from SQS queue using receipt handle"
+            },
+            {
+                "name": "deleteMessages",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messages",
+                        "type": "List<Message>"
+                    }
+                ],
+                "description": "Delete multiple messages from SQS queue"
+            },
+            {
+                "name": "changeMessageVisibility",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "receiptHandle",
+                        "type": "String"
+                    },
+                    {
+                        "name": "visibilityTimeout",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Change visibility timeout for a message in SQS queue"
+            },
+            {
+                "name": "purgeQueue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Purge all messages from SQS queue"
+            }
+        ]
+    },
+    {
+        "name": "SnsPublisherImpl",
+        "package": "com.gradlemedium205.awsintegration.service.impl",
+        "type": "service",
+        "description": "Implementation of SNS publisher service for sending notifications and messages to SNS topics",
+        "dependencies": [],
+        "implements": ["com.gradlemedium205.awsintegration.service.SnsPublisher"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSNS",
+                "type": "AmazonSNS",
+                "description": "SNS client for AWS operations"
+            },
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for this class"
+            }
+        ],
+        "methods": [
+            {
+                "name": "SnsPublisherImpl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amazonSNS",
+                        "type": "AmazonSNS"
+                    },
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Constructor with SNS client and AWS properties"
+            },
+            {
+                "name": "publishMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publish a simple message to SNS topic"
+            },
+            {
+                "name": "publishNotification",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "NotificationDto"
+                    }
+                ],
+                "description": "Publish a notification using NotificationDto"
+            },
+            {
+                "name": "publishMessageWithAttributes",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageAttributes",
+                        "type": "Map<String, MessageAttributeValue>"
+                    }
+                ],
+                "description": "Publish message with custom attributes to SNS topic"
+            },
+            {
+                "name": "publishToEndpoint",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "endpointArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publish message to a specific SNS endpoint"
+            },
+            {
+                "name": "createTopic",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create an SNS topic and return its ARN"
+            },
+            {
+                "name": "deleteTopic",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete an SNS topic"
+            },
+            {
+                "name": "validateTopicArn",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate SNS topic ARN format"
+            },
+            {
+                "name": "handleSnsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "e",
+                        "type": "Exception"
+                    },
+                    {
+                        "name": "operation",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handle SNS specific exceptions and convert to SnsException"
+            }
+        ]
+    },
+    {
+        "name": "SqsProducerImpl",
+        "package": "com.gradlemedium205.awsintegration.service.impl",
+        "type": "service",
+        "description": "Implementation of SQS producer service for sending messages to SQS queues with error handling and retry logic",
+        "dependencies": [],
+        "implements": ["com.gradlemedium205.awsintegration.service.SqsProducer"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSQS",
+                "type": "AmazonSQS",
+                "description": "SQS client for AWS operations"
+            },
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for this class"
+            }
+        ],
+        "methods": [
+            {
+                "name": "SqsProducerImpl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amazonSQS",
+                        "type": "AmazonSQS"
+                    },
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Constructor with SQS client and AWS properties"
+            },
+            {
+                "name": "sendMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageBody",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send a simple message to SQS queue"
+            },
+            {
+                "name": "sendMessageDto",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageDto",
+                        "type": "MessageDto"
+                    }
+                ],
+                "description": "Send a message using MessageDto"
+            },
+            {
+                "name": "sendMessageWithAttributes",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageBody",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageAttributes",
+                        "type": "Map<String, MessageAttributeValue>"
+                    }
+                ],
+                "description": "Send message with custom attributes to SQS queue"
+            },
+            {
+                "name": "sendDelayedMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageBody",
+                        "type": "String"
+                    },
+                    {
+                        "name": "delaySeconds",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Send a delayed message to SQS queue"
+            },
+            {
+                "name": "createQueue",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create an SQS queue and return its URL"
+            },
+            {
+                "name": "deleteQueue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete an SQS queue"
+            },
+            {
+                "name": "validateQueueUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate SQS queue URL format"
+            },
+            {
+                "name": "handleSqsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "e",
+                        "type": "Exception"
+                    },
+                    {
+                        "name": "operation",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handle SQS specific exceptions and convert to SqsException"
+            },
+            {
+                "name": "convertMessageDtoToJson",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "messageDto",
+                        "type": "MessageDto"
+                    }
+                ],
+                "description": "Convert MessageDto to JSON string"
+            }
+        ]
+    }
+]

@@ -1,0 +1,486 @@
+[
+    {
+        "name": "DatabaseHealthIndicator",
+        "package": "com.ecommerce.health.indicator",
+        "type": "service",
+        "description": "Health indicator for monitoring database connectivity and performance",
+        "dependencies": [],
+        "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dataSource",
+                "type": "DataSource",
+                "description": "Data source for database connection testing"
+            },
+            {
+                "name": "jdbcTemplate",
+                "type": "JdbcTemplate",
+                "description": "JDBC template for executing health check queries"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "Health",
+                "parameters": [],
+                "description": "Performs database health check"
+            },
+            {
+                "name": "checkDatabaseConnectivity",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if database is accessible"
+            },
+            {
+                "name": "measureResponseTime",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Measures database response time for performance monitoring"
+            }
+        ]
+    },
+    {
+        "name": "AwsHealthIndicator",
+        "package": "com.ecommerce.health.indicator",
+        "type": "service",
+        "description": "Health indicator for monitoring AWS services connectivity and status",
+        "dependencies": [],
+        "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dynamoDbClient",
+                "type": "AmazonDynamoDB",
+                "description": "DynamoDB client for health checks"
+            },
+            {
+                "name": "snsClient",
+                "type": "AmazonSNS",
+                "description": "SNS client for health checks"
+            },
+            {
+                "name": "sqsClient",
+                "type": "AmazonSQS",
+                "description": "SQS client for health checks"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "Health",
+                "parameters": [],
+                "description": "Performs AWS services health check"
+            },
+            {
+                "name": "checkDynamoDbHealth",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks DynamoDB service availability"
+            },
+            {
+                "name": "checkSnsHealth",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks SNS service availability"
+            },
+            {
+                "name": "checkSqsHealth",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks SQS service availability"
+            }
+        ]
+    },
+    {
+        "name": "MetricsController",
+        "package": "com.ecommerce.monitoring",
+        "type": "controller",
+        "description": "Controller providing application metrics and monitoring endpoints",
+        "dependencies": ["com.ecommerce.monitoring.service.MetricsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "metricsService",
+                "type": "MetricsService",
+                "description": "Service for metrics collection and aggregation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPerformanceMetrics",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns performance metrics for the application"
+            },
+            {
+                "name": "getBusinessMetrics",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns business metrics and KPIs"
+            },
+            {
+                "name": "getSystemMetrics",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns system-level metrics like CPU, memory usage"
+            },
+            {
+                "name": "resetMetrics",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [],
+                "description": "Resets collected metrics (admin endpoint)"
+            }
+        ]
+    },
+    {
+        "name": "MetricsService",
+        "package": "com.ecommerce.monitoring.service",
+        "type": "service",
+        "description": "Service for collecting, aggregating, and exposing application metrics",
+        "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "meterRegistry",
+                "type": "MeterRegistry",
+                "description": "Micrometer meter registry for metrics collection"
+            },
+            {
+                "name": "performanceCollector",
+                "type": "PerformanceMetricsCollector",
+                "description": "Collector for performance metrics"
+            },
+            {
+                "name": "businessCollector",
+                "type": "BusinessMetricsCollector",
+                "description": "Collector for business metrics"
+            }
+        ],
+        "methods": [
+            {
+                "name": "collectPerformanceMetrics",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Collects and returns performance metrics"
+            },
+            {
+                "name": "collectBusinessMetrics",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Collects and returns business metrics"
+            },
+            {
+                "name": "aggregateMetrics",
+                "returnType": "Map<String, Object>",
+                "parameters": [
+                    {
+                        "name": "timeRange",
+                        "type": "String"
+                    }
+                ],
+                "description": "Aggregates metrics over specified time range"
+            },
+            {
+                "name": "exportMetrics",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "format",
+                        "type": "String"
+                    }
+                ],
+                "description": "Exports metrics in specified format (Prometheus, JSON, etc.)"
+            }
+        ]
+    },
+    {
+        "name": "PerformanceMetricsCollector",
+        "package": "com.ecommerce.monitoring.collector",
+        "type": "service",
+        "description": "Collector for performance metrics including response times, throughput, and error rates",
+        "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "meterRegistry",
+                "type": "MeterRegistry",
+                "description": "Meter registry for performance metrics"
+            },
+            {
+                "name": "requestCounter",
+                "type": "Counter",
+                "description": "Counter for total requests"
+            },
+            {
+                "name": "responseTimeTimer",
+                "type": "Timer",
+                "description": "Timer for measuring response times"
+            }
+        ],
+        "methods": [
+            {
+                "name": "recordRequest",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "endpoint",
+                        "type": "String"
+                    },
+                    {
+                        "name": "responseTime",
+                        "type": "long"
+                    }
+                ],
+                "description": "Records a request and its response time"
+            },
+            {
+                "name": "recordError",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "endpoint",
+                        "type": "String"
+                    },
+                    {
+                        "name": "errorType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Records an error occurrence"
+            },
+            {
+                "name": "getPerformanceReport",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Generates comprehensive performance report"
+            }
+        ]
+    },
+    {
+        "name": "BusinessMetricsCollector",
+        "package": "com.ecommerce.monitoring.collector",
+        "type": "service",
+        "description": "Collector for business metrics such as order volumes, user registrations, and revenue tracking",
+        "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "meterRegistry",
+                "type": "MeterRegistry",
+                "description": "Meter registry for business metrics"
+            },
+            {
+                "name": "orderCounter",
+                "type": "Counter",
+                "description": "Counter for total orders"
+            },
+            {
+                "name": "revenueGauge",
+                "type": "Gauge",
+                "description": "Gauge for revenue tracking"
+            }
+        ],
+        "methods": [
+            {
+                "name": "recordOrder",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderValue",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Records a new order and its value"
+            },
+            {
+                "name": "recordUserRegistration",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Records a new user registration"
+            },
+            {
+                "name": "updateRevenue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Updates total revenue metric"
+            },
+            {
+                "name": "getBusinessReport",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Generates comprehensive business metrics report"
+            }
+        ]
+    },
+    {
+        "name": "AlertingService",
+        "package": "com.ecommerce.monitoring.service",
+        "type": "service",
+        "description": "Service responsible for triggering alerts based on metric thresholds and system conditions",
+        "dependencies": ["com.ecommerce.monitoring.collector.PerformanceMetricsCollector"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "performanceCollector",
+                "type": "PerformanceMetricsCollector",
+                "description": "Performance metrics collector for threshold monitoring"
+            },
+            {
+                "name": "alertThresholds",
+                "type": "Map<String, Double>",
+                "description": "Map of alert thresholds for different metrics"
+            },
+            {
+                "name": "alertHistory",
+                "type": "List<AlertEvent>",
+                "description": "History of triggered alerts"
+            }
+        ],
+        "methods": [
+            {
+                "name": "checkThresholds",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Checks all metrics against configured thresholds"
+            },
+            {
+                "name": "triggerAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "alertType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Triggers an alert with specified type and message"
+            },
+            {
+                "name": "configureThreshold",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "metricName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "threshold",
+                        "type": "Double"
+                    }
+                ],
+                "description": "Configures alert threshold for a specific metric"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationInitializer",
+        "package": "com.ecommerce.startup",
+        "type": "service",
+        "description": "Service responsible for initializing application components and performing startup validations",
+        "dependencies": [],
+        "implements": ["org.springframework.boot.ApplicationRunner"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleRegistrationService",
+                "type": "ModuleRegistrationService",
+                "description": "Service for registering modules during startup"
+            },
+            {
+                "name": "configurationValidator",
+                "type": "ConfigurationValidator",
+                "description": "Service for validating configuration during startup"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for startup process"
+            }
+        ],
+        "methods": [
+            {
+                "name": "run",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "ApplicationArguments"
+                    }
+                ],
+                "description": "Runs initialization logic after application startup"
+            },
+            {
+                "name": "initializeModules",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Initializes all application modules"
+            },
+            {
+                "name": "validateStartupConditions",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates that all startup conditions are met"
+            }
+        ]
+    },
+    {
+        "name": "ModuleRegistrationService",
+        "package": "com.ecommerce.startup.service",
+        "type": "service",
+        "description": "Service that registers and validates all modules during application startup",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "registeredModules",
+                "type": "Set<String>",
+                "description": "Set of successfully registered modules"
+            },
+            {
+                "name": "moduleHealthChecks",
+                "type": "Map<String, Runnable>",
+                "description": "Map of module health check functions"
+            }
+        ],
+        "methods": [
+            {
+                "name": "registerModule",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Registers a module and validates its health"
+            },
+            {
+                "name": "validateAllModules",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates all registered modules are functioning correctly"
+            },
+            {
+                "name": "getRegisteredModules",
+                "returnType": "Set<String>",
+                "parameters": [],
+                "description": "Returns set of all registered modules"
+            }
+        ]
+    }
+]

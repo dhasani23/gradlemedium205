@@ -1,0 +1,288 @@
+{
+    "module": "AwsIntegration",
+    "description": "AWS services integration module that provides abstraction layers and service implementations for DynamoDB, SNS, and SQS. This module contains repository implementations for DynamoDB data access, message publishers for SNS notifications, message consumers and producers for SQS queuing, and configuration classes for AWS service clients. It encapsulates all AWS-specific logic and provides clean interfaces for other modules to interact with cloud services without direct AWS SDK dependencies.",
+    "file_count": 25,
+    "module_path": "aws-integration",
+    "internal_dependencies": ["common"],
+    "external_dependencies": {
+        "aws-java-sdk-dynamodb": "1.11.300",
+        "aws-java-sdk-sns": "1.11.300",
+        "aws-java-sdk-sqs": "1.11.300",
+        "spring-boot-starter": "2.0.0.RELEASE",
+        "lombok": "1.18.4"
+    },
+    "classes": [
+        {
+            "name": "AwsConfiguration",
+            "package": "com.gradlemedium205.awsintegration.config",
+            "type": "configuration",
+            "description": "Main AWS configuration class that sets up AWS clients for DynamoDB, SNS, and SQS with proper credentials and region configuration",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.AmazonDynamoDB", "com.amazonaws.services.sns.AmazonSNS", "com.amazonaws.services.sqs.AmazonSQS"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DynamoDbConfiguration",
+            "package": "com.gradlemedium205.awsintegration.config",
+            "type": "configuration",
+            "description": "DynamoDB specific configuration class for setting up DynamoDB client, table naming conventions, and connection parameters",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.AmazonDynamoDB", "com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SnsConfiguration",
+            "package": "com.gradlemedium205.awsintegration.config",
+            "type": "configuration",
+            "description": "SNS specific configuration class for setting up SNS client and topic configurations",
+            "dependencies": ["com.amazonaws.services.sns.AmazonSNS"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SqsConfiguration",
+            "package": "com.gradlemedium205.awsintegration.config",
+            "type": "configuration",
+            "description": "SQS specific configuration class for setting up SQS client and queue configurations",
+            "dependencies": ["com.amazonaws.services.sqs.AmazonSQS"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AwsProperties",
+            "package": "com.gradlemedium205.awsintegration.config",
+            "type": "configuration",
+            "description": "Configuration properties class for AWS settings including regions, endpoints, and service-specific configurations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DynamoDbRepository",
+            "package": "com.gradlemedium205.awsintegration.repository",
+            "type": "repository",
+            "description": "Generic DynamoDB repository interface defining standard CRUD operations for DynamoDB entities",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DynamoDbRepositoryImpl",
+            "package": "com.gradlemedium205.awsintegration.repository.impl",
+            "type": "repository",
+            "description": "Generic implementation of DynamoDB repository providing common database operations using DynamoDBMapper",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper", "com.gradlemedium205.awsintegration.repository.DynamoDbRepository"],
+            "implements": ["com.gradlemedium205.awsintegration.repository.DynamoDbRepository"],
+            "extends": ""
+        },
+        {
+            "name": "UserDynamoDbRepository",
+            "package": "com.gradlemedium205.awsintegration.repository",
+            "type": "repository",
+            "description": "User-specific DynamoDB repository interface extending base repository with user-related query methods",
+            "dependencies": ["com.gradlemedium205.awsintegration.repository.DynamoDbRepository"],
+            "implements": [],
+            "extends": "com.gradlemedium205.awsintegration.repository.DynamoDbRepository"
+        },
+        {
+            "name": "UserDynamoDbRepositoryImpl",
+            "package": "com.gradlemedium205.awsintegration.repository.impl",
+            "type": "repository",
+            "description": "Implementation of user-specific DynamoDB repository with custom query methods for user data operations",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper", "com.gradlemedium205.awsintegration.repository.UserDynamoDbRepository"],
+            "implements": ["com.gradlemedium205.awsintegration.repository.UserDynamoDbRepository"],
+            "extends": "com.gradlemedium205.awsintegration.repository.impl.DynamoDbRepositoryImpl"
+        },
+        {
+            "name": "ProductDynamoDbRepository",
+            "package": "com.gradlemedium205.awsintegration.repository",
+            "type": "repository",
+            "description": "Product-specific DynamoDB repository interface extending base repository with product-related query methods",
+            "dependencies": ["com.gradlemedium205.awsintegration.repository.DynamoDbRepository"],
+            "implements": [],
+            "extends": "com.gradlemedium205.awsintegration.repository.DynamoDbRepository"
+        },
+        {
+            "name": "ProductDynamoDbRepositoryImpl",
+            "package": "com.gradlemedium205.awsintegration.repository.impl",
+            "type": "repository",
+            "description": "Implementation of product-specific DynamoDB repository with custom query methods for product data operations",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper", "com.gradlemedium205.awsintegration.repository.ProductDynamoDbRepository"],
+            "implements": ["com.gradlemedium205.awsintegration.repository.ProductDynamoDbRepository"],
+            "extends": "com.gradlemedium205.awsintegration.repository.impl.DynamoDbRepositoryImpl"
+        },
+        {
+            "name": "OrderDynamoDbRepository",
+            "package": "com.gradlemedium205.awsintegration.repository",
+            "type": "repository",
+            "description": "Order-specific DynamoDB repository interface extending base repository with order-related query methods",
+            "dependencies": ["com.gradlemedium205.awsintegration.repository.DynamoDbRepository"],
+            "implements": [],
+            "extends": "com.gradlemedium205.awsintegration.repository.DynamoDbRepository"
+        },
+        {
+            "name": "OrderDynamoDbRepositoryImpl",
+            "package": "com.gradlemedium205.awsintegration.repository.impl",
+            "type": "repository",
+            "description": "Implementation of order-specific DynamoDB repository with custom query methods for order data operations",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper", "com.gradlemedium205.awsintegration.repository.OrderDynamoDbRepository"],
+            "implements": ["com.gradlemedium205.awsintegration.repository.OrderDynamoDbRepository"],
+            "extends": "com.gradlemedium205.awsintegration.repository.impl.DynamoDbRepositoryImpl"
+        },
+        {
+            "name": "SnsPublisher",
+            "package": "com.gradlemedium205.awsintegration.service",
+            "type": "service",
+            "description": "SNS message publisher service interface defining methods for publishing notifications to SNS topics",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SnsPublisherImpl",
+            "package": "com.gradlemedium205.awsintegration.service.impl",
+            "type": "service",
+            "description": "Implementation of SNS publisher service for sending notifications and messages to SNS topics",
+            "dependencies": ["com.amazonaws.services.sns.AmazonSNS", "com.gradlemedium205.awsintegration.service.SnsPublisher"],
+            "implements": ["com.gradlemedium205.awsintegration.service.SnsPublisher"],
+            "extends": ""
+        },
+        {
+            "name": "SqsProducer",
+            "package": "com.gradlemedium205.awsintegration.service",
+            "type": "service",
+            "description": "SQS message producer service interface defining methods for sending messages to SQS queues",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SqsProducerImpl",
+            "package": "com.gradlemedium205.awsintegration.service.impl",
+            "type": "service",
+            "description": "Implementation of SQS producer service for sending messages to SQS queues with error handling and retry logic",
+            "dependencies": ["com.amazonaws.services.sqs.AmazonSQS", "com.gradlemedium205.awsintegration.service.SqsProducer"],
+            "implements": ["com.gradlemedium205.awsintegration.service.SqsProducer"],
+            "extends": ""
+        },
+        {
+            "name": "SqsConsumer",
+            "package": "com.gradlemedium205.awsintegration.service",
+            "type": "service",
+            "description": "SQS message consumer service interface defining methods for receiving and processing messages from SQS queues",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SqsConsumerImpl",
+            "package": "com.gradlemedium205.awsintegration.service.impl",
+            "type": "service",
+            "description": "Implementation of SQS consumer service for receiving and processing messages from SQS queues with polling and error handling",
+            "dependencies": ["com.amazonaws.services.sqs.AmazonSQS", "com.gradlemedium205.awsintegration.service.SqsConsumer"],
+            "implements": ["com.gradlemedium205.awsintegration.service.SqsConsumer"],
+            "extends": ""
+        },
+        {
+            "name": "AwsServiceFactory",
+            "package": "com.gradlemedium205.awsintegration.factory",
+            "type": "factory",
+            "description": "Factory class for creating and configuring AWS service clients with proper credentials and settings",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.AmazonDynamoDB", "com.amazonaws.services.sns.AmazonSNS", "com.amazonaws.services.sqs.AmazonSQS"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "MessageDto",
+            "package": "com.gradlemedium205.awsintegration.dto",
+            "type": "dto",
+            "description": "Data transfer object for messages being sent through SNS or SQS services",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationDto",
+            "package": "com.gradlemedium205.awsintegration.dto",
+            "type": "dto",
+            "description": "Data transfer object for notifications being sent through SNS service",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AwsException",
+            "package": "com.gradlemedium205.awsintegration.exception",
+            "type": "exception",
+            "description": "Custom exception class for AWS integration related errors and failures",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.exception.BaseException"
+        },
+        {
+            "name": "DynamoDbException",
+            "package": "com.gradlemedium205.awsintegration.exception",
+            "type": "exception",
+            "description": "Specific exception class for DynamoDB related errors and failures",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium205.awsintegration.exception.AwsException"
+        },
+        {
+            "name": "SnsException",
+            "package": "com.gradlemedium205.awsintegration.exception",
+            "type": "exception",
+            "description": "Specific exception class for SNS related errors and failures",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium205.awsintegration.exception.AwsException"
+        },
+        {
+            "name": "SqsException",
+            "package": "com.gradlemedium205.awsintegration.exception",
+            "type": "exception",
+            "description": "Specific exception class for SQS related errors and failures",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium205.awsintegration.exception.AwsException"
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "aws-integration/build.gradle",
+            "description": "Gradle build file for the AwsIntegration module with AWS SDK dependencies"
+        },
+        {
+            "path": "aws-integration/src/main/resources/application-aws.yml",
+            "description": "AWS specific configuration properties for regions, endpoints, and service settings"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium205.awsintegration.exception.AwsException",
+        "com.gradlemedium205.awsintegration.exception.DynamoDbException",
+        "com.gradlemedium205.awsintegration.exception.SnsException",
+        "com.gradlemedium205.awsintegration.exception.SqsException",
+        "com.gradlemedium205.awsintegration.dto.MessageDto",
+        "com.gradlemedium205.awsintegration.dto.NotificationDto",
+        "com.gradlemedium205.awsintegration.config.AwsProperties",
+        "com.gradlemedium205.awsintegration.factory.AwsServiceFactory",
+        "com.gradlemedium205.awsintegration.config.AwsConfiguration",
+        "com.gradlemedium205.awsintegration.config.DynamoDbConfiguration",
+        "com.gradlemedium205.awsintegration.config.SnsConfiguration",
+        "com.gradlemedium205.awsintegration.config.SqsConfiguration",
+        "com.gradlemedium205.awsintegration.repository.DynamoDbRepository",
+        "com.gradlemedium205.awsintegration.repository.impl.DynamoDbRepositoryImpl",
+        "com.gradlemedium205.awsintegration.repository.UserDynamoDbRepository",
+        "com.gradlemedium205.awsintegration.repository.ProductDynamoDbRepository",
+        "com.gradlemedium205.awsintegration.repository.OrderDynamoDbRepository",
+        "com.gradlemedium205.awsintegration.repository.impl.UserDynamoDbRepositoryImpl",
+        "com.gradlemedium205.awsintegration.repository.impl.ProductDynamoDbRepositoryImpl",
+        "com.gradlemedium205.awsintegration.repository.impl.OrderDynamoDbRepositoryImpl",
+        "com.gradlemedium205.awsintegration.service.SnsPublisher",
+        "com.gradlemedium205.awsintegration.service.SqsProducer",
+        "com.gradlemedium205.awsintegration.service.SqsConsumer",
+        "com.gradlemedium205.awsintegration.service.impl.SnsPublisherImpl",
+        "com.gradlemedium205.awsintegration.service.impl.SqsProducerImpl",
+        "com.gradlemedium205.awsintegration.service.impl.SqsConsumerImpl"
+    ]
+}

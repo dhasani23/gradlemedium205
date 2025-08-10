@@ -1,0 +1,105 @@
+# AWS Integration Configuration
+# Application: gradlemedium205
+# This file contains AWS specific configuration properties for AWS services integration
+
+aws:
+  # Core AWS configuration
+  region: us-east-1
+  accessKey: ${AWS_ACCESS_KEY:AKIAIOSFODNN7EXAMPLE}
+  secretKey: ${AWS_SECRET_KEY:wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY}
+  
+  # Connection settings
+  connectionTimeout: 5000
+  retryCount: 3
+  
+  # DynamoDB configuration
+  dynamodb:
+    endpoint: ${DYNAMODB_ENDPOINT:https://dynamodb.us-east-1.amazonaws.com}
+    tableNamePrefix: ${DYNAMODB_TABLE_PREFIX:gradlemedium205-}
+    # DynamoDB table configurations
+    tables:
+      user:
+        readCapacityUnits: 5
+        writeCapacityUnits: 5
+        gsiIndexes:
+          - indexName: email-index
+            readCapacityUnits: 3
+            writeCapacityUnits: 3
+          - indexName: username-index
+            readCapacityUnits: 3
+            writeCapacityUnits: 3
+      product:
+        readCapacityUnits: 10
+        writeCapacityUnits: 5
+        gsiIndexes:
+          - indexName: category-index
+            readCapacityUnits: 5
+            writeCapacityUnits: 3
+          - indexName: sku-index
+            readCapacityUnits: 3
+            writeCapacityUnits: 2
+      order:
+        readCapacityUnits: 10
+        writeCapacityUnits: 10
+        gsiIndexes:
+          - indexName: customer-index
+            readCapacityUnits: 5
+            writeCapacityUnits: 3
+          - indexName: order-number-index
+            readCapacityUnits: 3
+            writeCapacityUnits: 2
+  
+  # SNS configuration
+  sns:
+    endpoint: ${SNS_ENDPOINT:https://sns.us-east-1.amazonaws.com}
+    # SNS topics configuration
+    topics:
+      userNotifications: ${SNS_TOPIC_USER_NOTIFICATIONS:user-notifications}
+      orderNotifications: ${SNS_TOPIC_ORDER_NOTIFICATIONS:order-notifications}
+      productUpdates: ${SNS_TOPIC_PRODUCT_UPDATES:product-updates}
+      systemAlerts: ${SNS_TOPIC_SYSTEM_ALERTS:system-alerts}
+    # Default SNS attributes
+    defaultAttributes:
+      deliveryPolicy:
+        healthyRetryPolicy:
+          minDelayTarget: 1
+          maxDelayTarget: 60
+          numRetries: 10
+          numNoDelayRetries: 3
+          backoffFunction: linear
+  
+  # SQS configuration
+  sqs:
+    endpoint: ${SQS_ENDPOINT:https://sqs.us-east-1.amazonaws.com}
+    # SQS queues configuration
+    queues:
+      orderProcessing: ${SQS_QUEUE_ORDER_PROCESSING:order-processing}
+      userRegistration: ${SQS_QUEUE_USER_REGISTRATION:user-registration}
+      productSync: ${SQS_QUEUE_PRODUCT_SYNC:product-sync}
+      notificationDelivery: ${SQS_QUEUE_NOTIFICATION_DELIVERY:notification-delivery}
+    # Default SQS attributes
+    defaultAttributes:
+      DelaySeconds: 0
+      MaximumMessageSize: 262144
+      MessageRetentionPeriod: 345600  # 4 days in seconds
+      VisibilityTimeout: 30
+      ReceiveMessageWaitTimeSeconds: 20  # Long polling
+    # Consumer configuration
+    consumer:
+      maxMessages: 10
+      waitTimeSeconds: 20
+      visibilityTimeout: 30
+      pollingInterval: 5000  # 5 seconds
+
+# Logging configuration for AWS SDK
+logging:
+  level:
+    com.amazonaws: INFO
+    org.apache.http.wire: INFO  # For HTTP client debugging if needed
+    com.gradlemedium205.awsintegration: DEBUG
+
+# Spring profiles specific settings
+spring:
+  profiles: aws
+  application:
+    name: gradlemedium205

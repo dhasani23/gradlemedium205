@@ -1,0 +1,50 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // Internal project dependencies
+    implementation project(':common')
+    implementation project(':aws-integration')
+
+    // Spring dependencies
+    implementation 'org.springframework:spring-web:5.0.5.RELEASE'
+    implementation 'org.springframework:spring-context:5.0.5.RELEASE'
+    implementation 'org.springframework.security:spring-security-core:5.0.4.RELEASE'
+    implementation 'org.springframework.security:spring-security-web:5.0.4.RELEASE'
+    implementation 'org.springframework.security:spring-security-config:5.0.4.RELEASE'
+    
+    // Spring Data JPA
+    implementation 'org.springframework.data:spring-data-jpa:2.0.6.RELEASE'
+    
+    // JPA/Hibernate dependencies
+    implementation 'javax.persistence:javax.persistence-api:2.2'
+    
+    // Transaction management
+    implementation 'org.springframework:spring-tx:5.0.5.RELEASE'
+    
+    // Servlet API
+    implementation 'javax.servlet:javax.servlet-api:4.0.1'
+    
+    // Validation
+    implementation 'javax.validation:validation-api:2.0.1.Final'
+    
+    // JWT dependencies
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.2'
+    implementation 'io.jsonwebtoken:jjwt-impl:0.11.2'
+    implementation 'io.jsonwebtoken:jjwt-jackson:0.11.2'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:1.7.25'
+    implementation 'ch.qos.logback:logback-classic:1.2.3'
+    
+    // Database dependencies
+    implementation 'com.h2database:h2:1.4.197'
+    
+    // Lombok for reducing boilerplate code
+    compileOnly 'org.projectlombok:lombok:1.18.4'
+    annotationProcessor 'org.projectlombok:lombok:1.18.4'
+    
+    // Testing dependencies
+    testImplementation 'junit:junit:4.12'
+}

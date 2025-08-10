@@ -1,0 +1,555 @@
+[
+    {
+        "name": "NotificationChannel",
+        "package": "com.gradlemedium205.notification.enums",
+        "type": "enum",
+        "description": "Enumeration defining different notification channels (EMAIL, SMS, PUSH)",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "EMAIL",
+                "type": "NotificationChannel",
+                "description": "Email notification channel"
+            },
+            {
+                "name": "SMS",
+                "type": "NotificationChannel",
+                "description": "SMS notification channel"
+            },
+            {
+                "name": "PUSH",
+                "type": "NotificationChannel",
+                "description": "Push notification channel"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "NotificationType",
+        "package": "com.gradlemedium205.notification.enums",
+        "type": "enum",
+        "description": "Enumeration defining different types of notifications (ORDER_CONFIRMATION, SHIPPING_UPDATE, PROMOTIONAL, SYSTEM_ALERT)",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "ORDER_CONFIRMATION",
+                "type": "NotificationType",
+                "description": "Order confirmation notification type"
+            },
+            {
+                "name": "SHIPPING_UPDATE",
+                "type": "NotificationType",
+                "description": "Shipping update notification type"
+            },
+            {
+                "name": "PROMOTIONAL",
+                "type": "NotificationType",
+                "description": "Promotional notification type"
+            },
+            {
+                "name": "SYSTEM_ALERT",
+                "type": "NotificationType",
+                "description": "System alert notification type"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "NotificationStatus",
+        "package": "com.gradlemedium205.notification.enums",
+        "type": "enum",
+        "description": "Enumeration defining notification delivery status (PENDING, SENT, DELIVERED, FAILED)",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "NotificationStatus",
+                "description": "Notification is pending delivery"
+            },
+            {
+                "name": "SENT",
+                "type": "NotificationStatus",
+                "description": "Notification has been sent"
+            },
+            {
+                "name": "DELIVERED",
+                "type": "NotificationStatus",
+                "description": "Notification has been delivered"
+            },
+            {
+                "name": "FAILED",
+                "type": "NotificationStatus",
+                "description": "Notification delivery failed"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "NotificationException",
+        "package": "com.gradlemedium205.notification.exception",
+        "type": "exception",
+        "description": "Custom exception for notification service specific errors",
+        "dependencies": ["com.gradlemedium205.common.exception.BaseException"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.exception.BaseException",
+        "fields": [],
+        "methods": [
+            {
+                "name": "NotificationException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message"
+            },
+            {
+                "name": "NotificationException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with error message and cause"
+            }
+        ]
+    },
+    {
+        "name": "TemplateNotFoundException",
+        "package": "com.gradlemedium205.notification.exception",
+        "type": "exception",
+        "description": "Exception thrown when a notification template is not found",
+        "dependencies": ["com.gradlemedium205.notification.exception.NotificationException"],
+        "implements": [],
+        "extends": "com.gradlemedium205.notification.exception.NotificationException",
+        "fields": [],
+        "methods": [
+            {
+                "name": "TemplateNotFoundException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "templateId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with template ID"
+            },
+            {
+                "name": "TemplateNotFoundException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "templateId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with template ID and cause"
+            }
+        ]
+    },
+    {
+        "name": "NotificationDeliveryException",
+        "package": "com.gradlemedium205.notification.exception",
+        "type": "exception",
+        "description": "Exception thrown when notification delivery fails",
+        "dependencies": ["com.gradlemedium205.notification.exception.NotificationException"],
+        "implements": [],
+        "extends": "com.gradlemedium205.notification.exception.NotificationException",
+        "fields": [],
+        "methods": [
+            {
+                "name": "NotificationDeliveryException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message"
+            },
+            {
+                "name": "NotificationDeliveryException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with error message and cause"
+            }
+        ]
+    },
+    {
+        "name": "NotificationEntity",
+        "package": "com.gradlemedium205.notification.entity",
+        "type": "model",
+        "description": "Entity representing a notification record with delivery details",
+        "dependencies": ["com.gradlemedium205.common.entity.BaseEntity", "com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationType", "com.gradlemedium205.notification.enums.NotificationStatus"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "recipientId",
+                "type": "String",
+                "description": "ID of the notification recipient"
+            },
+            {
+                "name": "channel",
+                "type": "NotificationChannel",
+                "description": "Channel through which notification is sent"
+            },
+            {
+                "name": "type",
+                "type": "NotificationType",
+                "description": "Type of notification"
+            },
+            {
+                "name": "status",
+                "type": "NotificationStatus",
+                "description": "Current status of notification"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Subject line of the notification"
+            },
+            {
+                "name": "content",
+                "type": "String",
+                "description": "Content body of the notification"
+            },
+            {
+                "name": "recipientAddress",
+                "type": "String",
+                "description": "Recipient address (email, phone, device token)"
+            },
+            {
+                "name": "scheduledAt",
+                "type": "LocalDateTime",
+                "description": "Scheduled delivery timestamp"
+            },
+            {
+                "name": "sentAt",
+                "type": "LocalDateTime",
+                "description": "Actual sent timestamp"
+            },
+            {
+                "name": "deliveredAt",
+                "type": "LocalDateTime",
+                "description": "Delivery confirmation timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getRecipientId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get recipient ID"
+            },
+            {
+                "name": "setRecipientId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set recipient ID"
+            },
+            {
+                "name": "getChannel",
+                "returnType": "NotificationChannel",
+                "parameters": [],
+                "description": "Get notification channel"
+            },
+            {
+                "name": "setChannel",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    }
+                ],
+                "description": "Set notification channel"
+            }
+        ]
+    },
+    {
+        "name": "NotificationTemplate",
+        "package": "com.gradlemedium205.notification.entity",
+        "type": "model",
+        "description": "Entity representing notification templates for different types and channels",
+        "dependencies": ["com.gradlemedium205.common.entity.BaseEntity", "com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationType"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "templateId",
+                "type": "String",
+                "description": "Unique identifier for the template"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Human readable name of the template"
+            },
+            {
+                "name": "type",
+                "type": "NotificationType",
+                "description": "Type of notification this template supports"
+            },
+            {
+                "name": "channel",
+                "type": "NotificationChannel",
+                "description": "Channel this template is designed for"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Subject template with placeholders"
+            },
+            {
+                "name": "content",
+                "type": "String",
+                "description": "Content template with placeholders"
+            },
+            {
+                "name": "isActive",
+                "type": "boolean",
+                "description": "Whether the template is active"
+            },
+            {
+                "name": "version",
+                "type": "Integer",
+                "description": "Version number of the template"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getTemplateId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get template ID"
+            },
+            {
+                "name": "setTemplateId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "templateId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set template ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get template name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set template name"
+            }
+        ]
+    },
+    {
+        "name": "UserNotificationPreference",
+        "package": "com.gradlemedium205.notification.entity",
+        "type": "model",
+        "description": "Entity representing user preferences for different notification types and channels",
+        "dependencies": ["com.gradlemedium205.common.entity.BaseEntity", "com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationType"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "userId",
+                "type": "String",
+                "description": "ID of the user"
+            },
+            {
+                "name": "type",
+                "type": "NotificationType",
+                "description": "Type of notification"
+            },
+            {
+                "name": "channel",
+                "type": "NotificationChannel",
+                "description": "Preferred notification channel"
+            },
+            {
+                "name": "isEnabled",
+                "type": "boolean",
+                "description": "Whether notifications are enabled for this type and channel"
+            },
+            {
+                "name": "frequency",
+                "type": "String",
+                "description": "Frequency preference (IMMEDIATE, DAILY, WEEKLY)"
+            },
+            {
+                "name": "quietHoursStart",
+                "type": "LocalTime",
+                "description": "Start time for quiet hours"
+            },
+            {
+                "name": "quietHoursEnd",
+                "type": "LocalTime",
+                "description": "End time for quiet hours"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUserId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get user ID"
+            },
+            {
+                "name": "setUserId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set user ID"
+            },
+            {
+                "name": "isEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if notifications are enabled"
+            },
+            {
+                "name": "setEnabled",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "enabled",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Set notification enabled status"
+            }
+        ]
+    },
+    {
+        "name": "NotificationHistory",
+        "package": "com.gradlemedium205.notification.entity",
+        "type": "model",
+        "description": "Entity for tracking notification delivery history and metrics",
+        "dependencies": ["com.gradlemedium205.common.entity.BaseEntity", "com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationStatus"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "notificationId",
+                "type": "String",
+                "description": "ID of the related notification"
+            },
+            {
+                "name": "recipientId",
+                "type": "String",
+                "description": "ID of the recipient"
+            },
+            {
+                "name": "channel",
+                "type": "NotificationChannel",
+                "description": "Channel used for delivery"
+            },
+            {
+                "name": "status",
+                "type": "NotificationStatus",
+                "description": "Final delivery status"
+            },
+            {
+                "name": "attempts",
+                "type": "Integer",
+                "description": "Number of delivery attempts"
+            },
+            {
+                "name": "errorMessage",
+                "type": "String",
+                "description": "Error message if delivery failed"
+            },
+            {
+                "name": "deliveryTime",
+                "type": "LocalDateTime",
+                "description": "Time when delivery was completed or failed"
+            },
+            {
+                "name": "responseCode",
+                "type": "String",
+                "description": "Response code from delivery service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getNotificationId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get notification ID"
+            },
+            {
+                "name": "setNotificationId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set notification ID"
+            },
+            {
+                "name": "getAttempts",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get number of attempts"
+            },
+            {
+                "name": "incrementAttempts",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Increment the attempt counter"
+            }
+        ]
+    }
+]

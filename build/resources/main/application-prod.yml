@@ -1,0 +1,269 @@
+# ===================================================================
+# Production Environment Configuration
+# Application: gradlemedium205
+# ===================================================================
+
+# Production-specific configuration overrides
+
+spring:
+  # Production JPA Configuration
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: none  # No automatic schema updates in production
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.MySQL5InnoDBDialect
+  
+  # Production datasource (MySQL)
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:ecommerce}?useSSL=true&serverTimezone=UTC
+    username: ${DB_USER:prod_user}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # Disable H2 console in production
+  h2:
+    console:
+      enabled: false
+  
+  # Cache Configuration
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000
+      cache-null-values: false
+
+# Server configuration for production
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain
+    min-response-size: 2048
+  tomcat:
+    max-threads: 400
+    min-spare-threads: 20
+    max-connections: 10000
+    accept-count: 500
+  error:
+    include-stacktrace: never
+    include-message: never
+  ssl:
+    enabled: true
+    key-store: ${KEY_STORE_PATH:classpath:keystore.p12}
+    key-store-password: ${KEY_STORE_PASSWORD:}
+    key-store-type: PKCS12
+    key-alias: ${KEY_ALIAS:tomcat}
+
+# Management/Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /management
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    root: WARN
+    com.ecommerce: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
+    com.amazonaws: WARN
+  file:
+    name: /var/log/gradlemedium205/application.log
+  logback:
+    rollingpolicy:
+      max-file-size: 100MB
+      max-history: 30
+      total-size-cap: 3GB
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# AWS Configuration for Production
+aws:
+  region: ${AWS_REGION:us-east-1}
+  credentials:
+    use-instance-profile: true  # Use EC2 instance role in production
+  dynamodb:
+    endpoint: ${DYNAMODB_ENDPOINT:https://dynamodb.${AWS_REGION:us-east-1}.amazonaws.com}
+    tables:
+      user-table: ${DYNAMODB_USER_TABLE:gradlemedium205-prod-users}
+      product-table: ${DYNAMODB_PRODUCT_TABLE:gradlemedium205-prod-products}
+      order-table: ${DYNAMODB_ORDER_TABLE:gradlemedium205-prod-orders}
+  sns:
+    endpoint: ${SNS_ENDPOINT:https://sns.${AWS_REGION:us-east-1}.amazonaws.com}
+    topics:
+      user-notifications: ${SNS_USER_TOPIC:gradlemedium205-prod-user-notifications}
+      order-notifications: ${SNS_ORDER_TOPIC:gradlemedium205-prod-order-notifications}
+      system-alerts: ${SNS_ALERTS_TOPIC:gradlemedium205-prod-system-alerts}
+  sqs:
+    endpoint: ${SQS_ENDPOINT:https://sqs.${AWS_REGION:us-east-1}.amazonaws.com}
+    queues:
+      order-processing: ${SQS_ORDER_QUEUE:gradlemedium205-prod-order-processing}
+      user-registration: ${SQS_USER_QUEUE:gradlemedium205-prod-user-registration}
+      notification-delivery: ${SQS_NOTIFICATION_QUEUE:gradlemedium205-prod-notification-delivery}
+    dlq-suffix: "-dead-letter"
+    visibility-timeout: 60  # seconds
+    message-retention-period: 345600  # 4 days in seconds
+
+# Application specific configuration for Production
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:} # Must be set via environment variable
+      token-validity-seconds: 86400
+    cors:
+      allowed-origins: ${CORS_ORIGINS:https://example.com,https://admin.example.com}
+      allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+      allowed-headers: Authorization,Content-Type
+      max-age: 3600
+  metrics:
+    reporting-frequency-seconds: 60
+    enable-detailed-metrics: true
+  features:
+    enable-cache: true
+    enable-security: true
+    enable-metrics: true
+    development-mode: false
+  monitoring:
+    alert-thresholds:
+      high-cpu-percent: 80
+      high-memory-percent: 80
+      slow-response-ms: 1000
+  health:
+    external-endpoints:
+      - name: payment-gateway
+        url: ${PAYMENT_GATEWAY_URL:https://payment.example.com/health}
+        timeout-ms: 3000
+      - name: shipping-service
+        url: ${SHIPPING_SERVICE_URL:https://shipping.example.com/health}
+        timeout-ms: 3000
+  gateway:
+    routes:
+      user-management: /users/**
+      product-catalog: /products/**,/categories/**
+      order-processing: /orders/**,/carts/**
+      notification-service: /notifications/**
+  integration-testing:
+    cleanup-test-data: false  # No test data in production
+    enabled: false  # Disabled in production
+  deployment:
+    enable-graceful-shutdown: true
+    shutdown-wait-seconds: 30
+    maintenance-mode: ${MAINTENANCE_MODE:false}
+    maintenance-message: ${MAINTENANCE_MESSAGE:System is currently under maintenance. Please try again later.}
+
+# Module-specific production configuration
+modules:
+  user-management:
+    password:
+      min-length: 10
+      require-special-chars: true
+      require-digits: true
+      max-age-days: 90
+    session-timeout-minutes: 30
+    max-failed-attempts: 5
+    account-lockout-minutes: 30
+    encryption:
+      algorithm: PBKDF2WithHmacSHA512
+      iterations: 10000
+  
+  product-catalog:
+    image:
+      storage-path: ${PRODUCT_IMAGE_PATH:/data/product-images}
+      max-size-kb: 5120
+      allowed-extensions: jpg,png,webp
+      cdn-enabled: true
+      cdn-base-url: ${CDN_URL:https://cdn.example.com/products}
+    search:
+      enable-full-text: true
+      results-per-page: 20
+      cache-ttl-seconds: 1800
+  
+  order-processing:
+    checkout:
+      timeout-seconds: 300
+      require-payment-confirmation: true
+    inventory:
+      reserve-on-checkout: true
+      reservation-timeout-minutes: 15
+    payment:
+      gateway-url: ${PAYMENT_GATEWAY_URL:https://payment.example.com/api}
+      default-currency: USD
+      timeout-seconds: 30
+  
+  notification:
+    email:
+      from-address: ${EMAIL_FROM:noreply@example.com}
+      enable-html: true
+      smtp:
+        host: ${SMTP_HOST:smtp.example.com}
+        port: ${SMTP_PORT:587}
+        username: ${SMTP_USER:}
+        password: ${SMTP_PASSWORD:}
+        auth: true
+        starttls: true
+    sms:
+      enabled: true
+      provider: aws-sns
+      max-daily-per-user: 10
+    push:
+      enabled: true
+      provider: aws-sns
+      firebase-server-key: ${FIREBASE_SERVER_KEY:}
+    templates-path: classpath:notification-templates/prod/
+
+# Feature flags for production
+feature-toggles:
+  new-user-registration: true
+  advanced-product-search: true
+  order-tracking: true
+  payment-gateway-integration: true
+  real-time-inventory: true
+  user-reviews: true
+  recommendation-engine: true
+
+# Redis configuration for caching and session management
+redis:
+  host: ${REDIS_HOST:localhost}
+  port: ${REDIS_PORT:6379}
+  password: ${REDIS_PASSWORD:}
+  timeout: 2000
+  database: 0
+  lettuce:
+    pool:
+      max-active: 8
+      max-idle: 8
+      min-idle: 2
+      max-wait: -1ms
+
+# FIXME: Configure SSL trust store for secure external connections
+
+# TODO: Configure high-availability settings for production clustering

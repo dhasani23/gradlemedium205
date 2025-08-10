@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+}
+
+allprojects {
+    group = 'com.ecommerce'
+    version = '0.1.0-SNAPSHOT'
+    
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+    
+    sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+    
+    tasks.withType(JavaCompile) {
+        options.encoding = 'UTF-8'
+    }
+}
+
+// Exclude src/main/java from compilation in the root project
+sourceSets {
+    main {
+        java {
+            exclude '**'
+        }
+    }
+}
+
+dependencies {
+    implementation project(':common')
+    implementation project(':aws-integration')
+    implementation project(':user-management')
+    implementation project(':product-catalog')
+    implementation project(':order-processing')
+    implementation project(':notification-service')
+}

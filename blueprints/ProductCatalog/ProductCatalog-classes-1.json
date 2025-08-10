@@ -1,0 +1,815 @@
+[
+    {
+        "name": "InventoryDto",
+        "package": "com.gradlemedium205.productcatalog.dto",
+        "type": "dto",
+        "description": "Data Transfer Object for Inventory entity containing stock information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Inventory ID"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product ID"
+            },
+            {
+                "name": "productName",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "quantity",
+                "type": "int",
+                "description": "Current stock quantity"
+            },
+            {
+                "name": "reservedQuantity",
+                "type": "int",
+                "description": "Reserved stock quantity"
+            },
+            {
+                "name": "availableQuantity",
+                "type": "int",
+                "description": "Available stock quantity"
+            },
+            {
+                "name": "reorderLevel",
+                "type": "int",
+                "description": "Reorder level"
+            },
+            {
+                "name": "location",
+                "type": "String",
+                "description": "Storage location"
+            },
+            {
+                "name": "lastUpdated",
+                "type": "LocalDateTime",
+                "description": "Last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets inventory ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets inventory ID"
+            },
+            {
+                "name": "getQuantity",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets current quantity"
+            },
+            {
+                "name": "setQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Sets current quantity"
+            }
+        ]
+    },
+    {
+        "name": "PriceDto",
+        "package": "com.gradlemedium205.productcatalog.dto",
+        "type": "dto",
+        "description": "Data Transfer Object for Price entity containing pricing information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Price ID"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product ID"
+            },
+            {
+                "name": "regularPrice",
+                "type": "BigDecimal",
+                "description": "Regular price"
+            },
+            {
+                "name": "salePrice",
+                "type": "BigDecimal",
+                "description": "Sale price"
+            },
+            {
+                "name": "currentPrice",
+                "type": "BigDecimal",
+                "description": "Current applicable price"
+            },
+            {
+                "name": "currency",
+                "type": "String",
+                "description": "Currency code"
+            },
+            {
+                "name": "effectiveDate",
+                "type": "LocalDate",
+                "description": "Price effective date"
+            },
+            {
+                "name": "expiryDate",
+                "type": "LocalDate",
+                "description": "Price expiry date"
+            },
+            {
+                "name": "taxRate",
+                "type": "BigDecimal",
+                "description": "Tax rate"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets price ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets price ID"
+            },
+            {
+                "name": "getCurrentPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Gets current applicable price"
+            },
+            {
+                "name": "setCurrentPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "currentPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Sets current applicable price"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchRequest",
+        "package": "com.gradlemedium205.productcatalog.dto",
+        "type": "dto",
+        "description": "Request DTO for product search containing search criteria and filters",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "searchTerm",
+                "type": "String",
+                "description": "Search term for product name/description"
+            },
+            {
+                "name": "categoryId",
+                "type": "Long",
+                "description": "Category filter"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Brand filter"
+            },
+            {
+                "name": "minPrice",
+                "type": "BigDecimal",
+                "description": "Minimum price filter"
+            },
+            {
+                "name": "maxPrice",
+                "type": "BigDecimal",
+                "description": "Maximum price filter"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Status filter"
+            },
+            {
+                "name": "sortBy",
+                "type": "String",
+                "description": "Sort field (name, price, createdDate)"
+            },
+            {
+                "name": "sortDirection",
+                "type": "String",
+                "description": "Sort direction (ASC, DESC)"
+            },
+            {
+                "name": "page",
+                "type": "int",
+                "description": "Page number"
+            },
+            {
+                "name": "size",
+                "type": "int",
+                "description": "Page size"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSearchTerm",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets search term"
+            },
+            {
+                "name": "setSearchTerm",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "searchTerm",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets search term"
+            },
+            {
+                "name": "hasFilters",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if any filters are applied"
+            },
+            {
+                "name": "hasPriceFilter",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if price filter is applied"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchResponse",
+        "package": "com.gradlemedium205.productcatalog.dto",
+        "type": "dto",
+        "description": "Response DTO for product search results with pagination support",
+        "dependencies": ["com.gradlemedium205.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "products",
+                "type": "List<ProductDto>",
+                "description": "List of products"
+            },
+            {
+                "name": "totalElements",
+                "type": "long",
+                "description": "Total number of elements"
+            },
+            {
+                "name": "totalPages",
+                "type": "int",
+                "description": "Total number of pages"
+            },
+            {
+                "name": "currentPage",
+                "type": "int",
+                "description": "Current page number"
+            },
+            {
+                "name": "pageSize",
+                "type": "int",
+                "description": "Page size"
+            },
+            {
+                "name": "hasNext",
+                "type": "boolean",
+                "description": "Has next page"
+            },
+            {
+                "name": "hasPrevious",
+                "type": "boolean",
+                "description": "Has previous page"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [],
+                "description": "Gets products list"
+            },
+            {
+                "name": "setProducts",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Sets products list"
+            },
+            {
+                "name": "getTotalElements",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Gets total elements count"
+            },
+            {
+                "name": "setTotalElements",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "totalElements",
+                        "type": "long"
+                    }
+                ],
+                "description": "Sets total elements count"
+            }
+        ]
+    },
+    {
+        "name": "ProductMapper",
+        "package": "com.gradlemedium205.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper utility for converting between Product entity and ProductDto",
+        "dependencies": ["com.gradlemedium205.productcatalog.entity.Product", "com.gradlemedium205.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Converts Product entity to ProductDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Converts ProductDto to Product entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<Product>"
+                    }
+                ],
+                "description": "Converts list of Product entities to list of ProductDto"
+            },
+            {
+                "name": "toEntityList",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "productDtos",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Converts list of ProductDto to list of Product entities"
+            },
+            {
+                "name": "updateEntity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    },
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Updates Product entity with data from ProductDto"
+            }
+        ]
+    },
+    {
+        "name": "CategoryMapper",
+        "package": "com.gradlemedium205.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper utility for converting between Category entity and CategoryDto",
+        "dependencies": ["com.gradlemedium205.productcatalog.entity.Category", "com.gradlemedium205.productcatalog.dto.CategoryDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Converts Category entity to CategoryDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Category",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Converts CategoryDto to Category entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categories",
+                        "type": "List<Category>"
+                    }
+                ],
+                "description": "Converts list of Category entities to list of CategoryDto"
+            },
+            {
+                "name": "toEntityList",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "categoryDtos",
+                        "type": "List<CategoryDto>"
+                    }
+                ],
+                "description": "Converts list of CategoryDto to list of Category entities"
+            },
+            {
+                "name": "updateEntity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    },
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Updates Category entity with data from CategoryDto"
+            }
+        ]
+    },
+    {
+        "name": "InventoryMapper",
+        "package": "com.gradlemedium205.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper utility for converting between Inventory entity and InventoryDto",
+        "dependencies": ["com.gradlemedium205.productcatalog.entity.Inventory", "com.gradlemedium205.productcatalog.dto.InventoryDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "inventory",
+                        "type": "Inventory"
+                    }
+                ],
+                "description": "Converts Inventory entity to InventoryDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Inventory",
+                "parameters": [
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    }
+                ],
+                "description": "Converts InventoryDto to Inventory entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<InventoryDto>",
+                "parameters": [
+                    {
+                        "name": "inventories",
+                        "type": "List<Inventory>"
+                    }
+                ],
+                "description": "Converts list of Inventory entities to list of InventoryDto"
+            },
+            {
+                "name": "toEntityList",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "inventoryDtos",
+                        "type": "List<InventoryDto>"
+                    }
+                ],
+                "description": "Converts list of InventoryDto to list of Inventory entities"
+            },
+            {
+                "name": "updateEntity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    },
+                    {
+                        "name": "inventory",
+                        "type": "Inventory"
+                    }
+                ],
+                "description": "Updates Inventory entity with data from InventoryDto"
+            }
+        ]
+    },
+    {
+        "name": "PriceMapper",
+        "package": "com.gradlemedium205.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper utility for converting between Price entity and PriceDto",
+        "dependencies": ["com.gradlemedium205.productcatalog.entity.Price", "com.gradlemedium205.productcatalog.dto.PriceDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "PriceDto",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "Price"
+                    }
+                ],
+                "description": "Converts Price entity to PriceDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Price",
+                "parameters": [
+                    {
+                        "name": "priceDto",
+                        "type": "PriceDto"
+                    }
+                ],
+                "description": "Converts PriceDto to Price entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<PriceDto>",
+                "parameters": [
+                    {
+                        "name": "prices",
+                        "type": "List<Price>"
+                    }
+                ],
+                "description": "Converts list of Price entities to list of PriceDto"
+            },
+            {
+                "name": "toEntityList",
+                "returnType": "List<Price>",
+                "parameters": [
+                    {
+                        "name": "priceDtos",
+                        "type": "List<PriceDto>"
+                    }
+                ],
+                "description": "Converts list of PriceDto to list of Price entities"
+            },
+            {
+                "name": "updateEntity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "priceDto",
+                        "type": "PriceDto"
+                    },
+                    {
+                        "name": "price",
+                        "type": "Price"
+                    }
+                ],
+                "description": "Updates Price entity with data from PriceDto"
+            }
+        ]
+    },
+    {
+        "name": "ProductRepository",
+        "package": "com.gradlemedium205.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository interface for Product entity providing CRUD operations and custom query methods",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium205.productcatalog.entity.Product"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductCode",
+                "returnType": "Optional<Product>",
+                "parameters": [
+                    {
+                        "name": "productCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds product by product code"
+            },
+            {
+                "name": "findByNameContainingIgnoreCase",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds products by name containing search term"
+            },
+            {
+                "name": "findByCategoryId",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds products by category ID"
+            },
+            {
+                "name": "findByBrand",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds products by brand"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds products by status"
+            },
+            {
+                "name": "findByNameOrDescriptionContainingIgnoreCase",
+                "returnType": "Page<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    },
+                    {
+                        "name": "description",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pageable",
+                        "type": "Pageable"
+                    }
+                ],
+                "description": "Finds products by name or description with pagination"
+            },
+            {
+                "name": "countByStatus",
+                "returnType": "long",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Counts products by status"
+            }
+        ]
+    },
+    {
+        "name": "CategoryRepository",
+        "package": "com.gradlemedium205.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository interface for Category entity with methods for hierarchical category operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium205.productcatalog.entity.Category"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByCategoryCode",
+                "returnType": "Optional<Category>",
+                "parameters": [
+                    {
+                        "name": "categoryCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds category by category code"
+            },
+            {
+                "name": "findByParentCategoryIsNull",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Finds root categories (no parent)"
+            },
+            {
+                "name": "findByParentCategoryId",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds subcategories by parent category ID"
+            },
+            {
+                "name": "findByActiveTrue",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Finds active categories"
+            },
+            {
+                "name": "findByActiveTrueOrderByDisplayOrder",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Finds active categories ordered by display order"
+            },
+            {
+                "name": "findByNameContainingIgnoreCase",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds categories by name containing search term"
+            },
+            {
+                "name": "countByParentCategoryId",
+                "returnType": "long",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Counts subcategories by parent category ID"
+            }
+        ]
+    }
+]

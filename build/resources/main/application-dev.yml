@@ -1,0 +1,167 @@
+# ===================================================================
+# Development Environment Configuration
+# Application: gradlemedium205
+# ===================================================================
+
+# Override the default settings for development environment
+
+spring:
+  # Development-specific JPA Configuration
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  
+  # Development datasource (H2 in-memory database)
+  datasource:
+    url: jdbc:h2:mem:ecommercedb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: devuser
+    password: devpassword
+    
+  # Enable H2 console for development
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+# Server configuration for development
+server:
+  port: 8080
+  error:
+    include-stacktrace: always
+    include-message: always
+
+# Development logging configuration
+logging:
+  level:
+    root: INFO
+    com.ecommerce: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    com.amazonaws: DEBUG
+
+# AWS development configuration (using localstack)
+aws:
+  region: us-east-1
+  credentials:
+    use-instance-profile: false
+    access-key: dev-access-key
+    secret-key: dev-secret-key
+  dynamodb:
+    endpoint: http://localhost:4569
+    create-tables-on-startup: true
+  sns:
+    endpoint: http://localhost:4575
+    create-topics-on-startup: true
+  sqs:
+    endpoint: http://localhost:4576
+    create-queues-on-startup: true
+    local-queue-config:
+      auto-create: true
+      listener:
+        max-messages-per-poll: 10
+
+# Application specific development configuration
+app:
+  security:
+    jwt:
+      secret: dev-jwt-secret-key-for-local-testing
+      token-validity-seconds: 86400
+    cors:
+      allowed-origins: http://localhost:3000,http://localhost:8080
+      allow-credentials: true
+  features:
+    enable-cache: false  # Disable caching in development
+    enable-security: true
+    enable-metrics: true
+    development-mode: true
+  metrics:
+    reporting-frequency-seconds: 15
+    enable-detailed-metrics: true
+  monitoring:
+    alert-thresholds:
+      high-cpu-percent: 90  # Higher threshold in dev
+      high-memory-percent: 90
+      slow-response-ms: 5000  # More lenient in dev
+  health:
+    external-endpoints:
+      - name: mock-payment-gateway
+        url: http://localhost:9090/health
+        timeout-ms: 1000
+  integration-testing:
+    cleanup-test-data: true
+    generate-test-data-on-startup: true
+    max-test-duration-seconds: 60
+  deployment:
+    enable-graceful-shutdown: false
+    hot-reload-enabled: true
+
+# Module-specific development configuration
+modules:
+  user-management:
+    password:
+      min-length: 4  # Relaxed for development
+      require-special-chars: false  # Relaxed for development
+      require-digits: false  # Relaxed for development
+    development:
+      create-test-users: true
+      default-admin-user: admin
+      default-admin-password: admin123
+  
+  product-catalog:
+    image:
+      storage-path: ./dev-data/product-images
+      max-size-kb: 10240  # Larger limit for dev
+    search:
+      enable-full-text: true
+      enable-fuzzy-search: true  # Enable in dev for testing
+      results-per-page: 50  # More results in dev
+    development:
+      generate-sample-products: true
+      sample-products-count: 100
+  
+  order-processing:
+    checkout:
+      timeout-seconds: 600  # Longer timeout for debugging
+      require-payment-confirmation: false  # Skip in dev
+    inventory:
+      reserve-on-checkout: true
+      reservation-timeout-minutes: 30  # Longer in dev
+    development:
+      simulate-payment-gateway: true
+      generate-sample-orders: true
+  
+  notification:
+    email:
+      from-address: dev-noreply@gradlemedium205.example.com
+      smtp:
+        host: localhost
+        port: 1025  # MailHog default port
+        username: devuser
+        password: devpassword
+    sms:
+      enabled: true
+      simulation-mode: true  # Don't actually send SMS in dev
+    push:
+      enabled: true
+      simulation-mode: true  # Don't actually send push notifications in dev
+    development:
+      log-notifications: true
+      console-notifications: true
+
+# Development-specific feature toggles
+feature-toggles:
+  new-user-registration: true
+  advanced-product-search: true
+  order-tracking: true
+  payment-gateway-integration: false  # Use simulation in dev
+  real-time-inventory: true
+  user-reviews: true
+
+# TODO: Remove this configuration in production environments

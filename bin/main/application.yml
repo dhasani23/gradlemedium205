@@ -1,0 +1,183 @@
+# ===================================================================
+# Spring Boot main application configuration file
+# ===================================================================
+spring:
+  application:
+    name: gradlemedium205
+  profiles:
+    active: dev
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  # Datasource Configuration (fallback to H2 for local dev)
+  datasource:
+    url: jdbc:h2:mem:ecommercedb
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  # Cache Configuration
+  cache:
+    type: caffeine
+    cache-names: products,users,categories
+    caffeine:
+      spec: maximumSize=500,expireAfterAccess=600s
+
+# Server Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+  tomcat:
+    max-threads: 200
+    min-spare-threads: 10
+
+# Management/Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /management
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  info:
+    git:
+      mode: full
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.ecommerce: DEBUG
+    org.springframework: INFO
+    org.hibernate: INFO
+    com.amazonaws: WARN
+
+# AWS Configuration
+aws:
+  region: us-east-1
+  # AWS credentials are preferably set via environment variables or instance roles
+  credentials:
+    use-instance-profile: false  # Set to true in production
+    # access-key: ${AWS_ACCESS_KEY:}  # Uncomment in dev environments
+    # secret-key: ${AWS_SECRET_KEY:}  # Uncomment in dev environments
+  dynamodb:
+    endpoint: http://localhost:8000  # Local DynamoDB for development
+    tables:
+      user-table: gradlemedium205-users
+      product-table: gradlemedium205-products
+      order-table: gradlemedium205-orders
+  sns:
+    endpoint: http://localhost:4575  # Local SNS for development
+    topics:
+      user-notifications: gradlemedium205-user-notifications
+      order-notifications: gradlemedium205-order-notifications
+      system-alerts: gradlemedium205-system-alerts
+  sqs:
+    endpoint: http://localhost:4576  # Local SQS for development
+    queues:
+      order-processing: gradlemedium205-order-processing
+      user-registration: gradlemedium205-user-registration
+      notification-delivery: gradlemedium205-notification-delivery
+    dlq-suffix: "-dead-letter"
+    visibility-timeout: 30  # seconds
+    message-retention-period: 345600  # 4 days in seconds
+
+# Application specific configuration
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:verySecretKeyThatShouldBeChangedInProduction}
+      token-validity-seconds: 86400
+    cors:
+      allowed-origins: http://localhost:3000,http://localhost:8080
+      allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+      allowed-headers: Authorization,Content-Type
+      max-age: 3600
+  metrics:
+    reporting-frequency-seconds: 60
+    enable-detailed-metrics: true
+  features:
+    enable-cache: true
+    enable-security: true
+    enable-metrics: true
+  monitoring:
+    alert-thresholds:
+      high-cpu-percent: 80
+      high-memory-percent: 80
+      slow-response-ms: 2000
+  health:
+    external-endpoints:
+      - name: payment-gateway
+        url: https://payment-gateway.example.com/health
+        timeout-ms: 5000
+  gateway:
+    routes:
+      user-management: /users/**
+      product-catalog: /products/**,/categories/**
+      order-processing: /orders/**,/carts/**
+      notification-service: /notifications/**
+  integration-testing:
+    cleanup-test-data: true
+    max-test-duration-seconds: 30
+  deployment:
+    enable-graceful-shutdown: true
+    shutdown-wait-seconds: 30
+
+# Module-specific configuration
+modules:
+  user-management:
+    password:
+      min-length: 8
+      require-special-chars: true
+      require-digits: true
+    session-timeout-minutes: 30
+    max-failed-attempts: 5
+  
+  product-catalog:
+    image:
+      storage-path: /data/product-images
+      max-size-kb: 5120
+      allowed-extensions: jpg,png,webp
+    search:
+      enable-full-text: true
+      results-per-page: 20
+  
+  order-processing:
+    checkout:
+      timeout-seconds: 300
+      require-payment-confirmation: true
+    inventory:
+      reserve-on-checkout: true
+      reservation-timeout-minutes: 15
+  
+  notification:
+    email:
+      from-address: noreply@gradlemedium205.example.com
+      enable-html: true
+    sms:
+      enabled: true
+      provider: aws-sns
+    push:
+      enabled: true
+      provider: aws-sns
+    templates-path: classpath:notification-templates/
+
+# TODO: Configure environment-specific overrides in application-{env}.yml files

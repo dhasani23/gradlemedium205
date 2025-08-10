@@ -1,0 +1,63 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.0.0.RELEASE'
+    id 'io.spring.dependency-management' version '1.0.5.RELEASE'
+}
+
+dependencies {
+    // Internal module dependencies
+    implementation project(':common')
+    implementation project(':aws-integration')
+    implementation project(':user-management')
+    implementation project(':product-catalog')
+    implementation project(':order-processing')
+    implementation project(':notification-service')
+    
+    // Spring Boot dependencies
+    implementation 'org.springframework.boot:spring-boot-starter:2.0.0.RELEASE'
+    implementation 'org.springframework.boot:spring-boot-starter-web:2.0.0.RELEASE'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator:2.0.0.RELEASE'
+    implementation 'org.springframework.boot:spring-boot-starter-security:2.0.0.RELEASE'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa:2.0.0.RELEASE'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc:2.0.0.RELEASE'
+    implementation 'org.springframework.boot:spring-boot-starter-aop:2.0.0.RELEASE'
+    
+    // Micrometer for metrics
+    implementation 'io.micrometer:micrometer-registry-prometheus:1.0.0'
+    
+    // AOP dependencies
+    implementation 'org.aspectj:aspectjrt:1.9.1'
+    implementation 'org.aspectj:aspectjweaver:1.9.1'
+    
+    // JWT dependencies
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.2'
+    implementation 'io.jsonwebtoken:jjwt-impl:0.11.2'
+    implementation 'io.jsonwebtoken:jjwt-jackson:0.11.2'
+    
+    // AWS SDK dependencies
+    implementation 'com.amazonaws:aws-java-sdk-dynamodb:1.11.300'
+    implementation 'com.amazonaws:aws-java-sdk-sns:1.11.300'
+    implementation 'com.amazonaws:aws-java-sdk-sqs:1.11.300'
+    
+    // Lombok for boilerplate reduction
+    compileOnly 'org.projectlombok:lombok:1.18.4'
+    annotationProcessor 'org.projectlombok:lombok:1.18.4'
+    
+    // Jackson for JSON processing
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.9.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.9.0'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.9.0'
+    
+    // Database dependencies
+    implementation 'com.h2database:h2:1.4.197'
+    
+    // Testing dependencies
+    testImplementation 'junit:junit:4.12'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test:2.0.0.RELEASE'
+}
+
+bootJar {
+    mainClassName = 'com.ecommerce.GradleMedium205Application'
+    baseName = 'gradlemedium205'
+    version = project.version
+}

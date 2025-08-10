@@ -1,0 +1,475 @@
+[
+    {
+        "name": "AuditInfo",
+        "package": "com.gradlemedium205.common.dto",
+        "type": "dto",
+        "description": "Data transfer object containing audit information including creation and modification timestamps and user information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "createdBy",
+                "type": "String",
+                "description": "Username or ID of the user who created the record"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the record was created"
+            },
+            {
+                "name": "modifiedBy",
+                "type": "String",
+                "description": "Username or ID of the user who last modified the record"
+            },
+            {
+                "name": "modifiedAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the record was last modified"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCreatedBy",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the creator user information"
+            },
+            {
+                "name": "setCreatedBy",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "createdBy",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the creator user information"
+            },
+            {
+                "name": "getCreatedAt",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Gets the creation timestamp"
+            },
+            {
+                "name": "setCreatedAt",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "createdAt",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Sets the creation timestamp"
+            },
+            {
+                "name": "getModifiedBy",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the modifier user information"
+            },
+            {
+                "name": "setModifiedBy",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "modifiedBy",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the modifier user information"
+            },
+            {
+                "name": "getModifiedAt",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Gets the modification timestamp"
+            },
+            {
+                "name": "setModifiedAt",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "modifiedAt",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Sets the modification timestamp"
+            }
+        ]
+    },
+    {
+        "name": "ApiResponse",
+        "package": "com.gradlemedium205.common.dto",
+        "type": "dto",
+        "description": "Generic API response wrapper providing standardized response format for all REST endpoints including success/error status, data, and messages",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "success",
+                "type": "boolean",
+                "description": "Indicates whether the API call was successful"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Response message or error description"
+            },
+            {
+                "name": "data",
+                "type": "T",
+                "description": "Response data payload"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the response was generated"
+            },
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Error code if the response indicates an error"
+            }
+        ],
+        "methods": [
+            {
+                "name": "success",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "T"
+                    }
+                ],
+                "description": "Creates a successful API response with data"
+            },
+            {
+                "name": "success",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "T"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates a successful API response with data and message"
+            },
+            {
+                "name": "error",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates an error API response with message"
+            },
+            {
+                "name": "error",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates an error API response with error code and message"
+            },
+            {
+                "name": "isSuccess",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the response indicates success"
+            },
+            {
+                "name": "getData",
+                "returnType": "T",
+                "parameters": [],
+                "description": "Gets the response data"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the response message"
+            },
+            {
+                "name": "getErrorCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the error code"
+            },
+            {
+                "name": "getTimestamp",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Gets the response timestamp"
+            }
+        ]
+    },
+    {
+        "name": "PagedResponse",
+        "package": "com.gradlemedium205.common.dto",
+        "type": "dto",
+        "description": "Response wrapper for paginated data including page information, total counts, and data collection",
+        "dependencies": ["com.gradlemedium205.common.dto.ApiResponse"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.dto.ApiResponse",
+        "fields": [
+            {
+                "name": "content",
+                "type": "List<T>",
+                "description": "List of items for the current page"
+            },
+            {
+                "name": "pageNumber",
+                "type": "int",
+                "description": "Current page number (0-based)"
+            },
+            {
+                "name": "pageSize",
+                "type": "int",
+                "description": "Number of items per page"
+            },
+            {
+                "name": "totalElements",
+                "type": "long",
+                "description": "Total number of elements across all pages"
+            },
+            {
+                "name": "totalPages",
+                "type": "int",
+                "description": "Total number of pages"
+            },
+            {
+                "name": "first",
+                "type": "boolean",
+                "description": "Indicates if this is the first page"
+            },
+            {
+                "name": "last",
+                "type": "boolean",
+                "description": "Indicates if this is the last page"
+            },
+            {
+                "name": "hasNext",
+                "type": "boolean",
+                "description": "Indicates if there is a next page"
+            },
+            {
+                "name": "hasPrevious",
+                "type": "boolean",
+                "description": "Indicates if there is a previous page"
+            }
+        ],
+        "methods": [
+            {
+                "name": "PagedResponse",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "content",
+                        "type": "List<T>"
+                    },
+                    {
+                        "name": "pageNumber",
+                        "type": "int"
+                    },
+                    {
+                        "name": "pageSize",
+                        "type": "int"
+                    },
+                    {
+                        "name": "totalElements",
+                        "type": "long"
+                    }
+                ],
+                "description": "Constructor for creating paged response"
+            },
+            {
+                "name": "getContent",
+                "returnType": "List<T>",
+                "parameters": [],
+                "description": "Gets the content list for current page"
+            },
+            {
+                "name": "getPageNumber",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets the current page number"
+            },
+            {
+                "name": "getPageSize",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets the page size"
+            },
+            {
+                "name": "getTotalElements",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Gets the total number of elements"
+            },
+            {
+                "name": "getTotalPages",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets the total number of pages"
+            },
+            {
+                "name": "isFirst",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if this is the first page"
+            },
+            {
+                "name": "isLast",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if this is the last page"
+            },
+            {
+                "name": "hasNext",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if there is a next page"
+            },
+            {
+                "name": "hasPrevious",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if there is a previous page"
+            }
+        ]
+    },
+    {
+        "name": "CommonConfiguration",
+        "package": "com.gradlemedium205.common.config",
+        "type": "configuration",
+        "description": "Spring configuration class providing common beans and configuration for shared components including JSON serialization and validation",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "objectMapper",
+                "returnType": "ObjectMapper",
+                "parameters": [],
+                "description": "Creates and configures Jackson ObjectMapper bean for JSON operations"
+            },
+            {
+                "name": "validator",
+                "returnType": "Validator",
+                "parameters": [],
+                "description": "Creates JSR-303 Validator bean for validation operations"
+            },
+            {
+                "name": "taskExecutor",
+                "returnType": "TaskExecutor",
+                "parameters": [],
+                "description": "Creates TaskExecutor bean for asynchronous operations"
+            },
+            {
+                "name": "dateTimeFormatter",
+                "returnType": "DateTimeFormatter",
+                "parameters": [],
+                "description": "Creates DateTimeFormatter bean for consistent date formatting"
+            }
+        ]
+    },
+    {
+        "name": "LoggingAspect",
+        "package": "com.gradlemedium205.common.aspect",
+        "type": "aspect",
+        "description": "AOP aspect for logging method execution, parameters, and execution time across all modules",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger instance for the aspect"
+            }
+        ],
+        "methods": [
+            {
+                "name": "logExecutionTime",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "joinPoint",
+                        "type": "ProceedingJoinPoint"
+                    }
+                ],
+                "description": "Around advice that logs method execution time"
+            },
+            {
+                "name": "logMethodEntry",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "joinPoint",
+                        "type": "JoinPoint"
+                    }
+                ],
+                "description": "Before advice that logs method entry with parameters"
+            },
+            {
+                "name": "logMethodExit",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "joinPoint",
+                        "type": "JoinPoint"
+                    },
+                    {
+                        "name": "result",
+                        "type": "Object"
+                    }
+                ],
+                "description": "AfterReturning advice that logs method exit with return value"
+            },
+            {
+                "name": "logException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "joinPoint",
+                        "type": "JoinPoint"
+                    },
+                    {
+                        "name": "exception",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "AfterThrowing advice that logs exceptions"
+            },
+            {
+                "name": "getMethodSignature",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "joinPoint",
+                        "type": "JoinPoint"
+                    }
+                ],
+                "description": "Utility method to get method signature string"
+            }
+        ]
+    }
+]

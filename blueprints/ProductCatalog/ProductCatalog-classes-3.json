@@ -1,0 +1,567 @@
+[
+    {
+        "name": "ProductImageService",
+        "package": "com.gradlemedium205.productcatalog.service",
+        "type": "service",
+        "description": "Product image service handling image upload, storage, and retrieval operations",
+        "dependencies": ["com.gradlemedium205.productcatalog.repository.ProductImageRepository", "com.gradlemedium205.productcatalog.service.ProductService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productImageRepository",
+                "type": "ProductImageRepository",
+                "description": "Product image repository"
+            },
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "uploadImage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "imageData",
+                        "type": "byte[]"
+                    },
+                    {
+                        "name": "imageType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Uploads product image"
+            },
+            {
+                "name": "getProductImages",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets all images for a product"
+            },
+            {
+                "name": "getPrimaryImage",
+                "returnType": "ProductImage",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets primary image for a product"
+            },
+            {
+                "name": "deleteImage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "imageId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes a product image"
+            },
+            {
+                "name": "updateImageOrder",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "imageOrders",
+                        "type": "Map<Long, Integer>"
+                    }
+                ],
+                "description": "Updates display order of images"
+            },
+            {
+                "name": "setAsPrimary",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "imageId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets image as primary"
+            },
+            {
+                "name": "validateImage",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "imageData",
+                        "type": "byte[]"
+                    }
+                ],
+                "description": "Validates image data"
+            }
+        ]
+    },
+    {
+        "name": "ProductController",
+        "package": "com.gradlemedium205.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller exposing product management endpoints for CRUD operations",
+        "dependencies": ["com.gradlemedium205.productcatalog.service.ProductService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createProduct",
+                "returnType": "ResponseEntity<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Creates a new product"
+            },
+            {
+                "name": "updateProduct",
+                "returnType": "ResponseEntity<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Updates an existing product"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "ResponseEntity<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets product by ID"
+            },
+            {
+                "name": "getProductByCode",
+                "returnType": "ResponseEntity<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets product by code"
+            },
+            {
+                "name": "deleteProduct",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes a product"
+            },
+            {
+                "name": "getAllProducts",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [],
+                "description": "Gets all products"
+            },
+            {
+                "name": "getProductsByCategory",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets products by category"
+            },
+            {
+                "name": "getProductsByBrand",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets products by brand"
+            }
+        ]
+    },
+    {
+        "name": "CategoryController",
+        "package": "com.gradlemedium205.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for category management and hierarchical category operations",
+        "dependencies": ["com.gradlemedium205.productcatalog.service.CategoryService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryService",
+                "type": "CategoryService",
+                "description": "Category service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createCategory",
+                "returnType": "ResponseEntity<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Creates a new category"
+            },
+            {
+                "name": "updateCategory",
+                "returnType": "ResponseEntity<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Updates an existing category"
+            },
+            {
+                "name": "getCategory",
+                "returnType": "ResponseEntity<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets category by ID"
+            },
+            {
+                "name": "getCategoryByCode",
+                "returnType": "ResponseEntity<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categoryCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets category by code"
+            },
+            {
+                "name": "deleteCategory",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes a category"
+            },
+            {
+                "name": "getAllCategories",
+                "returnType": "ResponseEntity<List<CategoryDto>>",
+                "parameters": [],
+                "description": "Gets all categories"
+            },
+            {
+                "name": "getRootCategories",
+                "returnType": "ResponseEntity<List<CategoryDto>>",
+                "parameters": [],
+                "description": "Gets root categories"
+            },
+            {
+                "name": "getSubCategories",
+                "returnType": "ResponseEntity<List<CategoryDto>>",
+                "parameters": [
+                    {
+                        "name": "parentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets subcategories"
+            }
+        ]
+    },
+    {
+        "name": "InventoryController",
+        "package": "com.gradlemedium205.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for inventory management and stock level operations",
+        "dependencies": ["com.gradlemedium205.productcatalog.service.InventoryService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Inventory service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getInventory",
+                "returnType": "ResponseEntity<InventoryDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets inventory by product ID"
+            },
+            {
+                "name": "updateStock",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Updates stock quantity"
+            },
+            {
+                "name": "reserveStock",
+                "returnType": "ResponseEntity<Boolean>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Reserves stock"
+            },
+            {
+                "name": "releaseStock",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Releases reserved stock"
+            },
+            {
+                "name": "checkAvailability",
+                "returnType": "ResponseEntity<Boolean>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Checks stock availability"
+            },
+            {
+                "name": "getLowStockProducts",
+                "returnType": "ResponseEntity<List<InventoryDto>>",
+                "parameters": [],
+                "description": "Gets products with low stock"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchController",
+        "package": "com.gradlemedium205.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller providing product search and filtering endpoints",
+        "dependencies": ["com.gradlemedium205.productcatalog.service.ProductSearchService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productSearchService",
+                "type": "ProductSearchService",
+                "description": "Product search service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "ResponseEntity<ProductSearchResponse>",
+                "parameters": [
+                    {
+                        "name": "searchRequest",
+                        "type": "ProductSearchRequest"
+                    }
+                ],
+                "description": "Searches products with filters"
+            },
+            {
+                "name": "searchByName",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Searches products by name"
+            },
+            {
+                "name": "searchByCategory",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Searches products by category"
+            },
+            {
+                "name": "searchByPriceRange",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Searches products by price range"
+            },
+            {
+                "name": "getPopularProducts",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Gets popular products"
+            },
+            {
+                "name": "getRecentProducts",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Gets recent products"
+            },
+            {
+                "name": "getFeaturedProducts",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Gets featured products"
+            }
+        ]
+    },
+    {
+        "name": "ProductCatalogConfig",
+        "package": "com.gradlemedium205.productcatalog.config",
+        "type": "config",
+        "description": "Configuration class for ProductCatalog module settings and bean definitions",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "productMapper",
+                "returnType": "ProductMapper",
+                "parameters": [],
+                "description": "Creates ProductMapper bean"
+            },
+            {
+                "name": "categoryMapper",
+                "returnType": "CategoryMapper",
+                "parameters": [],
+                "description": "Creates CategoryMapper bean"
+            },
+            {
+                "name": "inventoryMapper",
+                "returnType": "InventoryMapper",
+                "parameters": [],
+                "description": "Creates InventoryMapper bean"
+            },
+            {
+                "name": "priceMapper",
+                "returnType": "PriceMapper",
+                "parameters": [],
+                "description": "Creates PriceMapper bean"
+            },
+            {
+                "name": "productUtils",
+                "returnType": "ProductUtils",
+                "parameters": [],
+                "description": "Creates ProductUtils bean"
+            },
+            {
+                "name": "restTemplate",
+                "returnType": "RestTemplate",
+                "parameters": [],
+                "description": "Creates RestTemplate bean"
+            },
+            {
+                "name": "objectMapper",
+                "returnType": "ObjectMapper",
+                "parameters": [],
+                "description": "Creates ObjectMapper bean"
+            }
+        ]
+    }
+]

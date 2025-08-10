@@ -1,0 +1,198 @@
+[
+    {
+        "name": "SqsConsumerImpl",
+        "package": "com.gradlemedium205.awsintegration.service.impl",
+        "type": "service",
+        "description": "Implementation of SQS consumer service for receiving and processing messages from SQS queues with polling and error handling",
+        "dependencies": [],
+        "implements": ["com.gradlemedium205.awsintegration.service.SqsConsumer"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSQS",
+                "type": "AmazonSQS",
+                "description": "SQS client for AWS operations"
+            },
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for this class"
+            }
+        ],
+        "methods": [
+            {
+                "name": "SqsConsumerImpl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amazonSQS",
+                        "type": "AmazonSQS"
+                    },
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Constructor with SQS client and AWS properties"
+            },
+            {
+                "name": "receiveMessages",
+                "returnType": "List<Message>",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Receive messages from SQS queue with default settings"
+            },
+            {
+                "name": "receiveMessages",
+                "returnType": "List<Message>",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "maxMessages",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Receive specified number of messages from SQS queue"
+            },
+            {
+                "name": "deleteMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "receiptHandle",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete a message from SQS queue using receipt handle"
+            },
+            {
+                "name": "deleteMessages",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messages",
+                        "type": "List<Message>"
+                    }
+                ],
+                "description": "Delete multiple messages from SQS queue"
+            },
+            {
+                "name": "changeMessageVisibility",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "receiptHandle",
+                        "type": "String"
+                    },
+                    {
+                        "name": "visibilityTimeout",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Change visibility timeout for a message in SQS queue"
+            },
+            {
+                "name": "purgeQueue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Purge all messages from SQS queue"
+            },
+            {
+                "name": "validateQueueUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate SQS queue URL format"
+            },
+            {
+                "name": "handleSqsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "e",
+                        "type": "Exception"
+                    },
+                    {
+                        "name": "operation",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handle SQS specific exceptions and convert to SqsException"
+            },
+            {
+                "name": "createReceiveMessageRequest",
+                "returnType": "ReceiveMessageRequest",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "maxMessages",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Create receive message request with appropriate settings"
+            },
+            {
+                "name": "createDeleteMessageBatchRequest",
+                "returnType": "DeleteMessageBatchRequest",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messages",
+                        "type": "List<Message>"
+                    }
+                ],
+                "description": "Create delete message batch request for multiple messages"
+            },
+            {
+                "name": "processMessage",
+                "returnType": "MessageDto",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "Message"
+                    }
+                ],
+                "description": "Process and convert SQS message to MessageDto"
+            }
+        ]
+    }
+]

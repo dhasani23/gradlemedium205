@@ -1,0 +1,1023 @@
+[
+    {
+        "name": "AwsException",
+        "package": "com.gradlemedium205.awsintegration.exception",
+        "type": "exception",
+        "description": "Custom exception class for AWS integration related errors and failures",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "awsErrorCode",
+                "type": "String",
+                "description": "AWS specific error code for the exception"
+            },
+            {
+                "name": "awsServiceName",
+                "type": "String",
+                "description": "Name of the AWS service that caused the exception"
+            }
+        ],
+        "methods": [
+            {
+                "name": "AwsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message parameter"
+            },
+            {
+                "name": "AwsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with message and cause parameters"
+            },
+            {
+                "name": "AwsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "awsErrorCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "awsServiceName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message, AWS error code, and service name"
+            },
+            {
+                "name": "getAwsErrorCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the AWS error code"
+            },
+            {
+                "name": "getAwsServiceName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the AWS service name"
+            }
+        ]
+    },
+    {
+        "name": "DynamoDbException",
+        "package": "com.gradlemedium205.awsintegration.exception",
+        "type": "exception",
+        "description": "Specific exception class for DynamoDB related errors and failures",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium205.awsintegration.exception.AwsException",
+        "fields": [
+            {
+                "name": "tableName",
+                "type": "String",
+                "description": "Name of the DynamoDB table involved in the error"
+            },
+            {
+                "name": "operationType",
+                "type": "String",
+                "description": "Type of DynamoDB operation that failed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "DynamoDbException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message parameter"
+            },
+            {
+                "name": "DynamoDbException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "tableName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "operationType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message, table name, and operation type"
+            },
+            {
+                "name": "getTableName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the DynamoDB table name"
+            },
+            {
+                "name": "getOperationType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the operation type"
+            }
+        ]
+    },
+    {
+        "name": "SnsException",
+        "package": "com.gradlemedium205.awsintegration.exception",
+        "type": "exception",
+        "description": "Specific exception class for SNS related errors and failures",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium205.awsintegration.exception.AwsException",
+        "fields": [
+            {
+                "name": "topicArn",
+                "type": "String",
+                "description": "ARN of the SNS topic involved in the error"
+            },
+            {
+                "name": "messageId",
+                "type": "String",
+                "description": "ID of the SNS message that failed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "SnsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message parameter"
+            },
+            {
+                "name": "SnsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message and topic ARN"
+            },
+            {
+                "name": "getTopicArn",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the SNS topic ARN"
+            },
+            {
+                "name": "getMessageId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the SNS message ID"
+            }
+        ]
+    },
+    {
+        "name": "SqsException",
+        "package": "com.gradlemedium205.awsintegration.exception",
+        "type": "exception",
+        "description": "Specific exception class for SQS related errors and failures",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium205.awsintegration.exception.AwsException",
+        "fields": [
+            {
+                "name": "queueUrl",
+                "type": "String",
+                "description": "URL of the SQS queue involved in the error"
+            },
+            {
+                "name": "receiptHandle",
+                "type": "String",
+                "description": "Receipt handle of the SQS message that failed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "SqsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message parameter"
+            },
+            {
+                "name": "SqsException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message and queue URL"
+            },
+            {
+                "name": "getQueueUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the SQS queue URL"
+            },
+            {
+                "name": "getReceiptHandle",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the SQS receipt handle"
+            }
+        ]
+    },
+    {
+        "name": "MessageDto",
+        "package": "com.gradlemedium205.awsintegration.dto",
+        "type": "dto",
+        "description": "Data transfer object for messages being sent through SNS or SQS services",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "String",
+                "description": "Unique identifier for the message"
+            },
+            {
+                "name": "content",
+                "type": "String",
+                "description": "Content of the message"
+            },
+            {
+                "name": "timestamp",
+                "type": "Long",
+                "description": "Timestamp when the message was created"
+            },
+            {
+                "name": "messageType",
+                "type": "String",
+                "description": "Type of the message (e.g., notification, order, etc.)"
+            },
+            {
+                "name": "attributes",
+                "type": "Map<String, String>",
+                "description": "Additional attributes for the message"
+            }
+        ],
+        "methods": [
+            {
+                "name": "MessageDto",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "MessageDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "content",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with content and message type"
+            },
+            {
+                "name": "getId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the message ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the message ID"
+            },
+            {
+                "name": "getContent",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the message content"
+            },
+            {
+                "name": "setContent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "content",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the message content"
+            },
+            {
+                "name": "getTimestamp",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the message timestamp"
+            },
+            {
+                "name": "setTimestamp",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "timestamp",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the message timestamp"
+            },
+            {
+                "name": "getMessageType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the message type"
+            },
+            {
+                "name": "setMessageType",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "messageType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the message type"
+            },
+            {
+                "name": "getAttributes",
+                "returnType": "Map<String, String>",
+                "parameters": [],
+                "description": "Get the message attributes"
+            },
+            {
+                "name": "setAttributes",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "attributes",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Set the message attributes"
+            }
+        ]
+    },
+    {
+        "name": "NotificationDto",
+        "package": "com.gradlemedium205.awsintegration.dto",
+        "type": "dto",
+        "description": "Data transfer object for notifications being sent through SNS service",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "String",
+                "description": "Unique identifier for the notification"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Subject of the notification"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Message content of the notification"
+            },
+            {
+                "name": "targetArn",
+                "type": "String",
+                "description": "ARN of the SNS topic or endpoint"
+            },
+            {
+                "name": "timestamp",
+                "type": "Long",
+                "description": "Timestamp when the notification was created"
+            },
+            {
+                "name": "messageAttributes",
+                "type": "Map<String, String>",
+                "description": "Additional attributes for the notification"
+            }
+        ],
+        "methods": [
+            {
+                "name": "NotificationDto",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "NotificationDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "subject",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "targetArn",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with subject, message, and target ARN"
+            },
+            {
+                "name": "getId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the notification ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the notification ID"
+            },
+            {
+                "name": "getSubject",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the notification subject"
+            },
+            {
+                "name": "setSubject",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "subject",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the notification subject"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the notification message"
+            },
+            {
+                "name": "setMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the notification message"
+            },
+            {
+                "name": "getTargetArn",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the target ARN"
+            },
+            {
+                "name": "setTargetArn",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "targetArn",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the target ARN"
+            },
+            {
+                "name": "getTimestamp",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the notification timestamp"
+            },
+            {
+                "name": "setTimestamp",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "timestamp",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the notification timestamp"
+            },
+            {
+                "name": "getMessageAttributes",
+                "returnType": "Map<String, String>",
+                "parameters": [],
+                "description": "Get the message attributes"
+            },
+            {
+                "name": "setMessageAttributes",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "messageAttributes",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Set the message attributes"
+            }
+        ]
+    },
+    {
+        "name": "AwsProperties",
+        "package": "com.gradlemedium205.awsintegration.config",
+        "type": "configuration",
+        "description": "Configuration properties class for AWS settings including regions, endpoints, and service-specific configurations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "region",
+                "type": "String",
+                "description": "AWS region for service operations"
+            },
+            {
+                "name": "accessKey",
+                "type": "String",
+                "description": "AWS access key for authentication"
+            },
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "AWS secret key for authentication"
+            },
+            {
+                "name": "dynamoDbEndpoint",
+                "type": "String",
+                "description": "Custom DynamoDB endpoint URL"
+            },
+            {
+                "name": "snsEndpoint",
+                "type": "String",
+                "description": "Custom SNS endpoint URL"
+            },
+            {
+                "name": "sqsEndpoint",
+                "type": "String",
+                "description": "Custom SQS endpoint URL"
+            },
+            {
+                "name": "tableNamePrefix",
+                "type": "String",
+                "description": "Prefix for DynamoDB table names"
+            },
+            {
+                "name": "connectionTimeout",
+                "type": "Integer",
+                "description": "Connection timeout in milliseconds"
+            },
+            {
+                "name": "retryCount",
+                "type": "Integer",
+                "description": "Number of retry attempts for failed operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getRegion",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the AWS region"
+            },
+            {
+                "name": "setRegion",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "region",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the AWS region"
+            },
+            {
+                "name": "getAccessKey",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the AWS access key"
+            },
+            {
+                "name": "setAccessKey",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "accessKey",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the AWS access key"
+            },
+            {
+                "name": "getSecretKey",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the AWS secret key"
+            },
+            {
+                "name": "setSecretKey",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "secretKey",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the AWS secret key"
+            },
+            {
+                "name": "getDynamoDbEndpoint",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the DynamoDB endpoint"
+            },
+            {
+                "name": "setDynamoDbEndpoint",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dynamoDbEndpoint",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the DynamoDB endpoint"
+            },
+            {
+                "name": "getSnsEndpoint",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the SNS endpoint"
+            },
+            {
+                "name": "setSnsEndpoint",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "snsEndpoint",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the SNS endpoint"
+            },
+            {
+                "name": "getSqsEndpoint",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the SQS endpoint"
+            },
+            {
+                "name": "setSqsEndpoint",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sqsEndpoint",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the SQS endpoint"
+            },
+            {
+                "name": "getTableNamePrefix",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the table name prefix"
+            },
+            {
+                "name": "setTableNamePrefix",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "tableNamePrefix",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the table name prefix"
+            },
+            {
+                "name": "getConnectionTimeout",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get the connection timeout"
+            },
+            {
+                "name": "setConnectionTimeout",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "connectionTimeout",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Set the connection timeout"
+            },
+            {
+                "name": "getRetryCount",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get the retry count"
+            },
+            {
+                "name": "setRetryCount",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "retryCount",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Set the retry count"
+            }
+        ]
+    },
+    {
+        "name": "AwsServiceFactory",
+        "package": "com.gradlemedium205.awsintegration.factory",
+        "type": "factory",
+        "description": "Factory class for creating and configuring AWS service clients with proper credentials and settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            },
+            {
+                "name": "credentialsProvider",
+                "type": "AWSCredentialsProvider",
+                "description": "AWS credentials provider"
+            }
+        ],
+        "methods": [
+            {
+                "name": "AwsServiceFactory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Constructor with AWS properties"
+            },
+            {
+                "name": "createDynamoDbClient",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [],
+                "description": "Create and configure DynamoDB client"
+            },
+            {
+                "name": "createSnsClient",
+                "returnType": "AmazonSNS",
+                "parameters": [],
+                "description": "Create and configure SNS client"
+            },
+            {
+                "name": "createSqsClient",
+                "returnType": "AmazonSQS",
+                "parameters": [],
+                "description": "Create and configure SQS client"
+            },
+            {
+                "name": "createClientConfiguration",
+                "returnType": "ClientConfiguration",
+                "parameters": [],
+                "description": "Create client configuration with timeout and retry settings"
+            },
+            {
+                "name": "createCredentialsProvider",
+                "returnType": "AWSCredentialsProvider",
+                "parameters": [],
+                "description": "Create AWS credentials provider"
+            },
+            {
+                "name": "getAwsProperties",
+                "returnType": "AwsProperties",
+                "parameters": [],
+                "description": "Get AWS properties"
+            },
+            {
+                "name": "setAwsProperties",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Set AWS properties"
+            }
+        ]
+    },
+    {
+        "name": "AwsConfiguration",
+        "package": "com.gradlemedium205.awsintegration.config",
+        "type": "configuration",
+        "description": "Main AWS configuration class that sets up AWS clients for DynamoDB, SNS, and SQS with proper credentials and region configuration",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            },
+            {
+                "name": "awsServiceFactory",
+                "type": "AwsServiceFactory",
+                "description": "Factory for creating AWS service clients"
+            }
+        ],
+        "methods": [
+            {
+                "name": "AwsConfiguration",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Constructor with AWS properties"
+            },
+            {
+                "name": "amazonDynamoDB",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [],
+                "description": "Create DynamoDB client bean"
+            },
+            {
+                "name": "amazonSNS",
+                "returnType": "AmazonSNS",
+                "parameters": [],
+                "description": "Create SNS client bean"
+            },
+            {
+                "name": "amazonSQS",
+                "returnType": "AmazonSQS",
+                "parameters": [],
+                "description": "Create SQS client bean"
+            },
+            {
+                "name": "awsServiceFactory",
+                "returnType": "AwsServiceFactory",
+                "parameters": [],
+                "description": "Create AWS service factory bean"
+            },
+            {
+                "name": "getAwsProperties",
+                "returnType": "AwsProperties",
+                "parameters": [],
+                "description": "Get AWS properties"
+            },
+            {
+                "name": "setAwsProperties",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Set AWS properties"
+            }
+        ]
+    },
+    {
+        "name": "DynamoDbConfiguration",
+        "package": "com.gradlemedium205.awsintegration.config",
+        "type": "configuration",
+        "description": "DynamoDB specific configuration class for setting up DynamoDB client, table naming conventions, and connection parameters",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonDynamoDB",
+                "type": "AmazonDynamoDB",
+                "description": "DynamoDB client instance"
+            },
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "DynamoDbConfiguration",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amazonDynamoDB",
+                        "type": "AmazonDynamoDB"
+                    },
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Constructor with DynamoDB client and AWS properties"
+            },
+            {
+                "name": "dynamoDBMapper",
+                "returnType": "DynamoDBMapper",
+                "parameters": [],
+                "description": "Create DynamoDB mapper bean"
+            },
+            {
+                "name": "dynamoDBMapperConfig",
+                "returnType": "DynamoDBMapperConfig",
+                "parameters": [],
+                "description": "Create DynamoDB mapper configuration"
+            },
+            {
+                "name": "getTableNameResolver",
+                "returnType": "DynamoDBMapperConfig.TableNameResolver",
+                "parameters": [],
+                "description": "Get table name resolver with prefix support"
+            },
+            {
+                "name": "getAmazonDynamoDB",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [],
+                "description": "Get DynamoDB client"
+            },
+            {
+                "name": "setAmazonDynamoDB",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amazonDynamoDB",
+                        "type": "AmazonDynamoDB"
+                    }
+                ],
+                "description": "Set DynamoDB client"
+            }
+        ]
+    }
+]

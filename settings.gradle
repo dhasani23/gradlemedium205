@@ -1,0 +1,21 @@
+/*
+ * Settings for the gradlemedium205 e-commerce platform
+ */
+
+rootProject.name = 'gradlemedium205'
+
+// Define sub-projects
+include ':common'
+include ':aws-integration'
+include ':user-management'
+include ':product-catalog'
+include ':order-processing'
+include ':notification-service'
+
+// Configure project paths
+project(':common').projectDir = file('common')
+project(':aws-integration').projectDir = file('aws-integration')
+project(':user-management').projectDir = file('user-management')
+project(':product-catalog').projectDir = file('product-catalog')
+project(':order-processing').projectDir = file('order-processing')
+project(':notification-service').projectDir = file('notification-service')

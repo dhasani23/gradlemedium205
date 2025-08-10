@@ -1,0 +1,699 @@
+[
+    {
+        "name": "User",
+        "package": "com.gradlemedium205.usermanagement.model",
+        "type": "model",
+        "description": "Main user entity representing user account information with personal details, authentication credentials, and metadata",
+        "dependencies": ["com.gradlemedium205.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Unique username for user identification"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "User's email address for communication and authentication"
+            },
+            {
+                "name": "passwordHash",
+                "type": "String",
+                "description": "Encrypted password hash for secure authentication"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "User's first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "User's last name"
+            },
+            {
+                "name": "enabled",
+                "type": "boolean",
+                "description": "Flag indicating if the user account is active"
+            },
+            {
+                "name": "emailVerified",
+                "type": "boolean",
+                "description": "Flag indicating if user's email is verified"
+            },
+            {
+                "name": "lastLoginDate",
+                "type": "LocalDateTime",
+                "description": "Timestamp of user's last login"
+            },
+            {
+                "name": "failedLoginAttempts",
+                "type": "int",
+                "description": "Counter for consecutive failed login attempts"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getFullName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the user's full name combining first and last name"
+            },
+            {
+                "name": "isAccountLocked",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the account is locked due to failed login attempts"
+            },
+            {
+                "name": "resetFailedLoginAttempts",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Resets the failed login attempts counter to zero"
+            },
+            {
+                "name": "incrementFailedLoginAttempts",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Increments the failed login attempts counter"
+            }
+        ]
+    },
+    {
+        "name": "UserProfile",
+        "package": "com.gradlemedium205.usermanagement.model",
+        "type": "model",
+        "description": "Extended user profile information including personal preferences, address details, and additional metadata",
+        "dependencies": ["com.gradlemedium205.usermanagement.model.User"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Reference to the associated user entity"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "User's contact phone number"
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "LocalDate",
+                "description": "User's date of birth"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "User's primary address"
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "description": "User's city"
+            },
+            {
+                "name": "state",
+                "type": "String",
+                "description": "User's state or province"
+            },
+            {
+                "name": "zipCode",
+                "type": "String",
+                "description": "User's postal/zip code"
+            },
+            {
+                "name": "country",
+                "type": "String",
+                "description": "User's country"
+            },
+            {
+                "name": "profilePictureUrl",
+                "type": "String",
+                "description": "URL to user's profile picture"
+            },
+            {
+                "name": "preferences",
+                "type": "String",
+                "description": "JSON string containing user preferences"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getFormattedAddress",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns formatted complete address string"
+            },
+            {
+                "name": "updatePreferences",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "preferences",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Updates user preferences from a map"
+            },
+            {
+                "name": "getAge",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Calculates and returns user's age based on date of birth"
+            }
+        ]
+    },
+    {
+        "name": "Role",
+        "package": "com.gradlemedium205.usermanagement.model",
+        "type": "model",
+        "description": "Role entity for role-based access control defining user permissions and authorities",
+        "dependencies": ["com.gradlemedium205.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium205.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Unique role name identifier"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Detailed description of the role and its permissions"
+            },
+            {
+                "name": "permissions",
+                "type": "String",
+                "description": "JSON string containing role permissions"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if the role is currently active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "hasPermission",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if this role has the specified permission"
+            },
+            {
+                "name": "addPermission",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "type": "String"
+                    }
+                ],
+                "description": "Adds a new permission to this role"
+            },
+            {
+                "name": "removePermission",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "type": "String"
+                    }
+                ],
+                "description": "Removes a permission from this role"
+            }
+        ]
+    },
+    {
+        "name": "UserRole",
+        "package": "com.gradlemedium205.usermanagement.model",
+        "type": "model",
+        "description": "Junction entity for many-to-many relationship between users and roles",
+        "dependencies": ["com.gradlemedium205.usermanagement.model.User", "com.gradlemedium205.usermanagement.model.Role"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for the user-role association"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Reference to the user entity"
+            },
+            {
+                "name": "role",
+                "type": "Role",
+                "description": "Reference to the role entity"
+            },
+            {
+                "name": "assignedDate",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the role was assigned to the user"
+            },
+            {
+                "name": "assignedBy",
+                "type": "String",
+                "description": "Username of the administrator who assigned the role"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if this role assignment is currently active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if this role assignment has expired"
+            },
+            {
+                "name": "deactivate",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Deactivates this role assignment"
+            }
+        ]
+    },
+    {
+        "name": "UserSession",
+        "package": "com.gradlemedium205.usermanagement.model",
+        "type": "model",
+        "description": "User session tracking entity for managing active user sessions and security",
+        "dependencies": ["com.gradlemedium205.usermanagement.model.User"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "String",
+                "description": "Unique session identifier"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Reference to the user who owns this session"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the session was created"
+            },
+            {
+                "name": "lastAccessedAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp of last session access"
+            },
+            {
+                "name": "expiresAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the session expires"
+            },
+            {
+                "name": "ipAddress",
+                "type": "String",
+                "description": "IP address from which the session was created"
+            },
+            {
+                "name": "userAgent",
+                "type": "String",
+                "description": "User agent string of the client"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if the session is currently active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the session has expired"
+            },
+            {
+                "name": "touch",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Updates the last accessed timestamp"
+            },
+            {
+                "name": "invalidate",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Invalidates the session by setting it as inactive"
+            },
+            {
+                "name": "extendExpiration",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "minutes",
+                        "type": "int"
+                    }
+                ],
+                "description": "Extends the session expiration by specified minutes"
+            }
+        ]
+    },
+    {
+        "name": "UserRepository",
+        "package": "com.gradlemedium205.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for User entity providing data access methods",
+        "dependencies": ["com.gradlemedium205.usermanagement.model.User"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUsername",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a user by username"
+            },
+            {
+                "name": "findByEmail",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a user by email address"
+            },
+            {
+                "name": "findByUsernameOrEmail",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    },
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a user by username or email"
+            },
+            {
+                "name": "existsByUsername",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a username already exists"
+            },
+            {
+                "name": "existsByEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if an email already exists"
+            },
+            {
+                "name": "findByEnabledTrue",
+                "returnType": "List<User>",
+                "parameters": [],
+                "description": "Finds all enabled users"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileRepository",
+        "package": "com.gradlemedium205.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for UserProfile entity providing profile-specific data access methods",
+        "dependencies": ["com.gradlemedium205.usermanagement.model.UserProfile"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "Optional<UserProfile>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds user profile by user ID"
+            },
+            {
+                "name": "findByUser",
+                "returnType": "Optional<UserProfile>",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Finds user profile by user entity"
+            },
+            {
+                "name": "findByPhoneNumber",
+                "returnType": "Optional<UserProfile>",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds user profile by phone number"
+            },
+            {
+                "name": "findByCity",
+                "returnType": "List<UserProfile>",
+                "parameters": [
+                    {
+                        "name": "city",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds all user profiles in a specific city"
+            }
+        ]
+    },
+    {
+        "name": "RoleRepository",
+        "package": "com.gradlemedium205.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for Role entity providing role management data access methods",
+        "dependencies": ["com.gradlemedium205.usermanagement.model.Role"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Optional<Role>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds a role by its name"
+            },
+            {
+                "name": "findByActiveTrue",
+                "returnType": "List<Role>",
+                "parameters": [],
+                "description": "Finds all active roles"
+            },
+            {
+                "name": "existsByName",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a role name already exists"
+            },
+            {
+                "name": "findByNameContainingIgnoreCase",
+                "returnType": "List<Role>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds roles whose name contains the specified string"
+            }
+        ]
+    },
+    {
+        "name": "UserRoleRepository",
+        "package": "com.gradlemedium205.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for UserRole entity managing user-role associations",
+        "dependencies": ["com.gradlemedium205.usermanagement.model.UserRole"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "List<UserRole>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds all role assignments for a specific user"
+            },
+            {
+                "name": "findByRoleId",
+                "returnType": "List<UserRole>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds all user assignments for a specific role"
+            },
+            {
+                "name": "findByUserIdAndRoleId",
+                "returnType": "Optional<UserRole>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds a specific user-role assignment"
+            },
+            {
+                "name": "findByUserIdAndActiveTrue",
+                "returnType": "List<UserRole>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds all active role assignments for a user"
+            },
+            {
+                "name": "deleteByUserIdAndRoleId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes a user-role assignment"
+            }
+        ]
+    },
+    {
+        "name": "UserSessionRepository",
+        "package": "com.gradlemedium205.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for UserSession entity managing user session data",
+        "dependencies": ["com.gradlemedium205.usermanagement.model.UserSession"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "List<UserSession>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds all sessions for a specific user"
+            },
+            {
+                "name": "findByUserIdAndActiveTrue",
+                "returnType": "List<UserSession>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds all active sessions for a user"
+            },
+            {
+                "name": "findByIdAndActiveTrue",
+                "returnType": "Optional<UserSession>",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds an active session by ID"
+            },
+            {
+                "name": "findByExpiresAtBefore",
+                "returnType": "List<UserSession>",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Finds all sessions that have expired before the given date"
+            },
+            {
+                "name": "deleteByUserIdAndActiveTrue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes all active sessions for a user"
+            }
+        ]
+    }
+]

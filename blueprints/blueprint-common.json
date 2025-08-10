@@ -1,0 +1,176 @@
+{
+    "module": "Common",
+    "description": "Core common module containing shared utilities, constants, exceptions, and data transfer objects used across all modules. This module provides foundational classes including common entity base classes, utility functions for data validation and transformation, shared exception hierarchies, and common configuration properties. It serves as the foundation layer that other modules depend on, ensuring consistency and reusability of core functionalities throughout the application.",
+    "file_count": 15,
+    "module_path": "common",
+    "internal_dependencies": [],
+    "external_dependencies": {
+        "lombok": "1.18.4",
+        "spring-boot-starter": "2.0.0.RELEASE",
+        "jackson-core": "2.9.0"
+    },
+    "classes": [
+        {
+            "name": "BaseEntity",
+            "package": "com.gradlemedium205.common.entity",
+            "type": "model",
+            "description": "Abstract base entity class providing common fields and functionality for all entities including ID, creation timestamp, and update timestamp",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationUtils",
+            "package": "com.gradlemedium205.common.util",
+            "type": "utility",
+            "description": "Utility class containing static methods for common validation operations including email validation, phone number validation, and data format validation",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DateUtils",
+            "package": "com.gradlemedium205.common.util",
+            "type": "utility",
+            "description": "Utility class for date and time operations including formatting, parsing, and timezone conversions",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StringUtils",
+            "package": "com.gradlemedium205.common.util",
+            "type": "utility",
+            "description": "Utility class for string manipulation operations including sanitization, formatting, and transformation",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CommonConstants",
+            "package": "com.gradlemedium205.common.constants",
+            "type": "constants",
+            "description": "Class containing application-wide constants including status codes, error messages, and configuration keys",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ErrorCodes",
+            "package": "com.gradlemedium205.common.constants",
+            "type": "constants",
+            "description": "Enumeration defining standardized error codes used throughout the application for consistent error handling",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BaseException",
+            "package": "com.gradlemedium205.common.exception",
+            "type": "exception",
+            "description": "Abstract base exception class providing common exception handling functionality and standardized error information",
+            "dependencies": ["com.gradlemedium205.common.constants.ErrorCodes"],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "ValidationException",
+            "package": "com.gradlemedium205.common.exception",
+            "type": "exception",
+            "description": "Exception thrown when data validation fails, extending BaseException with validation-specific error information",
+            "dependencies": ["com.gradlemedium205.common.exception.BaseException", "com.gradlemedium205.common.constants.ErrorCodes"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.exception.BaseException"
+        },
+        {
+            "name": "BusinessException",
+            "package": "com.gradlemedium205.common.exception",
+            "type": "exception",
+            "description": "Exception thrown when business rule violations occur, extending BaseException with business logic error information",
+            "dependencies": ["com.gradlemedium205.common.exception.BaseException", "com.gradlemedium205.common.constants.ErrorCodes"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.exception.BaseException"
+        },
+        {
+            "name": "ApiResponse",
+            "package": "com.gradlemedium205.common.dto",
+            "type": "dto",
+            "description": "Generic API response wrapper providing standardized response format for all REST endpoints including success/error status, data, and messages",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PagedResponse",
+            "package": "com.gradlemedium205.common.dto",
+            "type": "dto",
+            "description": "Response wrapper for paginated data including page information, total counts, and data collection",
+            "dependencies": ["com.gradlemedium205.common.dto.ApiResponse"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.dto.ApiResponse"
+        },
+        {
+            "name": "AuditInfo",
+            "package": "com.gradlemedium205.common.dto",
+            "type": "dto",
+            "description": "Data transfer object containing audit information including creation and modification timestamps and user information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CommonConfiguration",
+            "package": "com.gradlemedium205.common.config",
+            "type": "configuration",
+            "description": "Spring configuration class providing common beans and configuration for shared components including JSON serialization and validation",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JsonUtils",
+            "package": "com.gradlemedium205.common.util",
+            "type": "utility",
+            "description": "Utility class for JSON serialization and deserialization operations using Jackson library",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "LoggingAspect",
+            "package": "com.gradlemedium205.common.aspect",
+            "type": "aspect",
+            "description": "AOP aspect for logging method execution, parameters, and execution time across all modules",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "common/build.gradle",
+            "description": "Gradle build file for the Common module defining dependencies and build configuration"
+        },
+        {
+            "path": "common/src/main/resources/application-common.properties",
+            "description": "Configuration properties specific to the Common module"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium205.common.constants.ErrorCodes",
+        "com.gradlemedium205.common.constants.CommonConstants",
+        "com.gradlemedium205.common.entity.BaseEntity",
+        "com.gradlemedium205.common.util.ValidationUtils",
+        "com.gradlemedium205.common.util.DateUtils",
+        "com.gradlemedium205.common.util.StringUtils",
+        "com.gradlemedium205.common.util.JsonUtils",
+        "com.gradlemedium205.common.exception.BaseException",
+        "com.gradlemedium205.common.exception.ValidationException",
+        "com.gradlemedium205.common.exception.BusinessException",
+        "com.gradlemedium205.common.dto.AuditInfo",
+        "com.gradlemedium205.common.dto.ApiResponse",
+        "com.gradlemedium205.common.dto.PagedResponse",
+        "com.gradlemedium205.common.config.CommonConfiguration",
+        "com.gradlemedium205.common.aspect.LoggingAspect"
+    ]
+}

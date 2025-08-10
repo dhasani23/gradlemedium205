@@ -1,0 +1,1071 @@
+[
+    {
+        "name": "InventoryRepository",
+        "package": "com.gradlemedium205.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository interface for Inventory entity with stock tracking and availability queries",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium205.productcatalog.entity.Inventory"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "Optional<Inventory>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds inventory by product ID"
+            },
+            {
+                "name": "findByProduct",
+                "returnType": "Optional<Inventory>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Finds inventory by product"
+            },
+            {
+                "name": "findByQuantityLessThanEqual",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Finds inventory with quantity less than or equal to specified value"
+            },
+            {
+                "name": "findByQuantityLessThanReorderLevel",
+                "returnType": "List<Inventory>",
+                "parameters": [],
+                "description": "Finds inventory below reorder level"
+            },
+            {
+                "name": "findByLocation",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "location",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds inventory by location"
+            },
+            {
+                "name": "updateQuantity",
+                "returnType": "int",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Updates inventory quantity"
+            },
+            {
+                "name": "updateReservedQuantity",
+                "returnType": "int",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "reservedQuantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Updates reserved quantity"
+            }
+        ]
+    },
+    {
+        "name": "ProductImageRepository",
+        "package": "com.gradlemedium205.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository interface for ProductImage entity managing product image data access",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium205.productcatalog.entity.ProductImage"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds images by product ID"
+            },
+            {
+                "name": "findByProduct",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Finds images by product"
+            },
+            {
+                "name": "findByProductIdAndImageType",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "imageType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds images by product ID and image type"
+            },
+            {
+                "name": "findByProductIdOrderByDisplayOrder",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds images by product ID ordered by display order"
+            },
+            {
+                "name": "findFirstByProductIdAndImageType",
+                "returnType": "Optional<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "imageType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds first image by product ID and image type"
+            },
+            {
+                "name": "deleteByProductId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes images by product ID"
+            },
+            {
+                "name": "countByProductId",
+                "returnType": "long",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Counts images by product ID"
+            }
+        ]
+    },
+    {
+        "name": "PriceRepository",
+        "package": "com.gradlemedium205.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository interface for Price entity with pricing queries and historical price tracking",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium205.productcatalog.entity.Price"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "Optional<Price>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds current price by product ID"
+            },
+            {
+                "name": "findByProduct",
+                "returnType": "Optional<Price>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Finds current price by product"
+            },
+            {
+                "name": "findByProductIdAndEffectiveDateLessThanEqualAndExpiryDateGreaterThanEqual",
+                "returnType": "Optional<Price>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "effectiveDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "expiryDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Finds valid price by product ID and date range"
+            },
+            {
+                "name": "findByProductIdOrderByEffectiveDateDesc",
+                "returnType": "List<Price>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds price history by product ID ordered by effective date"
+            },
+            {
+                "name": "findBySalePriceIsNotNull",
+                "returnType": "List<Price>",
+                "parameters": [],
+                "description": "Finds products on sale"
+            },
+            {
+                "name": "findByRegularPriceBetween",
+                "returnType": "List<Price>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Finds prices within range"
+            },
+            {
+                "name": "findByCurrency",
+                "returnType": "List<Price>",
+                "parameters": [
+                    {
+                        "name": "currency",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds prices by currency"
+            }
+        ]
+    },
+    {
+        "name": "ProductDynamoRepository",
+        "package": "com.gradlemedium205.productcatalog.repository",
+        "type": "repository",
+        "description": "DynamoDB repository for Product entity providing scalable product data storage and retrieval",
+        "dependencies": ["com.gradlemedium205.awsintegration.repository.ProductDynamoDbRepository", "com.gradlemedium205.productcatalog.entity.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium205.awsintegration.repository.ProductDynamoDbRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductCode",
+                "returnType": "Optional<Product>",
+                "parameters": [
+                    {
+                        "name": "productCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds product by product code in DynamoDB"
+            },
+            {
+                "name": "findByCategory",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds products by category in DynamoDB"
+            },
+            {
+                "name": "findByBrand",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds products by brand in DynamoDB"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds products by status in DynamoDB"
+            },
+            {
+                "name": "searchByName",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Searches products by name in DynamoDB"
+            },
+            {
+                "name": "findRecentProducts",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Finds recent products in DynamoDB"
+            },
+            {
+                "name": "updateProductStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Updates product status in DynamoDB"
+            }
+        ]
+    },
+    {
+        "name": "ProductService",
+        "package": "com.gradlemedium205.productcatalog.service",
+        "type": "service",
+        "description": "Core product service handling product CRUD operations, validation, and business logic",
+        "dependencies": ["com.gradlemedium205.productcatalog.repository.ProductRepository", "com.gradlemedium205.productcatalog.repository.ProductDynamoRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Product repository"
+            },
+            {
+                "name": "productDynamoRepository",
+                "type": "ProductDynamoRepository",
+                "description": "Product DynamoDB repository"
+            },
+            {
+                "name": "productMapper",
+                "type": "ProductMapper",
+                "description": "Product mapper"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createProduct",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Creates a new product"
+            },
+            {
+                "name": "updateProduct",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Updates an existing product"
+            },
+            {
+                "name": "getProductById",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets product by ID"
+            },
+            {
+                "name": "getProductByCode",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "productCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets product by product code"
+            },
+            {
+                "name": "deleteProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes a product"
+            },
+            {
+                "name": "getAllProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [],
+                "description": "Gets all products"
+            },
+            {
+                "name": "getProductsByCategory",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets products by category"
+            },
+            {
+                "name": "getProductsByBrand",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets products by brand"
+            },
+            {
+                "name": "validateProduct",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Validates product data"
+            },
+            {
+                "name": "activateProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Activates a product"
+            },
+            {
+                "name": "deactivateProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deactivates a product"
+            }
+        ]
+    },
+    {
+        "name": "CategoryService",
+        "package": "com.gradlemedium205.productcatalog.service",
+        "type": "service",
+        "description": "Category service managing category hierarchy, creation, and category-based operations",
+        "dependencies": ["com.gradlemedium205.productcatalog.repository.CategoryRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryRepository",
+                "type": "CategoryRepository",
+                "description": "Category repository"
+            },
+            {
+                "name": "categoryMapper",
+                "type": "CategoryMapper",
+                "description": "Category mapper"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createCategory",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Creates a new category"
+            },
+            {
+                "name": "updateCategory",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Updates an existing category"
+            },
+            {
+                "name": "getCategoryById",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets category by ID"
+            },
+            {
+                "name": "getCategoryByCode",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "categoryCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets category by code"
+            },
+            {
+                "name": "deleteCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes a category"
+            },
+            {
+                "name": "getAllCategories",
+                "returnType": "List<CategoryDto>",
+                "parameters": [],
+                "description": "Gets all categories"
+            },
+            {
+                "name": "getRootCategories",
+                "returnType": "List<CategoryDto>",
+                "parameters": [],
+                "description": "Gets root categories"
+            },
+            {
+                "name": "getSubCategories",
+                "returnType": "List<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets subcategories by parent category ID"
+            },
+            {
+                "name": "getActiveCategories",
+                "returnType": "List<CategoryDto>",
+                "parameters": [],
+                "description": "Gets active categories"
+            },
+            {
+                "name": "getCategoryHierarchy",
+                "returnType": "List<CategoryDto>",
+                "parameters": [],
+                "description": "Gets category hierarchy"
+            }
+        ]
+    },
+    {
+        "name": "InventoryService",
+        "package": "com.gradlemedium205.productcatalog.service",
+        "type": "service",
+        "description": "Inventory service handling stock management, availability checks, and inventory updates",
+        "dependencies": ["com.gradlemedium205.productcatalog.repository.InventoryRepository", "com.gradlemedium205.productcatalog.service.ProductService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryRepository",
+                "type": "InventoryRepository",
+                "description": "Inventory repository"
+            },
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service"
+            },
+            {
+                "name": "inventoryMapper",
+                "type": "InventoryMapper",
+                "description": "Inventory mapper"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createInventory",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    }
+                ],
+                "description": "Creates new inventory record"
+            },
+            {
+                "name": "updateInventory",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    }
+                ],
+                "description": "Updates inventory record"
+            },
+            {
+                "name": "getInventoryByProductId",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets inventory by product ID"
+            },
+            {
+                "name": "updateStock",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Updates stock quantity"
+            },
+            {
+                "name": "reserveStock",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Reserves stock for order"
+            },
+            {
+                "name": "releaseStock",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Releases reserved stock"
+            },
+            {
+                "name": "checkAvailability",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Checks stock availability"
+            },
+            {
+                "name": "getLowStockProducts",
+                "returnType": "List<InventoryDto>",
+                "parameters": [],
+                "description": "Gets products with low stock"
+            },
+            {
+                "name": "getInventoryByLocation",
+                "returnType": "List<InventoryDto>",
+                "parameters": [
+                    {
+                        "name": "location",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets inventory by location"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchService",
+        "package": "com.gradlemedium205.productcatalog.service",
+        "type": "service",
+        "description": "Product search service providing advanced search, filtering, and sorting capabilities",
+        "dependencies": ["com.gradlemedium205.productcatalog.repository.ProductRepository", "com.gradlemedium205.productcatalog.service.ProductService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Product repository"
+            },
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service"
+            },
+            {
+                "name": "productMapper",
+                "type": "ProductMapper",
+                "description": "Product mapper"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "ProductSearchResponse",
+                "parameters": [
+                    {
+                        "name": "searchRequest",
+                        "type": "ProductSearchRequest"
+                    }
+                ],
+                "description": "Searches products based on criteria"
+            },
+            {
+                "name": "searchByName",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Searches products by name"
+            },
+            {
+                "name": "searchByCategory",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Searches products by category"
+            },
+            {
+                "name": "searchByBrand",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "type": "String"
+                    }
+                ],
+                "description": "Searches products by brand"
+            },
+            {
+                "name": "searchByPriceRange",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Searches products by price range"
+            },
+            {
+                "name": "getPopularProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Gets popular products"
+            },
+            {
+                "name": "getRecentProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Gets recent products"
+            },
+            {
+                "name": "getFeaturedProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Gets featured products"
+            },
+            {
+                "name": "getSimilarProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets similar products"
+            }
+        ]
+    },
+    {
+        "name": "PriceService",
+        "package": "com.gradlemedium205.productcatalog.service",
+        "type": "service",
+        "description": "Price service managing product pricing, price calculations, and pricing rules",
+        "dependencies": ["com.gradlemedium205.productcatalog.repository.PriceRepository", "com.gradlemedium205.productcatalog.service.ProductService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "priceRepository",
+                "type": "PriceRepository",
+                "description": "Price repository"
+            },
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service"
+            },
+            {
+                "name": "priceMapper",
+                "type": "PriceMapper",
+                "description": "Price mapper"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createPrice",
+                "returnType": "PriceDto",
+                "parameters": [
+                    {
+                        "name": "priceDto",
+                        "type": "PriceDto"
+                    }
+                ],
+                "description": "Creates new price record"
+            },
+            {
+                "name": "updatePrice",
+                "returnType": "PriceDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "priceDto",
+                        "type": "PriceDto"
+                    }
+                ],
+                "description": "Updates price record"
+            },
+            {
+                "name": "getPriceByProductId",
+                "returnType": "PriceDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets price by product ID"
+            },
+            {
+                "name": "getCurrentPrice",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets current price for product"
+            },
+            {
+                "name": "updateRegularPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Updates regular price"
+            },
+            {
+                "name": "setSalePrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "salePrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Sets sale price"
+            },
+            {
+                "name": "removeSalePrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Removes sale price"
+            },
+            {
+                "name": "getProductsOnSale",
+                "returnType": "List<PriceDto>",
+                "parameters": [],
+                "description": "Gets products on sale"
+            },
+            {
+                "name": "calculateDiscountedPrice",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "originalPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "discountPercentage",
+                        "type": "double"
+                    }
+                ],
+                "description": "Calculates discounted price"
+            },
+            {
+                "name": "calculateTax",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "taxRate",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Calculates tax amount"
+            }
+        ]
+    }
+]

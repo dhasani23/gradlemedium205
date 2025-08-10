@@ -1,0 +1,275 @@
+{
+    "module": "NotificationService",
+    "description": "Notification service module that manages all communication with users through various channels including email, SMS, and push notifications. This module includes notification template management, user preference handling, notification scheduling and delivery, integration with AWS SNS for scalable message delivery, notification history tracking, and support for multiple notification types such as order confirmations, shipping updates, promotional messages, and system alerts. It ensures reliable and timely communication with users across the platform.",
+    "file_count": 25,
+    "module_path": "notification-service",
+    "internal_dependencies": ["Common", "AwsIntegration", "UserManagement"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.0.0.RELEASE",
+        "lombok": "1.18.4"
+    },
+    "classes": [
+        {
+            "name": "NotificationChannel",
+            "package": "com.gradlemedium205.notification.enums",
+            "type": "enum",
+            "description": "Enumeration defining different notification channels (EMAIL, SMS, PUSH)",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationType",
+            "package": "com.gradlemedium205.notification.enums",
+            "type": "enum",
+            "description": "Enumeration defining different types of notifications (ORDER_CONFIRMATION, SHIPPING_UPDATE, PROMOTIONAL, SYSTEM_ALERT)",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationStatus",
+            "package": "com.gradlemedium205.notification.enums",
+            "type": "enum",
+            "description": "Enumeration defining notification delivery status (PENDING, SENT, DELIVERED, FAILED)",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationException",
+            "package": "com.gradlemedium205.notification.exception",
+            "type": "exception",
+            "description": "Custom exception for notification service specific errors",
+            "dependencies": ["com.gradlemedium205.common.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.exception.BaseException"
+        },
+        {
+            "name": "TemplateNotFoundException",
+            "package": "com.gradlemedium205.notification.exception",
+            "type": "exception",
+            "description": "Exception thrown when a notification template is not found",
+            "dependencies": ["com.gradlemedium205.notification.exception.NotificationException"],
+            "implements": [],
+            "extends": "com.gradlemedium205.notification.exception.NotificationException"
+        },
+        {
+            "name": "NotificationDeliveryException",
+            "package": "com.gradlemedium205.notification.exception",
+            "type": "exception",
+            "description": "Exception thrown when notification delivery fails",
+            "dependencies": ["com.gradlemedium205.notification.exception.NotificationException"],
+            "implements": [],
+            "extends": "com.gradlemedium205.notification.exception.NotificationException"
+        },
+        {
+            "name": "NotificationEntity",
+            "package": "com.gradlemedium205.notification.entity",
+            "type": "model",
+            "description": "Entity representing a notification record with delivery details",
+            "dependencies": ["com.gradlemedium205.common.entity.BaseEntity", "com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationType", "com.gradlemedium205.notification.enums.NotificationStatus"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.entity.BaseEntity"
+        },
+        {
+            "name": "NotificationTemplate",
+            "package": "com.gradlemedium205.notification.entity",
+            "type": "model",
+            "description": "Entity representing notification templates for different types and channels",
+            "dependencies": ["com.gradlemedium205.common.entity.BaseEntity", "com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationType"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.entity.BaseEntity"
+        },
+        {
+            "name": "UserNotificationPreference",
+            "package": "com.gradlemedium205.notification.entity",
+            "type": "model",
+            "description": "Entity representing user preferences for different notification types and channels",
+            "dependencies": ["com.gradlemedium205.common.entity.BaseEntity", "com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationType"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.entity.BaseEntity"
+        },
+        {
+            "name": "NotificationHistory",
+            "package": "com.gradlemedium205.notification.entity",
+            "type": "model",
+            "description": "Entity for tracking notification delivery history and metrics",
+            "dependencies": ["com.gradlemedium205.common.entity.BaseEntity", "com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationStatus"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.entity.BaseEntity"
+        },
+        {
+            "name": "NotificationRequest",
+            "package": "com.gradlemedium205.notification.dto",
+            "type": "dto",
+            "description": "DTO for notification request containing recipient, message, and delivery preferences",
+            "dependencies": ["com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationType"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationResponse",
+            "package": "com.gradlemedium205.notification.dto",
+            "type": "dto",
+            "description": "DTO for notification response containing delivery status and tracking information",
+            "dependencies": ["com.gradlemedium205.notification.enums.NotificationStatus"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TemplateRequest",
+            "package": "com.gradlemedium205.notification.dto",
+            "type": "dto",
+            "description": "DTO for creating or updating notification templates",
+            "dependencies": ["com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationType"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserPreferenceDto",
+            "package": "com.gradlemedium205.notification.dto",
+            "type": "dto",
+            "description": "DTO for user notification preferences",
+            "dependencies": ["com.gradlemedium205.notification.enums.NotificationChannel", "com.gradlemedium205.notification.enums.NotificationType"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationRepository",
+            "package": "com.gradlemedium205.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for notification entity CRUD operations",
+            "dependencies": ["com.gradlemedium205.notification.entity.NotificationEntity"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "NotificationTemplateRepository",
+            "package": "com.gradlemedium205.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for notification template management",
+            "dependencies": ["com.gradlemedium205.notification.entity.NotificationTemplate"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "UserNotificationPreferenceRepository",
+            "package": "com.gradlemedium205.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for user notification preferences",
+            "dependencies": ["com.gradlemedium205.notification.entity.UserNotificationPreference"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "NotificationHistoryRepository",
+            "package": "com.gradlemedium205.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for notification history tracking",
+            "dependencies": ["com.gradlemedium205.notification.entity.NotificationHistory"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "NotificationService",
+            "package": "com.gradlemedium205.notification.service",
+            "type": "service",
+            "description": "Main service interface for notification operations",
+            "dependencies": ["com.gradlemedium205.notification.dto.NotificationRequest", "com.gradlemedium205.notification.dto.NotificationResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationChannelService",
+            "package": "com.gradlemedium205.notification.service",
+            "type": "service",
+            "description": "Service interface for managing notification channels and delivery mechanisms",
+            "dependencies": ["com.gradlemedium205.notification.dto.NotificationRequest", "com.gradlemedium205.notification.enums.NotificationChannel"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EmailNotificationService",
+            "package": "com.gradlemedium205.notification.service.impl",
+            "type": "service",
+            "description": "Service implementation for email notification delivery",
+            "dependencies": ["com.gradlemedium205.notification.service.NotificationChannelService", "com.gradlemedium205.aws.service.SnsService"],
+            "implements": ["com.gradlemedium205.notification.service.NotificationChannelService"],
+            "extends": ""
+        },
+        {
+            "name": "SmsNotificationService",
+            "package": "com.gradlemedium205.notification.service.impl",
+            "type": "service",
+            "description": "Service implementation for SMS notification delivery",
+            "dependencies": ["com.gradlemedium205.notification.service.NotificationChannelService", "com.gradlemedium205.aws.service.SnsService"],
+            "implements": ["com.gradlemedium205.notification.service.NotificationChannelService"],
+            "extends": ""
+        },
+        {
+            "name": "PushNotificationService",
+            "package": "com.gradlemedium205.notification.service.impl",
+            "type": "service",
+            "description": "Service implementation for push notification delivery",
+            "dependencies": ["com.gradlemedium205.notification.service.NotificationChannelService", "com.gradlemedium205.aws.service.SnsService"],
+            "implements": ["com.gradlemedium205.notification.service.NotificationChannelService"],
+            "extends": ""
+        },
+        {
+            "name": "NotificationServiceImpl",
+            "package": "com.gradlemedium205.notification.service.impl",
+            "type": "service",
+            "description": "Implementation of notification service with business logic for sending notifications",
+            "dependencies": ["com.gradlemedium205.notification.service.NotificationService", "com.gradlemedium205.notification.repository.NotificationRepository", "com.gradlemedium205.notification.service.NotificationChannelService"],
+            "implements": ["com.gradlemedium205.notification.service.NotificationService"],
+            "extends": ""
+        },
+        {
+            "name": "NotificationController",
+            "package": "com.gradlemedium205.notification.controller",
+            "type": "controller",
+            "description": "REST controller for notification API endpoints",
+            "dependencies": ["com.gradlemedium205.notification.service.NotificationService", "com.gradlemedium205.notification.dto.NotificationRequest", "com.gradlemedium205.notification.dto.NotificationResponse"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "notification-service/build.gradle",
+            "description": "Gradle build file for the NotificationService module"
+        },
+        {
+            "path": "notification-service/src/main/resources/application-notification.yml",
+            "description": "Configuration properties for the NotificationService module"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium205.notification.enums.NotificationChannel",
+        "com.gradlemedium205.notification.enums.NotificationType",
+        "com.gradlemedium205.notification.enums.NotificationStatus",
+        "com.gradlemedium205.notification.exception.NotificationException",
+        "com.gradlemedium205.notification.exception.TemplateNotFoundException",
+        "com.gradlemedium205.notification.exception.NotificationDeliveryException",
+        "com.gradlemedium205.notification.dto.NotificationRequest",
+        "com.gradlemedium205.notification.dto.NotificationResponse",
+        "com.gradlemedium205.notification.dto.TemplateRequest",
+        "com.gradlemedium205.notification.dto.UserPreferenceDto",
+        "com.gradlemedium205.notification.entity.NotificationEntity",
+        "com.gradlemedium205.notification.entity.NotificationTemplate",
+        "com.gradlemedium205.notification.entity.UserNotificationPreference",
+        "com.gradlemedium205.notification.entity.NotificationHistory",
+        "com.gradlemedium205.notification.repository.NotificationRepository",
+        "com.gradlemedium205.notification.repository.NotificationTemplateRepository",
+        "com.gradlemedium205.notification.repository.UserNotificationPreferenceRepository",
+        "com.gradlemedium205.notification.repository.NotificationHistoryRepository",
+        "com.gradlemedium205.notification.service.NotificationService",
+        "com.gradlemedium205.notification.service.NotificationChannelService",
+        "com.gradlemedium205.notification.service.impl.EmailNotificationService",
+        "com.gradlemedium205.notification.service.impl.SmsNotificationService",
+        "com.gradlemedium205.notification.service.impl.PushNotificationService",
+        "com.gradlemedium205.notification.service.impl.NotificationServiceImpl",
+        "com.gradlemedium205.notification.controller.NotificationController"
+    ]
+}

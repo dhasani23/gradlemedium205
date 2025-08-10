@@ -1,0 +1,340 @@
+{
+    "module": "Root",
+    "description": "Root application module that serves as the main entry point and orchestrates all other modules. This module contains the main Spring Boot application class, global configuration classes, application-wide security configuration, API gateway functionality, health check endpoints, monitoring and metrics configuration, integration testing setup, and deployment configurations. It coordinates the interaction between all modules and provides the unified REST API surface for the entire e-commerce platform, ensuring proper module integration and system-wide functionality.",
+    "file_count": 30,
+    "module_path": ".",
+    "internal_dependencies": ["Common", "AwsIntegration", "UserManagement", "ProductCatalog", "OrderProcessing", "NotificationService"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.0.0.RELEASE",
+        "spring-boot-starter-actuator": "2.0.0.RELEASE",
+        "micrometer-registry-prometheus": "1.0.0",
+        "lombok": "1.18.4"
+    },
+    "classes": [
+        {
+            "name": "GradleMedium205Application",
+            "package": "com.ecommerce",
+            "type": "application",
+            "description": "Main Spring Boot application class that serves as the entry point for the entire e-commerce platform",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "GlobalExceptionHandler",
+            "package": "com.ecommerce.config",
+            "type": "controller",
+            "description": "Global exception handler that catches and processes all uncaught exceptions across the application",
+            "dependencies": ["com.ecommerce.common.dto.ErrorResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "WebSecurityConfig",
+            "package": "com.ecommerce.config",
+            "type": "configuration",
+            "description": "Application-wide security configuration that defines authentication and authorization rules",
+            "dependencies": ["org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter"],
+            "implements": [],
+            "extends": "WebSecurityConfigurerAdapter"
+        },
+        {
+            "name": "CorsConfig",
+            "package": "com.ecommerce.config",
+            "type": "configuration",
+            "description": "CORS configuration for enabling cross-origin requests from frontend applications",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiGatewayController",
+            "package": "com.ecommerce.gateway",
+            "type": "controller",
+            "description": "API Gateway controller that routes requests to appropriate microservices and handles cross-cutting concerns",
+            "dependencies": ["com.ecommerce.gateway.service.RoutingService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RoutingService",
+            "package": "com.ecommerce.gateway.service",
+            "type": "service",
+            "description": "Service responsible for intelligent routing of requests to appropriate modules based on request patterns",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "LoadBalancerService",
+            "package": "com.ecommerce.gateway.service",
+            "type": "service",
+            "description": "Load balancing service that distributes requests across multiple instances for high availability",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "HealthCheckController",
+            "package": "com.ecommerce.health",
+            "type": "controller",
+            "description": "Health check endpoints for monitoring application and module status",
+            "dependencies": ["com.ecommerce.health.service.HealthCheckService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "HealthCheckService",
+            "package": "com.ecommerce.health.service",
+            "type": "service",
+            "description": "Service that performs comprehensive health checks across all modules and external dependencies",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ModuleHealthIndicator",
+            "package": "com.ecommerce.health.indicator",
+            "type": "service",
+            "description": "Custom health indicator that checks the health status of individual modules",
+            "dependencies": [],
+            "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+            "extends": ""
+        },
+        {
+            "name": "DatabaseHealthIndicator",
+            "package": "com.ecommerce.health.indicator",
+            "type": "service",
+            "description": "Health indicator for monitoring database connectivity and performance",
+            "dependencies": [],
+            "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+            "extends": ""
+        },
+        {
+            "name": "AwsHealthIndicator",
+            "package": "com.ecommerce.health.indicator",
+            "type": "service",
+            "description": "Health indicator for monitoring AWS services connectivity and status",
+            "dependencies": [],
+            "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+            "extends": ""
+        },
+        {
+            "name": "MetricsController",
+            "package": "com.ecommerce.monitoring",
+            "type": "controller",
+            "description": "Controller providing application metrics and monitoring endpoints",
+            "dependencies": ["com.ecommerce.monitoring.service.MetricsService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "MetricsService",
+            "package": "com.ecommerce.monitoring.service",
+            "type": "service",
+            "description": "Service for collecting, aggregating, and exposing application metrics",
+            "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PerformanceMetricsCollector",
+            "package": "com.ecommerce.monitoring.collector",
+            "type": "service",
+            "description": "Collector for performance metrics including response times, throughput, and error rates",
+            "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BusinessMetricsCollector",
+            "package": "com.ecommerce.monitoring.collector",
+            "type": "service",
+            "description": "Collector for business metrics such as order volumes, user registrations, and revenue tracking",
+            "dependencies": ["io.micrometer.core.instrument.MeterRegistry"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AlertingService",
+            "package": "com.ecommerce.monitoring.service",
+            "type": "service",
+            "description": "Service responsible for triggering alerts based on metric thresholds and system conditions",
+            "dependencies": ["com.ecommerce.monitoring.collector.PerformanceMetricsCollector"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationInitializer",
+            "package": "com.ecommerce.startup",
+            "type": "service",
+            "description": "Service responsible for initializing application components and performing startup validations",
+            "dependencies": [],
+            "implements": ["org.springframework.boot.ApplicationRunner"],
+            "extends": ""
+        },
+        {
+            "name": "ModuleRegistrationService",
+            "package": "com.ecommerce.startup.service",
+            "type": "service",
+            "description": "Service that registers and validates all modules during application startup",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ConfigurationValidator",
+            "package": "com.ecommerce.startup.service",
+            "type": "service",
+            "description": "Service that validates application configuration and dependencies during startup",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "IntegrationTestController",
+            "package": "com.ecommerce.testing",
+            "type": "controller",
+            "description": "Controller providing endpoints for integration testing and system validation",
+            "dependencies": ["com.ecommerce.testing.service.IntegrationTestService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "IntegrationTestService",
+            "package": "com.ecommerce.testing.service",
+            "type": "service",
+            "description": "Service that orchestrates comprehensive integration tests across all modules",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ModuleTestRunner",
+            "package": "com.ecommerce.testing.runner",
+            "type": "service",
+            "description": "Test runner that executes module-specific integration tests and reports results",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TestDataManager",
+            "package": "com.ecommerce.testing.data",
+            "type": "service",
+            "description": "Manager for creating and cleaning up test data for integration testing",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DeploymentController",
+            "package": "com.ecommerce.deployment",
+            "type": "controller",
+            "description": "Controller for managing deployment operations and configuration updates",
+            "dependencies": ["com.ecommerce.deployment.service.DeploymentService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DeploymentService",
+            "package": "com.ecommerce.deployment.service",
+            "type": "service",
+            "description": "Service responsible for managing application deployment lifecycle and configuration updates",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ConfigurationReloadService",
+            "package": "com.ecommerce.deployment.service",
+            "type": "service",
+            "description": "Service for dynamically reloading configuration without application restart",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EnvironmentManager",
+            "package": "com.ecommerce.deployment.manager",
+            "type": "service",
+            "description": "Manager for handling environment-specific configurations and deployments",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuditingConfig",
+            "package": "com.ecommerce.config",
+            "type": "configuration",
+            "description": "Configuration for enabling JPA auditing capabilities across all entities",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CachingConfig",
+            "package": "com.ecommerce.config",
+            "type": "configuration",
+            "description": "Configuration for application-wide caching strategies and cache management",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "./build.gradle",
+            "description": "Gradle build file for the Root module containing dependencies and build configuration"
+        },
+        {
+            "path": "./src/main/resources/application.yml",
+            "description": "Main application configuration file with Spring Boot and module-specific properties"
+        },
+        {
+            "path": "./src/main/resources/application-dev.yml",
+            "description": "Development environment specific configuration properties"
+        },
+        {
+            "path": "./src/main/resources/application-prod.yml",
+            "description": "Production environment specific configuration properties"
+        },
+        {
+            "path": "./src/main/resources/logback-spring.xml",
+            "description": "Logging configuration for the entire application"
+        }
+    ],
+    "generationOrder": [
+        "com.ecommerce.common.dto.ErrorResponse",
+        "com.ecommerce.health.indicator.ModuleHealthIndicator",
+        "com.ecommerce.health.indicator.DatabaseHealthIndicator",
+        "com.ecommerce.health.indicator.AwsHealthIndicator",
+        "com.ecommerce.health.service.HealthCheckService",
+        "com.ecommerce.gateway.service.RoutingService",
+        "com.ecommerce.gateway.service.LoadBalancerService",
+        "com.ecommerce.monitoring.collector.PerformanceMetricsCollector",
+        "com.ecommerce.monitoring.collector.BusinessMetricsCollector",
+        "com.ecommerce.monitoring.service.MetricsService",
+        "com.ecommerce.monitoring.service.AlertingService",
+        "com.ecommerce.startup.service.ModuleRegistrationService",
+        "com.ecommerce.startup.service.ConfigurationValidator",
+        "com.ecommerce.testing.data.TestDataManager",
+        "com.ecommerce.testing.runner.ModuleTestRunner",
+        "com.ecommerce.testing.service.IntegrationTestService",
+        "com.ecommerce.deployment.manager.EnvironmentManager",
+        "com.ecommerce.deployment.service.ConfigurationReloadService",
+        "com.ecommerce.deployment.service.DeploymentService",
+        "com.ecommerce.startup.ApplicationInitializer",
+        "com.ecommerce.config.AuditingConfig",
+        "com.ecommerce.config.CachingConfig",
+        "com.ecommerce.config.CorsConfig",
+        "com.ecommerce.config.WebSecurityConfig",
+        "com.ecommerce.config.GlobalExceptionHandler",
+        "com.ecommerce.health.HealthCheckController",
+        "com.ecommerce.monitoring.MetricsController",
+        "com.ecommerce.gateway.ApiGatewayController",
+        "com.ecommerce.testing.IntegrationTestController",
+        "com.ecommerce.deployment.DeploymentController",
+        "com.ecommerce.GradleMedium205Application"
+    ]
+}

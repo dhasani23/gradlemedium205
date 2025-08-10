@@ -1,0 +1,455 @@
+[
+    {
+        "name": "GradleMedium205Application",
+        "package": "com.ecommerce",
+        "type": "application",
+        "description": "Main Spring Boot application class that serves as the entry point for the entire e-commerce platform",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method that starts the Spring Boot application"
+            }
+        ]
+    },
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.ecommerce.config",
+        "type": "controller",
+        "description": "Global exception handler that catches and processes all uncaught exceptions across the application",
+        "dependencies": ["com.ecommerce.common.dto.ErrorResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger instance for exception logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleGenericException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handles generic exceptions and returns standardized error response"
+            },
+            {
+                "name": "handleValidationException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "MethodArgumentNotValidException"
+                    }
+                ],
+                "description": "Handles validation exceptions from request body validation"
+            },
+            {
+                "name": "handleResourceNotFoundException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ResourceNotFoundException"
+                    }
+                ],
+                "description": "Handles resource not found exceptions"
+            }
+        ]
+    },
+    {
+        "name": "WebSecurityConfig",
+        "package": "com.ecommerce.config",
+        "type": "configuration",
+        "description": "Application-wide security configuration that defines authentication and authorization rules",
+        "dependencies": ["org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter"],
+        "implements": [],
+        "extends": "WebSecurityConfigurerAdapter",
+        "fields": [
+            {
+                "name": "jwtAuthenticationEntryPoint",
+                "type": "JwtAuthenticationEntryPoint",
+                "description": "JWT authentication entry point for handling unauthorized access"
+            },
+            {
+                "name": "jwtRequestFilter",
+                "type": "JwtRequestFilter",
+                "description": "JWT request filter for token validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "http",
+                        "type": "HttpSecurity"
+                    }
+                ],
+                "description": "Configures HTTP security settings"
+            },
+            {
+                "name": "passwordEncoder",
+                "returnType": "PasswordEncoder",
+                "parameters": [],
+                "description": "Provides password encoder bean"
+            },
+            {
+                "name": "authenticationManagerBean",
+                "returnType": "AuthenticationManager",
+                "parameters": [],
+                "description": "Provides authentication manager bean"
+            }
+        ]
+    },
+    {
+        "name": "CorsConfig",
+        "package": "com.ecommerce.config",
+        "type": "configuration",
+        "description": "CORS configuration for enabling cross-origin requests from frontend applications",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "corsConfigurationSource",
+                "returnType": "CorsConfigurationSource",
+                "parameters": [],
+                "description": "Configures CORS settings for the application"
+            },
+            {
+                "name": "corsFilter",
+                "returnType": "CorsFilter",
+                "parameters": [],
+                "description": "Provides CORS filter bean"
+            }
+        ]
+    },
+    {
+        "name": "ApiGatewayController",
+        "package": "com.ecommerce.gateway",
+        "type": "controller",
+        "description": "API Gateway controller that routes requests to appropriate microservices and handles cross-cutting concerns",
+        "dependencies": ["com.ecommerce.gateway.service.RoutingService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "routingService",
+                "type": "RoutingService",
+                "description": "Service for handling request routing logic"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for gateway operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "routeUserRequests",
+                "returnType": "ResponseEntity<?>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Routes user management related requests"
+            },
+            {
+                "name": "routeProductRequests",
+                "returnType": "ResponseEntity<?>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Routes product catalog related requests"
+            },
+            {
+                "name": "routeOrderRequests",
+                "returnType": "ResponseEntity<?>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Routes order processing related requests"
+            }
+        ]
+    },
+    {
+        "name": "RoutingService",
+        "package": "com.ecommerce.gateway.service",
+        "type": "service",
+        "description": "Service responsible for intelligent routing of requests to appropriate modules based on request patterns",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "routingRules",
+                "type": "Map<String, String>",
+                "description": "Map of routing rules for different request patterns"
+            },
+            {
+                "name": "loadBalancer",
+                "type": "LoadBalancerService",
+                "description": "Load balancer service for distributing requests"
+            }
+        ],
+        "methods": [
+            {
+                "name": "determineTargetService",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "requestPath",
+                        "type": "String"
+                    }
+                ],
+                "description": "Determines the target service based on request path"
+            },
+            {
+                "name": "forwardRequest",
+                "returnType": "ResponseEntity<?>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "targetService",
+                        "type": "String"
+                    }
+                ],
+                "description": "Forwards request to the determined target service"
+            },
+            {
+                "name": "validateRequest",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Validates incoming request before routing"
+            }
+        ]
+    },
+    {
+        "name": "LoadBalancerService",
+        "package": "com.ecommerce.gateway.service",
+        "type": "service",
+        "description": "Load balancing service that distributes requests across multiple instances for high availability",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "serviceInstances",
+                "type": "Map<String, List<String>>",
+                "description": "Map of service instances for load balancing"
+            },
+            {
+                "name": "roundRobinCounters",
+                "type": "Map<String, AtomicInteger>",
+                "description": "Round robin counters for each service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "selectInstance",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "serviceName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Selects an instance using round-robin algorithm"
+            },
+            {
+                "name": "registerInstance",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "serviceName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "instanceUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Registers a service instance for load balancing"
+            },
+            {
+                "name": "checkInstanceHealth",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "instanceUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks the health of a service instance"
+            }
+        ]
+    },
+    {
+        "name": "HealthCheckController",
+        "package": "com.ecommerce.health",
+        "type": "controller",
+        "description": "Health check endpoints for monitoring application and module status",
+        "dependencies": ["com.ecommerce.health.service.HealthCheckService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "healthCheckService",
+                "type": "HealthCheckService",
+                "description": "Service for performing health checks"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getOverallHealth",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns overall application health status"
+            },
+            {
+                "name": "getModuleHealth",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns health status for a specific module"
+            },
+            {
+                "name": "getDetailedHealth",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Returns detailed health information for all components"
+            }
+        ]
+    },
+    {
+        "name": "HealthCheckService",
+        "package": "com.ecommerce.health.service",
+        "type": "service",
+        "description": "Service that performs comprehensive health checks across all modules and external dependencies",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleHealthIndicators",
+                "type": "List<ModuleHealthIndicator>",
+                "description": "List of module health indicators"
+            },
+            {
+                "name": "databaseHealthIndicator",
+                "type": "DatabaseHealthIndicator",
+                "description": "Database health indicator"
+            },
+            {
+                "name": "awsHealthIndicator",
+                "type": "AwsHealthIndicator",
+                "description": "AWS services health indicator"
+            }
+        ],
+        "methods": [
+            {
+                "name": "performOverallHealthCheck",
+                "returnType": "HealthStatus",
+                "parameters": [],
+                "description": "Performs comprehensive health check across all components"
+            },
+            {
+                "name": "checkModuleHealth",
+                "returnType": "HealthStatus",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks health status of a specific module"
+            },
+            {
+                "name": "checkExternalDependencies",
+                "returnType": "Map<String, HealthStatus>",
+                "parameters": [],
+                "description": "Checks health of external dependencies"
+            }
+        ]
+    },
+    {
+        "name": "ModuleHealthIndicator",
+        "package": "com.ecommerce.health.indicator",
+        "type": "service",
+        "description": "Custom health indicator that checks the health status of individual modules",
+        "dependencies": [],
+        "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleName",
+                "type": "String",
+                "description": "Name of the module being monitored"
+            },
+            {
+                "name": "moduleEndpoint",
+                "type": "String",
+                "description": "Health endpoint URL for the module"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "Health",
+                "parameters": [],
+                "description": "Performs health check for the assigned module"
+            },
+            {
+                "name": "checkModuleConnectivity",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the module is reachable and responding"
+            },
+            {
+                "name": "getModuleMetrics",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Retrieves basic metrics from the module"
+            }
+        ]
+    }
+]

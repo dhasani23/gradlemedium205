@@ -1,0 +1,457 @@
+{
+    "module": "OrderProcessing",
+    "description": "Order processing module that handles the complete order lifecycle from cart management to order fulfillment. This module includes shopping cart functionality, order creation and management, order status tracking, payment processing integration, shipping calculations, order validation and business rules enforcement, and integration with AWS SQS for asynchronous order processing. It coordinates with user management for customer information and product catalog for product availability and pricing.",
+    "file_count": 40,
+    "module_path": "order-processing",
+    "internal_dependencies": ["Common", "AwsIntegration", "UserManagement", "ProductCatalog"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.0.0.RELEASE",
+        "spring-boot-starter-data-jpa": "2.0.0.RELEASE",
+        "lombok": "1.18.4",
+        "h2": "1.4.197"
+    },
+    "classes": [
+        {
+            "name": "OrderController",
+            "package": "com.gradlemedium205.orderprocessing.controller",
+            "type": "controller",
+            "description": "REST controller handling order-related HTTP requests including order creation, retrieval, updates, and status tracking",
+            "dependencies": ["com.gradlemedium205.orderprocessing.service.OrderService", "com.gradlemedium205.orderprocessing.dto.OrderDto", "com.gradlemedium205.orderprocessing.dto.OrderCreateRequest"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartController",
+            "package": "com.gradlemedium205.orderprocessing.controller",
+            "type": "controller",
+            "description": "REST controller managing shopping cart operations including add/remove items, update quantities, and cart checkout",
+            "dependencies": ["com.gradlemedium205.orderprocessing.service.CartService", "com.gradlemedium205.orderprocessing.dto.CartDto", "com.gradlemedium205.orderprocessing.dto.CartItemDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentController",
+            "package": "com.gradlemedium205.orderprocessing.controller",
+            "type": "controller",
+            "description": "REST controller handling payment processing requests and payment status updates",
+            "dependencies": ["com.gradlemedium205.orderprocessing.service.PaymentService", "com.gradlemedium205.orderprocessing.dto.PaymentDto", "com.gradlemedium205.orderprocessing.dto.PaymentRequest"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "service",
+            "description": "Core service handling order business logic including order creation, validation, status updates, and order lifecycle management",
+            "dependencies": ["com.gradlemedium205.orderprocessing.repository.OrderRepository", "com.gradlemedium205.orderprocessing.service.CartService", "com.gradlemedium205.orderprocessing.service.PaymentService", "com.gradlemedium205.orderprocessing.service.ShippingService", "com.gradlemedium205.orderprocessing.service.OrderValidationService"],
+            "implements": ["com.gradlemedium205.orderprocessing.service.IOrderService"],
+            "extends": ""
+        },
+        {
+            "name": "IOrderService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "interface",
+            "description": "Interface defining order service contract for order management operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "service",
+            "description": "Service managing shopping cart operations including item management, cart persistence, and cart validation",
+            "dependencies": ["com.gradlemedium205.orderprocessing.repository.CartRepository", "com.gradlemedium205.productcatalog.service.ProductService", "com.gradlemedium205.orderprocessing.service.CartValidationService"],
+            "implements": ["com.gradlemedium205.orderprocessing.service.ICartService"],
+            "extends": ""
+        },
+        {
+            "name": "ICartService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "interface",
+            "description": "Interface defining cart service contract for shopping cart operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "service",
+            "description": "Service handling payment processing, payment validation, and integration with external payment gateways",
+            "dependencies": ["com.gradlemedium205.orderprocessing.repository.PaymentRepository", "com.gradlemedium205.orderprocessing.service.PaymentValidationService", "com.gradlemedium205.orderprocessing.integration.PaymentGatewayClient"],
+            "implements": ["com.gradlemedium205.orderprocessing.service.IPaymentService"],
+            "extends": ""
+        },
+        {
+            "name": "IPaymentService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "interface",
+            "description": "Interface defining payment service contract for payment processing operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ShippingService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "service",
+            "description": "Service managing shipping calculations, shipping method selection, and shipping cost estimation",
+            "dependencies": ["com.gradlemedium205.orderprocessing.repository.ShippingRepository", "com.gradlemedium205.orderprocessing.service.ShippingCalculationService"],
+            "implements": ["com.gradlemedium205.orderprocessing.service.IShippingService"],
+            "extends": ""
+        },
+        {
+            "name": "IShippingService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "interface",
+            "description": "Interface defining shipping service contract for shipping operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderValidationService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "service",
+            "description": "Service handling order validation logic including business rules enforcement and order data validation",
+            "dependencies": ["com.gradlemedium205.productcatalog.service.ProductService", "com.gradlemedium205.usermanagement.service.UserService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartValidationService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "service",
+            "description": "Service handling cart validation including item availability, quantity limits, and cart constraints",
+            "dependencies": ["com.gradlemedium205.productcatalog.service.ProductService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentValidationService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "service",
+            "description": "Service handling payment validation including payment method validation and fraud detection",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.Payment"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ShippingCalculationService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "service",
+            "description": "Service calculating shipping costs based on destination, weight, and shipping method",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.ShippingMethod", "com.gradlemedium205.orderprocessing.model.Order"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderEventService",
+            "package": "com.gradlemedium205.orderprocessing.service",
+            "type": "service",
+            "description": "Service handling order-related events and publishing messages to AWS SQS for asynchronous processing",
+            "dependencies": ["com.gradlemedium205.awsintegration.service.SqsService", "com.gradlemedium205.orderprocessing.model.Order"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderRepository",
+            "package": "com.gradlemedium205.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository for order entity persistence and retrieval operations",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.Order"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "CartRepository",
+            "package": "com.gradlemedium205.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository for cart entity persistence and retrieval operations",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.Cart"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "CartItemRepository",
+            "package": "com.gradlemedium205.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository for cart item entity persistence and retrieval operations",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.CartItem"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "OrderItemRepository",
+            "package": "com.gradlemedium205.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository for order item entity persistence and retrieval operations",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.OrderItem"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "PaymentRepository",
+            "package": "com.gradlemedium205.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository for payment entity persistence and retrieval operations",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.Payment"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "ShippingRepository",
+            "package": "com.gradlemedium205.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository for shipping entity persistence and retrieval operations",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.Shipping"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "Order",
+            "package": "com.gradlemedium205.orderprocessing.model",
+            "type": "model",
+            "description": "Entity representing an order with order details, status, customer information, and order items",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.OrderItem", "com.gradlemedium205.orderprocessing.model.Payment", "com.gradlemedium205.orderprocessing.model.Shipping", "com.gradlemedium205.orderprocessing.enums.OrderStatus"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.model.BaseEntity"
+        },
+        {
+            "name": "OrderItem",
+            "package": "com.gradlemedium205.orderprocessing.model",
+            "type": "model",
+            "description": "Entity representing an item within an order including product details, quantity, and pricing",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.Order"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.model.BaseEntity"
+        },
+        {
+            "name": "Cart",
+            "package": "com.gradlemedium205.orderprocessing.model",
+            "type": "model",
+            "description": "Entity representing a shopping cart associated with a user containing cart items",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.CartItem"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.model.BaseEntity"
+        },
+        {
+            "name": "CartItem",
+            "package": "com.gradlemedium205.orderprocessing.model",
+            "type": "model",
+            "description": "Entity representing an item in a shopping cart with product reference, quantity, and pricing information",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.Cart"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.model.BaseEntity"
+        },
+        {
+            "name": "Payment",
+            "package": "com.gradlemedium205.orderprocessing.model",
+            "type": "model",
+            "description": "Entity representing payment information including payment method, amount, status, and transaction details",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.Order", "com.gradlemedium205.orderprocessing.enums.PaymentStatus", "com.gradlemedium205.orderprocessing.enums.PaymentMethod"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.model.BaseEntity"
+        },
+        {
+            "name": "Shipping",
+            "package": "com.gradlemedium205.orderprocessing.model",
+            "type": "model",
+            "description": "Entity representing shipping information including address, shipping method, cost, and tracking details",
+            "dependencies": ["com.gradlemedium205.orderprocessing.model.Order", "com.gradlemedium205.orderprocessing.model.ShippingMethod", "com.gradlemedium205.orderprocessing.enums.ShippingStatus"],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.model.BaseEntity"
+        },
+        {
+            "name": "ShippingMethod",
+            "package": "com.gradlemedium205.orderprocessing.model",
+            "type": "model",
+            "description": "Entity representing available shipping methods with cost calculation rules and delivery timeframes",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium205.common.model.BaseEntity"
+        },
+        {
+            "name": "OrderStatus",
+            "package": "com.gradlemedium205.orderprocessing.enums",
+            "type": "enum",
+            "description": "Enumeration defining possible order statuses throughout the order lifecycle",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentStatus",
+            "package": "com.gradlemedium205.orderprocessing.enums",
+            "type": "enum",
+            "description": "Enumeration defining possible payment statuses during payment processing",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentMethod",
+            "package": "com.gradlemedium205.orderprocessing.enums",
+            "type": "enum",
+            "description": "Enumeration defining supported payment methods",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ShippingStatus",
+            "package": "com.gradlemedium205.orderprocessing.enums",
+            "type": "enum",
+            "description": "Enumeration defining possible shipping statuses during order fulfillment",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderDto",
+            "package": "com.gradlemedium205.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data transfer object for order information used in API responses and requests",
+            "dependencies": ["com.gradlemedium205.orderprocessing.dto.OrderItemDto", "com.gradlemedium205.orderprocessing.dto.PaymentDto", "com.gradlemedium205.orderprocessing.dto.ShippingDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderItemDto",
+            "package": "com.gradlemedium205.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data transfer object for order item information used in API responses and requests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartDto",
+            "package": "com.gradlemedium205.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data transfer object for cart information used in API responses and requests",
+            "dependencies": ["com.gradlemedium205.orderprocessing.dto.CartItemDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartItemDto",
+            "package": "com.gradlemedium205.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data transfer object for cart item information used in API responses and requests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentDto",
+            "package": "com.gradlemedium205.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data transfer object for payment information used in API responses and requests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ShippingDto",
+            "package": "com.gradlemedium205.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data transfer object for shipping information used in API responses and requests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderCreateRequest",
+            "package": "com.gradlemedium205.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data transfer object for order creation requests containing customer and order details",
+            "dependencies": ["com.gradlemedium205.orderprocessing.dto.PaymentRequest", "com.gradlemedium205.orderprocessing.dto.ShippingRequest"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentRequest",
+            "package": "com.gradlemedium205.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data transfer object for payment requests containing payment method and details",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ShippingRequest",
+            "package": "com.gradlemedium205.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data transfer object for shipping requests containing address and shipping method selection",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentGatewayClient",
+            "package": "com.gradlemedium205.orderprocessing.integration",
+            "type": "client",
+            "description": "Client for integrating with external payment gateway services for payment processing",
+            "dependencies": ["com.gradlemedium205.orderprocessing.dto.PaymentRequest", "com.gradlemedium205.orderprocessing.dto.PaymentDto"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "order-processing/build.gradle",
+            "description": "Build configuration file for the OrderProcessing module using Gradle"
+        },
+        {
+            "path": "order-processing/src/main/resources/application-order.properties",
+            "description": "Configuration properties specific to the OrderProcessing module"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium205.orderprocessing.enums.OrderStatus",
+        "com.gradlemedium205.orderprocessing.enums.PaymentStatus",
+        "com.gradlemedium205.orderprocessing.enums.PaymentMethod",
+        "com.gradlemedium205.orderprocessing.enums.ShippingStatus",
+        "com.gradlemedium205.orderprocessing.model.ShippingMethod",
+        "com.gradlemedium205.orderprocessing.model.Order",
+        "com.gradlemedium205.orderprocessing.model.OrderItem",
+        "com.gradlemedium205.orderprocessing.model.Cart",
+        "com.gradlemedium205.orderprocessing.model.CartItem",
+        "com.gradlemedium205.orderprocessing.model.Payment",
+        "com.gradlemedium205.orderprocessing.model.Shipping",
+        "com.gradlemedium205.orderprocessing.dto.OrderItemDto",
+        "com.gradlemedium205.orderprocessing.dto.CartItemDto",
+        "com.gradlemedium205.orderprocessing.dto.PaymentDto",
+        "com.gradlemedium205.orderprocessing.dto.ShippingDto",
+        "com.gradlemedium205.orderprocessing.dto.PaymentRequest",
+        "com.gradlemedium205.orderprocessing.dto.ShippingRequest",
+        "com.gradlemedium205.orderprocessing.dto.OrderDto",
+        "com.gradlemedium205.orderprocessing.dto.CartDto",
+        "com.gradlemedium205.orderprocessing.dto.OrderCreateRequest",
+        "com.gradlemedium205.orderprocessing.repository.OrderRepository",
+        "com.gradlemedium205.orderprocessing.repository.CartRepository",
+        "com.gradlemedium205.orderprocessing.repository.CartItemRepository",
+        "com.gradlemedium205.orderprocessing.repository.OrderItemRepository",
+        "com.gradlemedium205.orderprocessing.repository.PaymentRepository",
+        "com.gradlemedium205.orderprocessing.repository.ShippingRepository",
+        "com.gradlemedium205.orderprocessing.integration.PaymentGatewayClient",
+        "com.gradlemedium205.orderprocessing.service.IOrderService",
+        "com.gradlemedium205.orderprocessing.service.ICartService",
+        "com.gradlemedium205.orderprocessing.service.IPaymentService",
+        "com.gradlemedium205.orderprocessing.service.IShippingService",
+        "com.gradlemedium205.orderprocessing.service.OrderValidationService",
+        "com.gradlemedium205.orderprocessing.service.CartValidationService",
+        "com.gradlemedium205.orderprocessing.service.PaymentValidationService",
+        "com.gradlemedium205.orderprocessing.service.ShippingCalculationService",
+        "com.gradlemedium205.orderprocessing.service.OrderEventService",
+        "com.gradlemedium205.orderprocessing.service.ShippingService",
+        "com.gradlemedium205.orderprocessing.service.PaymentService",
+        "com.gradlemedium205.orderprocessing.service.CartService",
+        "com.gradlemedium205.orderprocessing.service.OrderService",
+        "com.gradlemedium205.orderprocessing.controller.PaymentController",
+        "com.gradlemedium205.orderprocessing.controller.CartController",
+        "com.gradlemedium205.orderprocessing.controller.OrderController"
+    ]
+}

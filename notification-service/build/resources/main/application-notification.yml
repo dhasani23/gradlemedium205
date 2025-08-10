@@ -1,0 +1,157 @@
+# Notification Service Configuration
+# Application: gradlemedium205
+# This file contains configuration properties for the NotificationService module
+
+# Spring application configuration
+spring:
+  application:
+    name: notification-service
+  
+  # Database configuration for notification persistence
+  datasource:
+    url: ${NOTIFICATION_DB_URL:jdbc:h2:mem:notification;DB_CLOSE_DELAY=-1}
+    username: ${NOTIFICATION_DB_USERNAME:sa}
+    password: ${NOTIFICATION_DB_PASSWORD:}
+    driver-class-name: ${NOTIFICATION_DB_DRIVER:org.h2.Driver}
+  
+  # JPA configuration for notification entities
+  jpa:
+    database-platform: ${NOTIFICATION_DB_DIALECT:org.hibernate.dialect.H2Dialect}
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: false
+  
+  # Cache configuration for templates and preferences
+  cache:
+    type: caffeine
+    cache-names: notificationTemplates, userPreferences
+    caffeine:
+      spec: maximumSize=500,expireAfterAccess=1h
+
+# Notification service specific configuration
+notification:
+  # General settings
+  service:
+    enabled: true
+    defaultLocale: en-US
+    defaultTimeZone: UTC
+    maxRetries: 3
+    scheduledNotificationJobCron: "0 */15 * * * *"  # Every 15 minutes
+    
+  # Template configuration
+  templates:
+    cacheTimeoutMinutes: 60
+    defaultEncoding: UTF-8
+    templatePath: classpath:/templates/notification/
+    
+  # Channel specific configurations
+  channels:
+    email:
+      enabled: true
+      defaultFromAddress: ${EMAIL_FROM_ADDRESS:no-reply@gradlemedium205.com}
+      defaultFromName: ${EMAIL_FROM_NAME:GradleMedium205 Notifications}
+      maxAttachmentSizeMB: 5
+      template:
+        path: classpath:/templates/notification/email/
+        
+    sms:
+      enabled: true
+      defaultSender: ${SMS_SENDER_ID:GradleMed205}
+      template:
+        path: classpath:/templates/notification/sms/
+      
+    push:
+      enabled: true
+      ttlSeconds: 3600  # 1 hour
+      defaultIcon: notification-icon.png
+      defaultClickAction: OPEN_APP
+      template:
+        path: classpath:/templates/notification/push/
+        
+  # User preference defaults
+  preferences:
+    defaults:
+      ORDER_CONFIRMATION:
+        EMAIL: true
+        SMS: true
+        PUSH: true
+      SHIPPING_UPDATE:
+        EMAIL: true
+        SMS: true
+        PUSH: true
+      PROMOTIONAL:
+        EMAIL: true
+        SMS: false
+        PUSH: false
+      SYSTEM_ALERT:
+        EMAIL: true
+        SMS: false
+        PUSH: true
+  
+  # Delivery tracking configuration
+  tracking:
+    enabled: true
+    retentionDays: 90
+    detailedLogging: true
+  
+  # AWS Integration for notification delivery
+  aws:
+    # SNS Topics mapping for notification channels and types
+    sns:
+      topics:
+        email: ${notification.sns.email:user-notifications}
+        sms: ${notification.sns.sms:user-notifications}
+        push: ${notification.sns.push:user-notifications}
+        orderConfirmation: ${notification.sns.order:order-notifications}
+        systemAlerts: ${notification.sns.system:system-alerts}
+      
+    # SQS configuration for asynchronous notification processing
+    sqs:
+      queues:
+        notificationDelivery: ${notification.sqs.delivery:notification-delivery}
+        notificationFeedback: ${notification.sqs.feedback:notification-feedback}
+      
+    # DynamoDB tables for notification data
+    dynamodb:
+      tables:
+        notificationHistory: ${DYNAMODB_TABLE_PREFIX:gradlemedium205-}notification-history
+        userPreferences: ${DYNAMODB_TABLE_PREFIX:gradlemedium205-}user-preferences
+        notificationTemplates: ${DYNAMODB_TABLE_PREFIX:gradlemedium205-}notification-templates
+
+# Scheduling configuration for notification delivery
+scheduling:
+  poolSize: 5
+  threadNamePrefix: notification-scheduler-
+  awaitTerminationSeconds: 60
+
+# API endpoints configuration
+api:
+  notification:
+    baseUrl: /api/v1/notifications
+    webhooks:
+      baseUrl: /api/v1/notifications/webhooks
+      deliveryStatus: /delivery-status
+
+# Logging configuration specific to notification service
+logging:
+  level:
+    com.gradlemedium205.notification: ${LOG_LEVEL_NOTIFICATION:INFO}
+    
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      statsd:
+        enabled: ${METRICS_ENABLED:false}
+        host: ${METRICS_HOST:localhost}
+        port: ${METRICS_PORT:8125}

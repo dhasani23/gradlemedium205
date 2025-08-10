@@ -1,0 +1,819 @@
+[
+    {
+        "name": "SnsConfiguration",
+        "package": "com.gradlemedium205.awsintegration.config",
+        "type": "configuration",
+        "description": "SNS specific configuration class for setting up SNS client and topic configurations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSNS",
+                "type": "AmazonSNS",
+                "description": "SNS client instance"
+            },
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "SnsConfiguration",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amazonSNS",
+                        "type": "AmazonSNS"
+                    },
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Constructor with SNS client and AWS properties"
+            },
+            {
+                "name": "getDefaultTopicAttributes",
+                "returnType": "Map<String, String>",
+                "parameters": [],
+                "description": "Get default attributes for SNS topics"
+            },
+            {
+                "name": "createTopicIfNotExists",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create SNS topic if it doesn't exist and return ARN"
+            },
+            {
+                "name": "getAmazonSNS",
+                "returnType": "AmazonSNS",
+                "parameters": [],
+                "description": "Get SNS client"
+            },
+            {
+                "name": "setAmazonSNS",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amazonSNS",
+                        "type": "AmazonSNS"
+                    }
+                ],
+                "description": "Set SNS client"
+            }
+        ]
+    },
+    {
+        "name": "SqsConfiguration",
+        "package": "com.gradlemedium205.awsintegration.config",
+        "type": "configuration",
+        "description": "SQS specific configuration class for setting up SQS client and queue configurations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSQS",
+                "type": "AmazonSQS",
+                "description": "SQS client instance"
+            },
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "SqsConfiguration",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amazonSQS",
+                        "type": "AmazonSQS"
+                    },
+                    {
+                        "name": "awsProperties",
+                        "type": "AwsProperties"
+                    }
+                ],
+                "description": "Constructor with SQS client and AWS properties"
+            },
+            {
+                "name": "getDefaultQueueAttributes",
+                "returnType": "Map<String, String>",
+                "parameters": [],
+                "description": "Get default attributes for SQS queues"
+            },
+            {
+                "name": "createQueueIfNotExists",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create SQS queue if it doesn't exist and return URL"
+            },
+            {
+                "name": "getAmazonSQS",
+                "returnType": "AmazonSQS",
+                "parameters": [],
+                "description": "Get SQS client"
+            },
+            {
+                "name": "setAmazonSQS",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "amazonSQS",
+                        "type": "AmazonSQS"
+                    }
+                ],
+                "description": "Set SQS client"
+            }
+        ]
+    },
+    {
+        "name": "DynamoDbRepository",
+        "package": "com.gradlemedium205.awsintegration.repository",
+        "type": "repository",
+        "description": "Generic DynamoDB repository interface defining standard CRUD operations for DynamoDB entities",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "save",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "entity",
+                        "type": "T"
+                    }
+                ],
+                "description": "Save an entity to DynamoDB"
+            },
+            {
+                "name": "findById",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find an entity by its ID"
+            },
+            {
+                "name": "findAll",
+                "returnType": "List<T>",
+                "parameters": [],
+                "description": "Find all entities"
+            },
+            {
+                "name": "deleteById",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete an entity by its ID"
+            },
+            {
+                "name": "delete",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "entity",
+                        "type": "T"
+                    }
+                ],
+                "description": "Delete an entity"
+            },
+            {
+                "name": "existsById",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if an entity exists by its ID"
+            },
+            {
+                "name": "count",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Count all entities"
+            }
+        ]
+    },
+    {
+        "name": "DynamoDbRepositoryImpl",
+        "package": "com.gradlemedium205.awsintegration.repository.impl",
+        "type": "repository",
+        "description": "Generic implementation of DynamoDB repository providing common database operations using DynamoDBMapper",
+        "dependencies": [],
+        "implements": ["com.gradlemedium205.awsintegration.repository.DynamoDbRepository"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dynamoDBMapper",
+                "type": "DynamoDBMapper",
+                "description": "DynamoDB mapper for database operations"
+            },
+            {
+                "name": "entityClass",
+                "type": "Class<T>",
+                "description": "Class type of the entity"
+            }
+        ],
+        "methods": [
+            {
+                "name": "DynamoDbRepositoryImpl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dynamoDBMapper",
+                        "type": "DynamoDBMapper"
+                    },
+                    {
+                        "name": "entityClass",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Constructor with DynamoDB mapper and entity class"
+            },
+            {
+                "name": "save",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "entity",
+                        "type": "T"
+                    }
+                ],
+                "description": "Save an entity to DynamoDB"
+            },
+            {
+                "name": "findById",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find an entity by its ID"
+            },
+            {
+                "name": "findAll",
+                "returnType": "List<T>",
+                "parameters": [],
+                "description": "Find all entities using scan operation"
+            },
+            {
+                "name": "deleteById",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete an entity by its ID"
+            },
+            {
+                "name": "delete",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "entity",
+                        "type": "T"
+                    }
+                ],
+                "description": "Delete an entity"
+            },
+            {
+                "name": "existsById",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if an entity exists by its ID"
+            },
+            {
+                "name": "count",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Count all entities using scan operation"
+            },
+            {
+                "name": "getDynamoDBMapper",
+                "returnType": "DynamoDBMapper",
+                "parameters": [],
+                "description": "Get DynamoDB mapper"
+            },
+            {
+                "name": "getEntityClass",
+                "returnType": "Class<T>",
+                "parameters": [],
+                "description": "Get entity class"
+            }
+        ]
+    },
+    {
+        "name": "UserDynamoDbRepository",
+        "package": "com.gradlemedium205.awsintegration.repository",
+        "type": "repository",
+        "description": "User-specific DynamoDB repository interface extending base repository with user-related query methods",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium205.awsintegration.repository.DynamoDbRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByEmail",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by email address"
+            },
+            {
+                "name": "findByUsername",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by username"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<User>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find users by status"
+            },
+            {
+                "name": "findActiveUsers",
+                "returnType": "List<User>",
+                "parameters": [],
+                "description": "Find all active users"
+            },
+            {
+                "name": "existsByEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user exists by email"
+            },
+            {
+                "name": "existsByUsername",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user exists by username"
+            }
+        ]
+    },
+    {
+        "name": "ProductDynamoDbRepository",
+        "package": "com.gradlemedium205.awsintegration.repository",
+        "type": "repository",
+        "description": "Product-specific DynamoDB repository interface extending base repository with product-related query methods",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium205.awsintegration.repository.DynamoDbRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByCategory",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by category"
+            },
+            {
+                "name": "findByPriceRange",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "Double"
+                    }
+                ],
+                "description": "Find products within price range"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by status"
+            },
+            {
+                "name": "findAvailableProducts",
+                "returnType": "List<Product>",
+                "parameters": [],
+                "description": "Find all available products"
+            },
+            {
+                "name": "findByName",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by name (partial match)"
+            },
+            {
+                "name": "findBySku",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find product by SKU"
+            }
+        ]
+    },
+    {
+        "name": "OrderDynamoDbRepository",
+        "package": "com.gradlemedium205.awsintegration.repository",
+        "type": "repository",
+        "description": "Order-specific DynamoDB repository interface extending base repository with order-related query methods",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium205.awsintegration.repository.DynamoDbRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByCustomerId",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find orders by customer ID"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find orders by status"
+            },
+            {
+                "name": "findByDateRange",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "Date"
+                    }
+                ],
+                "description": "Find orders within date range"
+            },
+            {
+                "name": "findPendingOrders",
+                "returnType": "List<Order>",
+                "parameters": [],
+                "description": "Find all pending orders"
+            },
+            {
+                "name": "findCompletedOrders",
+                "returnType": "List<Order>",
+                "parameters": [],
+                "description": "Find all completed orders"
+            },
+            {
+                "name": "findByOrderNumber",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find order by order number"
+            }
+        ]
+    },
+    {
+        "name": "UserDynamoDbRepositoryImpl",
+        "package": "com.gradlemedium205.awsintegration.repository.impl",
+        "type": "repository",
+        "description": "Implementation of user-specific DynamoDB repository with custom query methods for user data operations",
+        "dependencies": [],
+        "implements": ["com.gradlemedium205.awsintegration.repository.UserDynamoDbRepository"],
+        "extends": "com.gradlemedium205.awsintegration.repository.impl.DynamoDbRepositoryImpl",
+        "fields": [],
+        "methods": [
+            {
+                "name": "UserDynamoDbRepositoryImpl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dynamoDBMapper",
+                        "type": "DynamoDBMapper"
+                    }
+                ],
+                "description": "Constructor with DynamoDB mapper"
+            },
+            {
+                "name": "findByEmail",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by email using GSI query"
+            },
+            {
+                "name": "findByUsername",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by username using GSI query"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<User>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find users by status using scan with filter"
+            },
+            {
+                "name": "findActiveUsers",
+                "returnType": "List<User>",
+                "parameters": [],
+                "description": "Find all active users"
+            },
+            {
+                "name": "existsByEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user exists by email"
+            },
+            {
+                "name": "existsByUsername",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user exists by username"
+            }
+        ]
+    },
+    {
+        "name": "ProductDynamoDbRepositoryImpl",
+        "package": "com.gradlemedium205.awsintegration.repository.impl",
+        "type": "repository",
+        "description": "Implementation of product-specific DynamoDB repository with custom query methods for product data operations",
+        "dependencies": [],
+        "implements": ["com.gradlemedium205.awsintegration.repository.ProductDynamoDbRepository"],
+        "extends": "com.gradlemedium205.awsintegration.repository.impl.DynamoDbRepositoryImpl",
+        "fields": [],
+        "methods": [
+            {
+                "name": "ProductDynamoDbRepositoryImpl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dynamoDBMapper",
+                        "type": "DynamoDBMapper"
+                    }
+                ],
+                "description": "Constructor with DynamoDB mapper"
+            },
+            {
+                "name": "findByCategory",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by category using GSI query"
+            },
+            {
+                "name": "findByPriceRange",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "Double"
+                    }
+                ],
+                "description": "Find products within price range using scan with filter"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by status using scan with filter"
+            },
+            {
+                "name": "findAvailableProducts",
+                "returnType": "List<Product>",
+                "parameters": [],
+                "description": "Find all available products"
+            },
+            {
+                "name": "findByName",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by name using scan with filter for partial matches"
+            },
+            {
+                "name": "findBySku",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find product by SKU using GSI query"
+            }
+        ]
+    },
+    {
+        "name": "OrderDynamoDbRepositoryImpl",
+        "package": "com.gradlemedium205.awsintegration.repository.impl",
+        "type": "repository",
+        "description": "Implementation of order-specific DynamoDB repository with custom query methods for order data operations",
+        "dependencies": [],
+        "implements": ["com.gradlemedium205.awsintegration.repository.OrderDynamoDbRepository"],
+        "extends": "com.gradlemedium205.awsintegration.repository.impl.DynamoDbRepositoryImpl",
+        "fields": [],
+        "methods": [
+            {
+                "name": "OrderDynamoDbRepositoryImpl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dynamoDBMapper",
+                        "type": "DynamoDBMapper"
+                    }
+                ],
+                "description": "Constructor with DynamoDB mapper"
+            },
+            {
+                "name": "findByCustomerId",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find orders by customer ID using GSI query"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find orders by status using scan with filter"
+            },
+            {
+                "name": "findByDateRange",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "Date"
+                    }
+                ],
+                "description": "Find orders within date range using scan with filter"
+            },
+            {
+                "name": "findPendingOrders",
+                "returnType": "List<Order>",
+                "parameters": [],
+                "description": "Find all pending orders"
+            },
+            {
+                "name": "findCompletedOrders",
+                "returnType": "List<Order>",
+                "parameters": [],
+                "description": "Find all completed orders"
+            },
+            {
+                "name": "findByOrderNumber",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find order by order number using GSI query"
+            }
+        ]
+    }
+]
