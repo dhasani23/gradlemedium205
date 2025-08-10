@@ -3,33 +3,35 @@ plugins {
 }
 
 dependencies {
-    // Spring dependencies
-    implementation 'org.springframework:spring-context:5.0.5.RELEASE'
-    implementation 'org.springframework:spring-core:5.0.5.RELEASE'
-    implementation 'org.springframework:spring-aspects:5.0.5.RELEASE'
+    // Spring dependencies - updated for Java 17 compatibility
+    implementation 'org.springframework:spring-context:5.3.25'
+    implementation 'org.springframework:spring-core:5.3.25'
+    implementation 'org.springframework:spring-aspects:5.3.25'
+    implementation 'org.springframework:spring-beans:5.3.25'
     
     // AOP dependencies
-    implementation 'org.aspectj:aspectjrt:1.9.1'
-    implementation 'org.aspectj:aspectjweaver:1.9.1'
+    implementation 'org.aspectj:aspectjrt:1.9.7'
+    implementation 'org.aspectj:aspectjweaver:1.9.7'
     
-    // JPA for entity definitions
-    implementation 'javax.persistence:javax.persistence-api:2.2'
+    // JPA for entity definitions - migrated from javax to jakarta
+    implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
     
     // Validation
-    implementation 'javax.validation:validation-api:2.0.1.Final'
+    implementation 'jakarta.validation:jakarta.validation-api:3.0.2'
+    implementation 'org.hibernate.validator:hibernate-validator:7.0.5.Final'
     
     // Logging
-    implementation 'org.slf4j:slf4j-api:1.7.25'
+    implementation 'org.slf4j:slf4j-api:1.7.36'
     
-    // Jackson for JSON processing
-    implementation 'com.fasterxml.jackson.core:jackson-core:2.9.0'
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.9.0'
-    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.9.0'
+    // Jackson for JSON processing - updated for Java 17 compatibility
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.14.2'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.14.2'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.14.2'
     
-    // Lombok for boilerplate reduction
-    compileOnly 'org.projectlombok:lombok:1.18.4'
-    annotationProcessor 'org.projectlombok:lombok:1.18.4'
+    // Lombok for boilerplate reduction - updated for Java 17 compatibility
+    compileOnly 'org.projectlombok:lombok:1.18.26'
+    annotationProcessor 'org.projectlombok:lombok:1.18.26'
     
     // Testing dependencies
-    testImplementation 'junit:junit:4.12'
+    testImplementation 'junit:junit:4.13.2'
 }

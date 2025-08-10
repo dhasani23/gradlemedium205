@@ -2,7 +2,7 @@ package com.gradlemedium205.productcatalog.entity;
 
 import com.gradlemedium205.common.entity.BaseEntity;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
