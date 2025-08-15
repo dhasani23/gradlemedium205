@@ -87,25 +87,26 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         // Configure HTTP security
         http
-            .csrf().disable() // Disable CSRF for REST API
-            .cors().configurationSource(corsConfigurationSource()).and() // Configure CORS
-            .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
-            .authorizeRequests()
+            .csrf(csrf -> csrf.disable()) // Disable CSRF for REST API
+            .cors(cors -> cors.configurationSource(corsConfigurationSource())) // Configure CORS
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -> auth
                 // Public endpoints
-                .antMatchers("/api/auth/**").permitAll()
-                .antMatchers("/api/public/**").permitAll()
-                .antMatchers(HttpMethod.GET, "/api/users/availability/**").permitAll()
-                .antMatchers(HttpMethod.POST, "/api/users/register").permitAll()
+                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/public/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/users/availability/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/users/register").permitAll()
                 
                 // Secured endpoints with role-based authorization
-                .antMatchers("/api/admin/**").hasRole("ADMIN")
-                .antMatchers("/api/management/**").hasAnyRole("ADMIN", "MANAGER")
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/management/**").hasAnyRole("ADMIN", "MANAGER")
                 
                 // User-specific endpoints
-                .antMatchers("/api/users/**").hasRole("USER")
+                .requestMatchers("/api/users/**").hasRole("USER")
                 
                 // Any other request requires authentication
-                .anyRequest().authenticated().and()
+                .anyRequest().authenticated()
+            )
             // Add JWT filter before UsernamePasswordAuthenticationFilter
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

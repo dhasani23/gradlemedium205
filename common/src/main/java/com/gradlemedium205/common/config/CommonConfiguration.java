@@ -7,9 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
-import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
-import javax.validation.Validator;
 import java.time.format.DateTimeFormatter;
 
 /**
@@ -46,19 +44,6 @@ public class CommonConfiguration {
         // FIXME: Consider enabling other features like FAIL_ON_UNKNOWN_PROPERTIES based on requirements
         
         return objectMapper;
-    }
-    
-    /**
-     * Creates JSR-303 Validator bean for validation operations.
-     * 
-     * This validator can be used to validate beans based on JSR-303 validation annotations
-     * like @NotNull, @Size, @Min, etc.
-     * 
-     * @return configured Validator instance
-     */
-    @Bean
-    public Validator validator() {
-        return new LocalValidatorFactoryBean();
     }
     
     /**

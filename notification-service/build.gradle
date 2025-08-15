@@ -8,32 +8,33 @@ dependencies {
     implementation project(':aws-integration')
     implementation project(':user-management')
 
-    // Spring dependencies
-    implementation 'org.springframework:spring-web:5.0.5.RELEASE'
-    implementation 'org.springframework:spring-context:5.0.5.RELEASE'
-    implementation 'org.springframework:spring-tx:5.0.5.RELEASE'
-    implementation 'org.springframework.data:spring-data-jpa:2.0.6.RELEASE'
+    // Spring dependencies - updated for Java 17 compatibility
+    implementation 'org.springframework:spring-web:6.0.11'
+    implementation 'org.springframework:spring-context:6.0.11'
+    implementation 'org.springframework:spring-tx:6.0.11'
+    implementation 'org.springframework.data:spring-data-jpa:3.0.10'
     
-    // JPA API
-    implementation 'javax.persistence:javax.persistence-api:2.2'
+    // JPA API - migrated to Jakarta
+    implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
     
-    // Bean validation
-    implementation 'javax.validation:validation-api:2.0.1.Final'
+    // Bean validation - migrated to Jakarta
+    implementation 'jakarta.validation:jakarta.validation-api:3.0.2'
+    implementation 'org.hibernate.validator:hibernate-validator:7.0.5.Final'
     
-    // SLF4J for logging
-    implementation 'org.slf4j:slf4j-api:1.7.25'
+    // SLF4J for logging - updated for Java 17 compatibility
+    implementation 'org.slf4j:slf4j-api:2.0.7'
     
-    // AWS SDK dependencies
-    implementation 'com.amazonaws:aws-java-sdk-sns:1.11.300'
+    // AWS SDK dependencies - updated for Java 17 compatibility
+    implementation 'com.amazonaws:aws-java-sdk-sns:1.12.450'
     
-    // Lombok for reducing boilerplate code
-    compileOnly 'org.projectlombok:lombok:1.18.4'
-    annotationProcessor 'org.projectlombok:lombok:1.18.4'
+    // Lombok for reducing boilerplate code - updated for Java 17 compatibility
+    compileOnly 'org.projectlombok:lombok:1.18.26'
+    annotationProcessor 'org.projectlombok:lombok:1.18.26'
 
-    // Database dependencies
-    implementation 'com.h2database:h2:1.4.197'
+    // Database dependencies - updated for Java 17 compatibility
+    implementation 'com.h2database:h2:2.1.214'
     
-    // Testing dependencies
-    testImplementation 'junit:junit:4.12'
-    testImplementation 'org.springframework:spring-test:5.0.5.RELEASE'
+    // Testing dependencies - updated for Java 17 compatibility
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.springframework:spring-test:6.0.11'
 }
