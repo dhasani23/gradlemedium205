@@ -17,7 +17,13 @@ dependencies {
     
     // JPA/Hibernate dependencies
     implementation 'javax.persistence:javax.persistence-api:2.2'
-    
+
+    // Eventuate JDBC
+    implementation 'io.eventuate.common:eventuate-common-jdbc:0.15.0.RELEASE'
+
+    // QueryDSL for type-safe queries
+    implementation 'com.querydsl:querydsl-core:4.4.0'
+
     // Transaction management
     implementation 'javax.transaction:javax.transaction-api:1.3'
     
