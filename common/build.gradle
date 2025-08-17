@@ -3,33 +3,33 @@ plugins {
 }
 
 dependencies {
-    // Spring dependencies
-    implementation 'org.springframework:spring-context:5.0.5.RELEASE'
-    implementation 'org.springframework:spring-core:5.0.5.RELEASE'
-    implementation 'org.springframework:spring-aspects:5.0.5.RELEASE'
+    // Spring dependencies - updated to version compatible with Java 17
+    implementation 'org.springframework:spring-context:5.3.15'
+    implementation 'org.springframework:spring-core:5.3.15'
+    implementation 'org.springframework:spring-aspects:5.3.15'
     
     // AOP dependencies
-    implementation 'org.aspectj:aspectjrt:1.9.1'
-    implementation 'org.aspectj:aspectjweaver:1.9.1'
+    implementation 'org.aspectj:aspectjrt:1.9.7'
+    implementation 'org.aspectj:aspectjweaver:1.9.7'
     
-    // JPA for entity definitions
+    // JPA for entity definitions - keep javax
     implementation 'javax.persistence:javax.persistence-api:2.2'
     
-    // Validation
+    // Validation - keep javax
     implementation 'javax.validation:validation-api:2.0.1.Final'
     
     // Logging
-    implementation 'org.slf4j:slf4j-api:1.7.25'
+    implementation 'org.slf4j:slf4j-api:1.7.36'
     
-    // Jackson for JSON processing
-    implementation 'com.fasterxml.jackson.core:jackson-core:2.9.0'
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.9.0'
-    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.9.0'
+    // Jackson for JSON processing - updated to newer version compatible with Java 17
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.13.1'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.1'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.13.1'
     
-    // Lombok for boilerplate reduction
-    compileOnly 'org.projectlombok:lombok:1.18.4'
-    annotationProcessor 'org.projectlombok:lombok:1.18.4'
+    // Lombok for boilerplate reduction - updated to be compatible with Java 17
+    compileOnly 'org.projectlombok:lombok:1.18.22'
+    annotationProcessor 'org.projectlombok:lombok:1.18.22'
     
-    // Testing dependencies
-    testImplementation 'junit:junit:4.12'
+    // Testing dependencies - keeping JUnit 4 for backward compatibility
+    testImplementation 'junit:junit:4.13.2'
 }

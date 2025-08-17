@@ -9,13 +9,13 @@ dependencies {
     implementation project(':user-management')
     implementation project(':product-catalog')
     
-    // JPA dependencies
+    // JPA dependencies - keeping javax for compatibility with existing code
     implementation 'javax.persistence:javax.persistence-api:2.2'
     
-    // Lombok for reducing boilerplate code
-    compileOnly 'org.projectlombok:lombok:1.18.4'
-    annotationProcessor 'org.projectlombok:lombok:1.18.4'
+    // Lombok for reducing boilerplate code - updated for Java 17 compatibility
+    compileOnly 'org.projectlombok:lombok:1.18.22'
+    annotationProcessor 'org.projectlombok:lombok:1.18.22'
     
-    // Test dependencies
-    testImplementation 'junit:junit:4.12'
+    // Test dependencies - updated for Java 17 compatibility
+    testImplementation 'junit:junit:4.13.2'
 }

@@ -8,32 +8,32 @@ dependencies {
     implementation project(':aws-integration')
     implementation project(':user-management')
 
-    // Spring dependencies
-    implementation 'org.springframework:spring-web:5.0.5.RELEASE'
-    implementation 'org.springframework:spring-context:5.0.5.RELEASE'
-    implementation 'org.springframework:spring-tx:5.0.5.RELEASE'
-    implementation 'org.springframework.data:spring-data-jpa:2.0.6.RELEASE'
+    // Spring dependencies - updated for Java 17 compatibility
+    implementation 'org.springframework:spring-web:5.3.15'
+    implementation 'org.springframework:spring-context:5.3.15'
+    implementation 'org.springframework:spring-tx:5.3.15'
+    implementation 'org.springframework.data:spring-data-jpa:2.6.1'
     
-    // JPA API
+    // JPA API - keeping javax for compatibility with existing code
     implementation 'javax.persistence:javax.persistence-api:2.2'
     
-    // Bean validation
+    // Bean validation - keeping javax for compatibility with existing code
     implementation 'javax.validation:validation-api:2.0.1.Final'
     
-    // SLF4J for logging
-    implementation 'org.slf4j:slf4j-api:1.7.25'
+    // SLF4J for logging - updated for Java 17 compatibility
+    implementation 'org.slf4j:slf4j-api:1.7.36'
     
-    // AWS SDK dependencies
-    implementation 'com.amazonaws:aws-java-sdk-sns:1.11.300'
+    // AWS SDK dependencies - updated to match aws-integration module
+    implementation 'com.amazonaws:aws-java-sdk-sns:1.12.300'
     
-    // Lombok for reducing boilerplate code
-    compileOnly 'org.projectlombok:lombok:1.18.4'
-    annotationProcessor 'org.projectlombok:lombok:1.18.4'
+    // Lombok for reducing boilerplate code - updated for Java 17 compatibility
+    compileOnly 'org.projectlombok:lombok:1.18.22'
+    annotationProcessor 'org.projectlombok:lombok:1.18.22'
 
-    // Database dependencies
-    implementation 'com.h2database:h2:1.4.197'
+    // Database dependencies - updated for Java 17 compatibility
+    implementation 'com.h2database:h2:2.1.214'
     
-    // Testing dependencies
-    testImplementation 'junit:junit:4.12'
-    testImplementation 'org.springframework:spring-test:5.0.5.RELEASE'
+    // Testing dependencies - updated for Java 17 compatibility
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.springframework:spring-test:5.3.15'
 }
